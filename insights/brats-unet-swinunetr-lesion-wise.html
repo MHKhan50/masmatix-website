@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A U-Net and SwinUNETR tie on brain-tumour Dice, until each spurious spot is counted | Masmatix Innovations</title>
+  <meta name="description" content="On 252 held-out BraTS 2023 glioma scans, a 3D U-Net and SwinUNETR are equivalent on voxel Dice within 0.01. The lesion-wise metric finds 228 false enhancing-tumour spots for SwinUNETR against 129, and test-time flips close the gap only for SwinUNETR.">
+  <meta name="author" content="Muzammal Hussain">
+  <link rel="canonical" href="https://masmatixinnovations.co.uk/insights/brats-unet-swinunetr-lesion-wise.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="A U-Net and SwinUNETR tie on brain-tumour Dice, until each spurious spot is counted">
+  <meta property="og:description" content="On 252 held-out BraTS 2023 glioma scans, a 3D U-Net and SwinUNETR are equivalent on voxel Dice within 0.01. The lesion-wise metric finds 228 false enhancing-tumour spots for SwinUNETR against 129, and test-time flips close the gap only for SwinUNETR.">
+  <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/brats-unet-swinunetr-lesion-wise.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Masmatix Innovations home">
+      <img class="mark" src="../images/logo.svg" alt="">
+      <span><b>MASMATIX</b><small>Innovations</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#services">Services</a>
+      <a href="../index.html#ai">AI &amp; Data</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#process">How we work</a>
+      <a href="../index.html#about">About</a>
+      <a href="./">Insights</a>
+      <a class="btn btn-grad" href="../index.html#contact">Let's talk</a>
+    </nav>
+  </div>
+</header>
+
+  <main class="policy article">
+    <div class="wrap">
+      <a class="back" href="./">← All insights</a>
+      <p class="a-kicker">Experiment · Neural networks · Healthcare AI · Medical imaging</p>
+      <h1>A U-Net and SwinUNETR tie on brain-tumour Dice, until each spurious spot is counted</h1>
+      <p class="a-sub">BraTS 2023 adult glioma: a convolutional 3D U-Net against a Swin transformer, under one training protocol, on two metrics and with and without test-time augmentation.</p>
+      <p class="updated">By Muzammal Hussain · 30 November 2026 · Research update</p>
+
+      <p class="a-lede">Brain-tumour segmentation marks three nested regions on MRI: the whole tumour, the tumour core and the enhancing tumour, the part that lights up after contrast. New architectures are usually compared on mean voxel Dice. Since 2023 the BraTS challenge ranks by a lesion-wise score instead, which treats each separate tumour spot as its own object and charges every spot that is not really there with a score of zero. We trained a convolutional U-Net and a SwinUNETR the same way, three times each, and asked whether the two metrics tell the same story.</p>
+
+      <div class="a-keys">
+        <p class="a-keys-h">Key findings</p>
+        <ol>
+          <li><b>On voxel Dice the two models are equivalent.</b> The SwinUNETR minus U-Net difference is between &minus;0.003 and +0.002 in all three regions, and every 90% interval sits inside &plusmn;0.01, far below the 0.74 to 0.85 Dice that two expert raters reach with each other.</li>
+          <li><b>SwinUNETR draws more tumour spots that are not there.</b> Across 252 test scans it produced 228 false-positive enhancing-tumour spots against 129 for the U-Net, and the excess appeared in all three training seeds. Missed lesions were almost the same (23 and 21 of 360).</li>
+          <li><b>So the lesion-wise score favours the U-Net</b>: 0.732 against 0.715 for enhancing tumour (difference &minus;0.017, 95% CI &minus;0.035 to &minus;0.0001), a small gap that only just excludes zero.</li>
+          <li><b>Flipping the scan at test time helps only SwinUNETR.</b> Averaging over the eight mirror images raised its lesion-wise Dice by 0.014 to 0.022 and left the U-Net unchanged; after that the two are level (0.729 and 0.728).</li>
+          <li><b>The U-Net is cheaper.</b> It trained in 126 minutes against 218 and runs a scan in 0.43 seconds against 0.99, with twice the parameters.</li>
+        </ol>
+      </div>
+
+      <h2>Setup</h2>
+      <p>We used the 1,251 public BraTS 2023 adult glioma training cases and split them by patient, so no follow-up scan of a test patient was ever seen in training: 878 training, 121 validation and 252 test cases from 227 patients. Both models (MONAI's nnU-Net-style DynUNet, 31.4M parameters, and SwinUNETR, 15.7M) were trained for 60 epochs on 96&sup3; crops with the same loss, augmentation and schedule, each with seeds 0, 1 and 2 on Kaggle T4 GPUs. Predictions are mapped back to the original scan and scored there; the three seeds are averaged into one ensemble per model. Intervals come from 10,000 bootstrap resamples of patients, and equivalence is tested with two one-sided tests at a margin of &plusmn;0.01 Dice.</p>
+
+      <figure class="a-fig">
+        <img src="../images/insights/brats-unet-swinunetr-lesion-wise.png" alt="Left: lesion-wise Dice for enhancing tumour with 95% intervals. Without test-time augmentation the U-Net scores 0.732 and SwinUNETR 0.715; with eight-flip augmentation they score 0.728 and 0.729. Right: false-positive enhancing-tumour lesions over 252 scans, 129 for the U-Net and 228 for SwinUNETR without augmentation, 123 and 208 with it." loading="lazy">
+        <figcaption>Left: lesion-wise Dice for enhancing tumour, seed ensembles, with 95% patient-bootstrap intervals. Right: false-positive enhancing-tumour spots summed over the 252 test scans.</figcaption>
+      </figure>
+
+      <h2>Results</h2>
+      <div class="a-table">
+        <table>
+          <thead><tr><th>Model</th><th>Voxel Dice WT / TC / ET</th><th>Lesion-wise Dice WT / TC / ET</th><th>False ET spots</th><th>Seconds per scan</th></tr></thead>
+          <tbody>
+            <tr><td>U-Net</td><td>0.930 / 0.904 / 0.858</td><td>0.699 / 0.800 / 0.732</td><td>129</td><td>0.43</td></tr>
+            <tr><td>SwinUNETR</td><td>0.929 / 0.903 / 0.855</td><td>0.681 / 0.787 / 0.715</td><td>228</td><td>0.99</td></tr>
+            <tr><td>U-Net, 8-flip TTA</td><td>0.930 / 0.904 / 0.858</td><td>0.696 / 0.805 / 0.728</td><td>123</td><td>3.5</td></tr>
+            <tr><td>SwinUNETR, 8-flip TTA</td><td>0.931 / 0.906 / 0.857</td><td>0.702 / 0.803 / 0.729</td><td>208</td><td>7.9</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Flipping did not remove most of SwinUNETR's false spots (228 to 208). What it did was reduce the number of scans that have any at all, from 50 to 41. The lesion-wise score is averaged per scan, so a few scans with many false spots cost less than many scans with one, and that is where the flips helped. The false spots are concentrated: about half of each model's come from its five worst scans.</p>
+
+      <h2>What this means</h2>
+      <p>Which architecture "wins" here depends on the metric and on the inference recipe. Report voxel Dice alone and it is a tie; report lesion-wise scores without test-time augmentation and the U-Net wins; add the flips and it is a tie again. A fair architecture comparison should fix augmentation and ensembling first and report lesion counts, not only mean scores. When two models are equally accurate, cost decides, and here the convolutional network is the cheaper one at every step.</p>
+
+      <h2>Limitations</h2>
+      <p>The lesion-wise metric is our own implementation of the published BraTS 2023 definition, not the official evaluation container, and it does not remove very small predicted spots; absolute lesion-wise scores may differ from the official ones, though both models are scored by the same code. Scans were resampled to 128&sup3; for training and the budget was 60 epochs, so absolute scores are below challenge-winning systems. There is one split of one public dataset and no external test set. This is research software, not a medical device.</p>
+
+      <div class="a-links">
+        <a class="btn btn-grad" href="https://github.com/MHKhan50/brats-glioma-segmentation" target="_blank" rel="noopener">Code on GitHub →</a>
+      </div>
+      <p class="a-ref">Data: BraTS 2023 adult glioma challenge (Baid et al., 2021, arXiv:2107.02314; Bakas et al., 2017, <i>Scientific Data</i> 4, 170117), obtained from Synapse under the BraTS data terms and not redistributed. Inter-rater agreement: Menze et al. (2015), <i>IEEE Transactions on Medical Imaging</i> 34(10), 1993&ndash;2024.</p>
+    </div>
+  </main>
+
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="brand" href="../index.html"><img class="mark" src="../images/logo.svg" alt=""><span><b>MASMATIX</b><small>Innovations</small></span></a><p class="f-tag">Software development, AI and digital marketing from Glasgow and Faisalabad.</p><div class="social">
+            <a href="https://www.facebook.com/p/Masmatix-Innovations-100011085391105/" target="_blank" rel="noopener" aria-label="Masmatix Innovations on Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v8h4v-8h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg></a>
+            <a href="https://x.com/masmatinovation" target="_blank" rel="noopener" aria-label="Masmatix Innovations on X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h4.6l4.1 5.8L17.6 3H20l-6.2 7.3L21 21h-4.6l-4.5-6.3L6.4 21H4l6.8-8L4 3zm3.3 1.6 9.9 14.8h1.5L8.8 4.6H7.3z"/></svg></a>
+            <a href="https://www.linkedin.com/company/masmatix-innovations/" target="_blank" rel="noopener" aria-label="Masmatix Innovations on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h3.6v12H4V9zm1.8-6a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2zM10 9h3.4v1.7h.1c.5-.9 1.7-2 3.5-2 3.7 0 4.4 2.4 4.4 5.6V21h-3.6v-5.9c0-1.4 0-3.2-2-3.2s-2.2 1.5-2.2 3.1v6H10V9z"/></svg></a>
+            <a href="https://www.instagram.com/masmatixinnovation/" target="_blank" rel="noopener" aria-label="Masmatix Innovations on Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a>
+            <a href="https://www.threads.net/@masmatixinnovation" target="_blank" rel="noopener" aria-label="Masmatix Innovations on Threads" title="Threads"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 11.1c-.1 0-.2-.1-.3-.1-.2-3.3-2-5.2-5-5.2h-.1c-1.8 0-3.3.8-4.2 2.1l1.7 1.1c.7-1 1.7-1.2 2.5-1.2h.1c1 0 1.8.3 2.3.9.4.4.6 1 .7 1.8-.8-.1-1.7-.2-2.6-.1-2.6.1-4.3 1.7-4.2 3.8.1 1.1.6 2 1.5 2.6.8.5 1.8.8 2.9.7 1.4-.1 2.5-.6 3.3-1.6.6-.7.9-1.7 1.1-2.9.7.4 1.2.9 1.4 1.6.5 1.1.5 2.9-1 4.4-1.3 1.3-2.9 1.9-5.3 1.9-2.6 0-4.6-.9-5.9-2.5C5.5 18 4.9 15.7 4.8 12c.1-3.7.7-6 2-7.6C8.1 2.8 10 2 12.7 2c2.7 0 4.7.9 6 2.5.7.8 1.1 1.8 1.4 2.9l2-.5c-.4-1.4-1-2.6-1.8-3.6C18.6 1.2 16.1 0 12.7 0h-.1C9.2 0 6.7 1.2 5.1 3.3 3.6 5.2 2.8 8 2.8 12c0 4 .8 6.8 2.3 8.7C6.7 22.8 9.2 24 12.6 24h.1c3 0 5.1-.8 6.8-2.5 2.3-2.2 2.2-5 1.4-6.8-.5-1.3-1.6-2.4-3-3.1l-1.3-.5zm-4.9 4.6c-1.1.1-2.3-.4-2.3-1.5 0-.8.6-1.7 2.4-1.8h.6c.7 0 1.3.1 1.9.2-.2 2.6-1.4 3-2.6 3.1z"/></svg></a></div></div>
+      <div><h2 class="fh">Services</h2><ul><li><a href="../index.html#services">Web applications</a></li><li><a href="../index.html#services">Mobile apps</a></li><li><a href="../index.html#services">Digital marketing</a></li></ul></div>
+      <div><h2 class="fh">AI &amp; Data</h2><ul><li><a href="../index.html#ai">Machine learning</a></li><li><a href="../index.html#ai">Data &amp; analytics</a></li><li><a href="../index.html#ai">Automation</a></li></ul></div>
+      <div><h2 class="fh">Company</h2><ul><li><a href="../index.html#about">About us</a></li><li><a href="../index.html#work">Our work</a></li><li><a href="../index.html#systems">Business systems</a></li><li><a href="../index.html#process">How we work</a></li><li><a href="./">Insights</a></li><li><a href="../index.html#contact">Contact</a></li><li><a href="../privacy.html">Privacy policy</a></li></ul></div>
+    </div>
+    <div class="legal">Masmatix Innovations Ltd is a private limited company registered in Scotland, company number SC845700. Registered office: 62 Kerrycroy Avenue, Glasgow, G42 0BQ. © <span id="yr">2026</span> Masmatix Innovations Ltd.</div>
+  </div>
+</footer>
+</body>
+</html>
