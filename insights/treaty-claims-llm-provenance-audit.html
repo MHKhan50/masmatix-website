@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Six small models check treaty claims, and each has a favourite answer | Masmatix Innovations</title>
+  <meta name="description" content="Six local LLMs verified 600 arms-control treaty claims against the UN record. Before a provenance audit they all scored 0.40–0.48 macro-F1; after it, 0.51–0.73. Each model also leans to one verdict, which the audit cannot fix.">
+  <meta name="author" content="Muzammal Hussain">
+  <link rel="canonical" href="https://masmatixinnovations.co.uk/insights/treaty-claims-llm-provenance-audit.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Six small models check treaty claims, and each has a favourite answer">
+  <meta property="og:description" content="Six local LLMs verified 600 arms-control treaty claims against the UN record. Before a provenance audit they all scored 0.40–0.48 macro-F1; after it, 0.51–0.73. Each model also leans to one verdict, which the audit cannot fix.">
+  <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/treaty-claims-llm-provenance-audit.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Masmatix Innovations home">
+      <img class="mark" src="../images/logo.svg" alt="">
+      <span><b>MASMATIX</b><small>Innovations</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#services">Services</a>
+      <a href="../index.html#ai">AI &amp; Data</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#process">How we work</a>
+      <a href="../index.html#about">About</a>
+      <a href="./">Insights</a>
+      <a class="btn btn-grad" href="../index.html#contact">Let's talk</a>
+    </nav>
+  </div>
+</header>
+
+  <main class="policy article">
+    <div class="wrap">
+      <a class="back" href="./">← All insights</a>
+      <p class="a-kicker">Experiment · Agentic AI · Fact-checking · Open data</p>
+      <h1>Six small models check treaty claims, and each has a favourite answer</h1>
+      <p class="a-sub">We asked six local language models whether 600 statements about nuclear arms-control treaties are supported by the UN record, then checked whether each answer cited a record that could back it.</p>
+      <p class="updated">By Muzammal Hussain · 2 December 2026 · Research update</p>
+
+      <p class="a-lede">"Pakistan has signed the CTBT" is a claim with a definite answer: the UNODA treaties database records, year by year, which countries signed or ratified the Partial Test-Ban Treaty, the NPT, the CTBT and the Treaty on the Prohibition of Nuclear Weapons. TreatyVerify is our benchmark of such claims. In this run, a language-model agent read the three most relevant records, gave a verdict and named the record it relied on. A short check in code, the <i>provenance audit</i>, then asked whether that record was retrieved, was about the right country and treaty, and covered the year in the claim. If not, the verdict became "insufficient evidence".</p>
+
+      <div class="a-keys">
+        <p class="a-keys-h">Key findings</p>
+        <ol>
+          <li><b>As given, the six models are close:</b> 0.40 to 0.48 macro-F1 on 600 test claims, where a lookup of the record scores 1.00.</li>
+          <li><b>After the provenance audit they spread out, from 0.51 to 0.73.</b> Qwen2.5 7B gains most (0.46 to 0.73). The two 3B models gain little, because few of their answers cite a record that does not cover the claimed year.</li>
+          <li><b>Each model has a default verdict.</b> Qwen2.5 1.5B calls 480 of 600 claims "contradicted", including 151 of the 200 true ones. Qwen2.5 3B almost never says "contradicted" (38 times); the Llama and Mistral models lean to "supported". The audit checks what was cited, not which way the verdict went, so it cannot fix this.</li>
+          <li><b>Claims about future years were fixed completely</b> by the audit for every model: a record that ends in 2025 cannot support a claim about 2030.</li>
+        </ol>
+      </div>
+
+      <figure class="a-fig">
+        <img src="../images/insights/treaty-claims-llm-provenance-audit.png" alt="Horizontal bar chart of six models. Macro-F1 as given and after the provenance audit: Qwen2.5 1.5B 0.400 and 0.565; Qwen2.5 3B 0.479 and 0.531; Llama 3.2 3B 0.479 and 0.508; Mistral 7B 0.472 and 0.627; Qwen2.5 7B 0.456 and 0.729; Llama 3.1 8B 0.429 and 0.674." loading="lazy">
+        <figcaption>Macro-F1 on the same 600 claims (200 supported, 200 contradicted, 200 insufficient evidence), before and after the provenance audit.</figcaption>
+      </figure>
+
+      <h2>The setup</h2>
+      <p>The claims are generated from the records of 197 countries, so every one has a known answer; the 600 test claims come from countries the trained baselines never saw. Each model read the same three retrieved records and the same prompt at temperature 0. Qwen2.5 1.5B ran on Kaggle; the other five ran on a MacBook through Ollama, with their model digests saved. The run also repeated our earlier Kaggle results exactly, and corrected one of them: the first audit did not remove the square brackets that models copy from record ids such as <code>[NPT:PAK]</code>, so it marked 548 of 600 answers as uncited and reported 0.17 for the 1.5B model. Read correctly, 8 of 600 are uncited and the score is 0.565.</p>
+
+      <h2>Results</h2>
+      <div class="a-table">
+        <table>
+          <thead><tr><th>Model</th><th>As given</th><th>After audit</th><th>Most frequent verdict</th></tr></thead>
+          <tbody>
+            <tr><td>Qwen2.5 1.5B (Kaggle)</td><td>0.400</td><td>0.565</td><td>contradicted (480)</td></tr>
+            <tr><td>Qwen2.5 3B</td><td>0.479</td><td>0.531</td><td>insufficient evidence (290)</td></tr>
+            <tr><td>Llama 3.2 3B</td><td>0.479</td><td>0.508</td><td>supported (380)</td></tr>
+            <tr><td>Mistral 7B</td><td>0.472</td><td>0.627</td><td>supported (430)</td></tr>
+            <tr><td>Qwen2.5 7B</td><td>0.456</td><td>0.729</td><td>contradicted (316)</td></tr>
+            <tr><td>Llama 3.1 8B</td><td>0.429</td><td>0.674</td><td>supported (392)</td></tr>
+            <tr><td>Lookup of the record (no LLM)</td><td>1.000</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Keeping only the claims where the audited model and a second verifier agree keeps 54–63% of claims at 89–95% accuracy; Qwen2.5 7B reaches 94.7% on 63% of claims. Claims with an exact date ("ratified on 2 May 1999") stay hard, because the record is yearly and the right answer is "insufficient evidence": five of the six models get 34% or fewer of them right even after the audit.</p>
+
+      <h2>What this means</h2>
+      <p>A citation check in code is cheap and worth having: it stopped every unsupported answer about the future, and it raised the 7B and 8B models by 0.16 to 0.27. But it is a check on evidence, not on judgement. A model that leans to "contradicted" or "supported" still does so after the audit, and that lean differs between models of the same family. For questions that have a record, the record itself is the better verifier: our lookup agent, which only parses the country, treaty and year and reads the record, is right every time. That is the design of our <a href="https://huggingface.co/spaces/MHkhan50/treaty-claim-check" target="_blank" rel="noopener">Treaty Claim Check</a> app: language understanding finds what is being claimed, and the record decides.</p>
+
+      <h2>Limitations</h2>
+      <p>The claims come from templates, so the lookup agent's perfect score shows that this version of the task is solvable with a parser, not that fact-checking is solved; real-world claims are messier. The records are those of Our World in Data's copy of the UNODA database, which simplifies some actions. The local runs used a TF-IDF classifier as the second verifier, while the Kaggle run used a cross-encoder, so the agreement figures are not directly comparable. One run per model at temperature 0. Public treaty status only; no weapons information is involved.</p>
+
+      <div class="a-links">
+        <a class="btn btn-grad" href="https://github.com/MHKhan50/treaty-status-claim-verification" target="_blank" rel="noopener">Code, data and all 3,600 answers on GitHub →</a>
+      </div>
+      <p class="a-ref">Data: UNODA Treaties Database, via Our World in Data (CC BY 4.0). Software: Hussain, M. (2026). TreatyVerify: treaty-status claim verification. GitHub, MHKhan50/treaty-status-claim-verification.</p>
+    </div>
+  </main>
+
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="brand" href="../index.html"><img class="mark" src="../images/logo.svg" alt=""><span><b>MASMATIX</b><small>Innovations</small></span></a><p class="f-tag">Software development, AI and digital marketing from Glasgow and Faisalabad.</p><div class="social">
+            <a href="https://www.facebook.com/p/Masmatix-Innovations-100011085391105/" target="_blank" rel="noopener" aria-label="Masmatix Innovations on Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v8h4v-8h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg></a>
+            <a href="https://x.com/masmatinovation" target="_blank" rel="noopener" aria-label="Masmatix Innovations on X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h4.6l4.1 5.8L17.6 3H20l-6.2 7.3L21 21h-4.6l-4.5-6.3L6.4 21H4l6.8-8L4 3zm3.3 1.6 9.9 14.8h1.5L8.8 4.6H7.3z"/></svg></a>
+            <a href="https://www.linkedin.com/company/masmatix-innovations/" target="_blank" rel="noopener" aria-label="Masmatix Innovations on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h3.6v12H4V9zm1.8-6a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2zM10 9h3.4v1.7h.1c.5-.9 1.7-2 3.5-2 3.7 0 4.4 2.4 4.4 5.6V21h-3.6v-5.9c0-1.4 0-3.2-2-3.2s-2.2 1.5-2.2 3.1v6H10V9z"/></svg></a>
+            <a href="https://www.instagram.com/masmatixinnovation/" target="_blank" rel="noopener" aria-label="Masmatix Innovations on Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a>
+            <a href="https://www.threads.net/@masmatixinnovation" target="_blank" rel="noopener" aria-label="Masmatix Innovations on Threads" title="Threads"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 11.1c-.1 0-.2-.1-.3-.1-.2-3.3-2-5.2-5-5.2h-.1c-1.8 0-3.3.8-4.2 2.1l1.7 1.1c.7-1 1.7-1.2 2.5-1.2h.1c1 0 1.8.3 2.3.9.4.4.6 1 .7 1.8-.8-.1-1.7-.2-2.6-.1-2.6.1-4.3 1.7-4.2 3.8.1 1.1.6 2 1.5 2.6.8.5 1.8.8 2.9.7 1.4-.1 2.5-.6 3.3-1.6.6-.7.9-1.7 1.1-2.9.7.4 1.2.9 1.4 1.6.5 1.1.5 2.9-1 4.4-1.3 1.3-2.9 1.9-5.3 1.9-2.6 0-4.6-.9-5.9-2.5C5.5 18 4.9 15.7 4.8 12c.1-3.7.7-6 2-7.6C8.1 2.8 10 2 12.7 2c2.7 0 4.7.9 6 2.5.7.8 1.1 1.8 1.4 2.9l2-.5c-.4-1.4-1-2.6-1.8-3.6C18.6 1.2 16.1 0 12.7 0h-.1C9.2 0 6.7 1.2 5.1 3.3 3.6 5.2 2.8 8 2.8 12c0 4 .8 6.8 2.3 8.7C6.7 22.8 9.2 24 12.6 24h.1c3 0 5.1-.8 6.8-2.5 2.3-2.2 2.2-5 1.4-6.8-.5-1.3-1.6-2.4-3-3.1l-1.3-.5zm-4.9 4.6c-1.1.1-2.3-.4-2.3-1.5 0-.8.6-1.7 2.4-1.8h.6c.7 0 1.3.1 1.9.2-.2 2.6-1.4 3-2.6 3.1z"/></svg></a></div></div>
+      <div><h2 class="fh">Services</h2><ul><li><a href="../index.html#services">Web applications</a></li><li><a href="../index.html#services">Mobile apps</a></li><li><a href="../index.html#services">Digital marketing</a></li></ul></div>
+      <div><h2 class="fh">AI &amp; Data</h2><ul><li><a href="../index.html#ai">Machine learning</a></li><li><a href="../index.html#ai">Data &amp; analytics</a></li><li><a href="../index.html#ai">Automation</a></li></ul></div>
+      <div><h2 class="fh">Company</h2><ul><li><a href="../index.html#about">About us</a></li><li><a href="../index.html#work">Our work</a></li><li><a href="../index.html#systems">Business systems</a></li><li><a href="../index.html#process">How we work</a></li><li><a href="./">Insights</a></li><li><a href="../index.html#contact">Contact</a></li><li><a href="../privacy.html">Privacy policy</a></li></ul></div>
+    </div>
+    <div class="legal">Masmatix Innovations Ltd is a private limited company registered in Scotland, company number SC845700. Registered office: 62 Kerrycroy Avenue, Glasgow, G42 0BQ. © <span id="yr">2026</span> Masmatix Innovations Ltd.</div>
+  </div>
+</footer>
+</body>
+</html>
