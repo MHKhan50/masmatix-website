@@ -46,7 +46,7 @@
     <p class="a-kicker">Experiment · Pakistan · Forecasting</p>
     <h1>I tried to predict next week's price shocks in 17 Pakistani cities. Past prices could not do it</h1>
     <p class="a-sub">Using the Pakistan Bureau of Statistics' weekly city prices, I tested whether a simple model could warn of next week's sharp price rises. It could not, and that result says something about how these shocks happen.</p>
-    <p class="updated">By Muzammal Hussain · 9 November 2026 · 5 min read</p>
+    <p class="updated">By Muzammal Hussain · 9 November 2026 · updated 4 December 2026 · 5 min read</p>
     <p class="a-lede">Every week the Pakistan Bureau of Statistics (PBS) publishes the prices of 51 essential items in 17 cities for its Sensitive Price Indicator. For a family that spends close to half its budget on food, a sudden jump in the price of tomatoes, onions or chicken matters. I wanted to know whether those jumps can be seen coming a week ahead from the price history alone.</p>
 
     <div class="a-keys">
@@ -107,8 +107,11 @@
 
     <h2>What comes next</h2>
     <p>The next step is to build several years of weekly PBS prices, add calendar, fuel and seasonal signals, and test over many rolling periods rather than one. That will show which items and cities are predictable at all, and which are not.</p>
+    <p><b>Update, 4 December 2026.</b> I ran the whole pipeline again from scratch, on a MacBook and on Kaggle, from the same pinned data file. Every number in this article came out the same. The metrics for all three thresholds are now in the repository (release v0.2.0), and the full run is a public Kaggle notebook that downloads and checks the data itself.</p>
+
     <div class="a-links">
       <a class="btn btn-grad" href="https://github.com/MHKhan50/pakistan-essential-price-shock-early-warning-v0.1.0">View code</a>
+      <a class="btn" href="https://www.kaggle.com/code/muzammalhussain11/pakpricesentinel-weekly-price-shocks-in-pakistan" target="_blank" rel="noopener">Run it on Kaggle</a>
     </div>
     <p class="a-ref">Data: Pakistan Bureau of Statistics, weekly Sensitive Price Indicator city and item annexes, via the OpenDoc Pakistan "Pakistan Inflation and SPI Prices" dataset (file revision 54c5231). Context: IPC Pakistan analysis, April 2026; FEWS NET Pakistan Food Security Outlook, June 2026. Conformal prediction intervals follow the split-conformal method.</p>
   </div>
