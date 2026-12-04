@@ -142,6 +142,13 @@
       <li>This is a research experiment, not a medical device, and must not be used for diagnosis.</li>
     </ul>
 
+    <h2>Check your own data, reuse the model</h2>
+    <p><strong>Update, December 2026.</strong> Two parts of this work are now on Hugging Face. The first is a small browser tool: drop in any CSV and it shows how many rows are exact copies and what share of a random test split is already in training. On a file like the shared 1,025-row heart data the answer is above 90%. The file is checked in your browser and never uploaded. The second is the logistic regression from this study, trained on all 918 unique records. It comes as a scikit-learn file and as plain JSON that runs without scikit-learn. Its model card lists the calibration for each hospital, and the model is for research only, not for patients. Before publishing, the release notebook rebuilt the leave-one-hospital-out results and matched every AUROC above to four decimals.</p>
+    <div class="a-links">
+      <a class="btn btn-grad" href="https://huggingface.co/spaces/MHkhan50/tabular-leakage-check" target="_blank" rel="noopener">Try the leakage check →</a>
+      <a class="btn btn-grad" href="https://huggingface.co/MHkhan50/heart-disease-uci-logreg" target="_blank" rel="noopener">Model and model card →</a>
+    </div>
+
     <h2>Reproduce the experiment</h2>
     <p>The repository has the full pipeline as a Python package with tests, the Kaggle notebook, and every table and figure in this article. The whole notebook runs on a free Kaggle CPU; TabPFN is the slowest part.</p>
     <div class="a-links">
