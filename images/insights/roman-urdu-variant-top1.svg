@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<rect width="900" height="440" fill="white"/>
+<text x="70" y="26" font-size="16" font-weight="bold" fill="#1a1a1a">Top-1 accuracy by how far the variant is from its common spelling</text>
+<rect x="70" y="40" width="12" height="12" rx="2" fill="#E3A800"/><text x="88" y="51" fill="#333">Edit distance</text>
+<rect x="211.60000000000002" y="40" width="12" height="12" rx="2" fill="#5FA65A"/><text x="229.60000000000002" y="51" fill="#333">Character n-grams</text>
+<rect x="382.0" y="40" width="12" height="12" rx="2" fill="#1F4E9C"/><text x="400.0" y="51" fill="#333">Phonetic key + edit distance</text>
+<line x1="70" x2="880" y1="360.0" y2="360.0" stroke="#e5e5e5"/><text x="62" y="364.0" text-anchor="end" fill="#666">0.0</text>
+<line x1="70" x2="880" y1="302.0" y2="302.0" stroke="#e5e5e5"/><text x="62" y="306.0" text-anchor="end" fill="#666">0.2</text>
+<line x1="70" x2="880" y1="244.0" y2="244.0" stroke="#e5e5e5"/><text x="62" y="248.0" text-anchor="end" fill="#666">0.4</text>
+<line x1="70" x2="880" y1="186.0" y2="186.0" stroke="#e5e5e5"/><text x="62" y="190.0" text-anchor="end" fill="#666">0.6</text>
+<line x1="70" x2="880" y1="128.0" y2="128.0" stroke="#e5e5e5"/><text x="62" y="132.0" text-anchor="end" fill="#666">0.8</text>
+<line x1="70" x2="880" y1="70.0" y2="70.0" stroke="#e5e5e5"/><text x="62" y="74.0" text-anchor="end" fill="#666">1.0</text>
+<path d="M102.4,360 V167.7 Q102.4,163.7 106.4,163.7 H143.0 Q147.0,163.7 147.0,167.7 V360 Z" fill="#E3A800"><title>Edit distance: 0.677</title></path>
+<text x="124.7" y="158.7" text-anchor="middle" font-size="11" fill="#333">0.68</text>
+<path d="M149.0,360 V147.9 Q149.0,143.9 153.0,143.9 H189.5 Q193.5,143.9 193.5,147.9 V360 Z" fill="#5FA65A"><title>Character n-grams: 0.745</title></path>
+<text x="171.3" y="138.9" text-anchor="middle" font-size="11" fill="#333">0.74</text>
+<path d="M195.5,360 V123.9 Q195.5,119.9 199.5,119.9 H236.1 Q240.1,119.9 240.1,123.9 V360 Z" fill="#1F4E9C"><title>Phonetic key + edit distance: 0.828</title></path>
+<text x="217.8" y="114.9" text-anchor="middle" font-size="11" fill="#333">0.83</text>
+<text x="171.2" y="382" text-anchor="middle" fill="#1a1a1a">Distance 1</text><text x="171.2" y="400" text-anchor="middle" fill="#666" font-size="12">(6,863) variants</text>
+<path d="M304.9,360 V272.1 Q304.9,268.1 308.9,268.1 H345.5 Q349.5,268.1 349.5,272.1 V360 Z" fill="#E3A800"><title>Edit distance: 0.317</title></path>
+<text x="327.2" y="263.1" text-anchor="middle" font-size="11" fill="#333">0.32</text>
+<path d="M351.5,360 V281.6 Q351.5,277.6 355.5,277.6 H392.0 Q396.0,277.6 396.0,281.6 V360 Z" fill="#5FA65A"><title>Character n-grams: 0.284</title></path>
+<text x="373.8" y="272.6" text-anchor="middle" font-size="11" fill="#333">0.28</text>
+<path d="M398.0,360 V201.6 Q398.0,197.6 402.0,197.6 H438.6 Q442.6,197.6 442.6,201.6 V360 Z" fill="#1F4E9C"><title>Phonetic key + edit distance: 0.560</title></path>
+<text x="420.3" y="192.6" text-anchor="middle" font-size="11" fill="#333">0.56</text>
+<text x="373.8" y="382" text-anchor="middle" fill="#1a1a1a">Distance 2</text><text x="373.8" y="400" text-anchor="middle" fill="#666" font-size="12">(3,080) variants</text>
+<path d="M507.4,360 V317.9 Q507.4,313.9 511.4,313.9 H548.0 Q552.0,313.9 552.0,317.9 V360 Z" fill="#E3A800"><title>Edit distance: 0.159</title></path>
+<text x="529.7" y="308.9" text-anchor="middle" font-size="11" fill="#333">0.16</text>
+<path d="M554.0,360 V342.0 Q554.0,338.0 558.0,338.0 H594.5 Q598.5,338.0 598.5,342.0 V360 Z" fill="#5FA65A"><title>Character n-grams: 0.076</title></path>
+<text x="576.2" y="333.0" text-anchor="middle" font-size="11" fill="#333">0.08</text>
+<path d="M600.5,360 V268.9 Q600.5,264.9 604.5,264.9 H641.1 Q645.1,264.9 645.1,268.9 V360 Z" fill="#1F4E9C"><title>Phonetic key + edit distance: 0.328</title></path>
+<text x="622.8" y="259.9" text-anchor="middle" font-size="11" fill="#333">0.33</text>
+<text x="576.2" y="382" text-anchor="middle" fill="#1a1a1a">Distance 3+</text><text x="576.2" y="400" text-anchor="middle" fill="#666" font-size="12">(922) variants</text>
+<path d="M709.9,360 V210.0 Q709.9,206.0 713.9,206.0 H750.5 Q754.5,206.0 754.5,210.0 V360 Z" fill="#E3A800"><title>Edit distance: 0.531</title></path>
+<text x="732.2" y="201.0" text-anchor="middle" font-size="11" fill="#333">0.53</text>
+<path d="M756.5,360 V202.2 Q756.5,198.2 760.5,198.2 H797.0 Q801.0,198.2 801.0,202.2 V360 Z" fill="#5FA65A"><title>Character n-grams: 0.558</title></path>
+<text x="778.7" y="193.2" text-anchor="middle" font-size="11" fill="#333">0.56</text>
+<path d="M803.0,360 V158.1 Q803.0,154.1 807.0,154.1 H843.6 Q847.6,154.1 847.6,158.1 V360 Z" fill="#1F4E9C"><title>Phonetic key + edit distance: 0.710</title></path>
+<text x="825.3" y="149.1" text-anchor="middle" font-size="11" fill="#333">0.71</text>
+<text x="778.8" y="382" text-anchor="middle" fill="#1a1a1a">All</text><text x="778.8" y="400" text-anchor="middle" fill="#666" font-size="12">(10,865) variants</text>
+<line x1="70" x2="880" y1="360" y2="360" stroke="#999"/>
+<text transform="translate(18,215.0) rotate(-90)" text-anchor="middle" fill="#666">Top-1 accuracy</text></svg>
