@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Asking a 3B model to cite its sources halved its accuracy. Asking for the evidence first fixed it.</title>
+  <meta name="description" content="Four local models answered 200 HotpotQA questions with and without sentence citations. Citations cost nothing for three models, but qwen2.5:3b fell from 0.41 to 0.19 exact match. An ablation shows the cause is the order: answer first, then evidence. Listing the evidence first restored 0.41.">
+  <meta name="author" content="Muzammal Hussain">
+  <link rel="canonical" href="https://masmatixinnovations.co.uk/insights/rag-citation-order-small-models.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Asking a 3B model to cite its sources halved its accuracy. Asking for the evidence first fixed it.">
+  <meta property="og:description" content="Four local models answered 200 HotpotQA questions with and without sentence citations. Citations cost nothing for three models, but qwen2.5:3b fell from 0.41 to 0.19 exact match. An ablation shows the cause is the order: answer first, then evidence. Listing the evidence first restored 0.41.">
+  <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/rag-citation-order-small-models.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Masmatix Innovations home">
+      <img class="mark" src="../images/logo.svg" alt="">
+      <span><b>MASMATIX</b><small>Innovations</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#services">Services</a>
+      <a href="../index.html#ai">AI &amp; Data</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#process">How we work</a>
+      <a href="../index.html#about">About</a>
+      <a href="./">Insights</a>
+      <a class="btn btn-grad" href="../index.html#contact">Let's talk</a>
+    </nav>
+  </div>
+</header>
+
+  <main class="policy article">
+  <div class="wrap">
+    <a class="back" href="./">← All insights</a>
+    <p class="a-kicker">Experiment · Agentic AI · Retrieval-augmented generation · Local LLMs</p>
+    <h1>Asking a 3B model to cite its sources halved its accuracy. Asking for the evidence first fixed it.</h1>
+    <p class="a-sub">Retrieval-augmented answers are trusted because they come with sources. What happens to a small model's answer when you ask for them?</p>
+    <p class="updated">By Muzammal Hussain · 6 December 2026 · 6 min read</p>
+    <p class="a-lede">A retrieval-augmented system answers from paragraphs it has fetched, and users trust the answer more when it points to the sentences behind it. I wanted to know two things about small models that run on a laptop. Does asking for citations change the answer itself? And can a cheap check in code tell grounded answers from ungrounded ones?</p>
+
+    <div class="a-keys">
+      <h2>Key findings</h2>
+      <ul>
+        <li>For three of four models, asking for citations changed exact match by less than 0.04, and every interval included zero.</li>
+        <li>For qwen2.5:3b, it cut exact match from 0.41 to 0.19. Its JSON was always valid; it gave a different answer in 123 of 200 questions.</li>
+        <li>An ablation found the cause: the order. JSON alone and "cite, then answer" both left it at 0.41. Only "answer, then cite" in one reply broke it.</li>
+        <li>Citations were precise (0.66 to 0.73 for the larger models) but incomplete: they found fewer than half of the gold sentences, usually one hop of a two-hop question.</li>
+        <li>A code check (cited ids exist and contain the answer) separated better from worse answers, but passing answers were still wrong about half the time.</li>
+      </ul>
+    </div>
+
+    <h2>What was tested?</h2>
+    <p>HotpotQA gives every question ten paragraphs, two relevant and eight distractors, and marks the exact supporting sentences. I took a fixed sample of 200 questions from the development set and gave every sentence an id such as <code>[P3S2]</code>. Four models ran through Ollama on a MacBook at temperature 0: llama3.1:8b, qwen2.5:7b, llama3.2:3b and qwen2.5:3b. Each answered every question in plain form and again as JSON with a list of cited sentence ids.</p>
+    <p>The citation prompt changes three things at once: the output format, a second task, and the order of answer and evidence. A second run separated them on the same questions with three more prompts: JSON without citations, evidence listed before the answer, and a two-step version where the plain answer is fixed first and the model is then asked to cite it.</p>
+
+    <figure class="a-fig">
+      <img src="../images/insights/rag-citation-order-em.svg" alt="Grouped bar chart of exact match for four models under four prompt formats. All bars are between 0.40 and 0.54 except qwen2.5:3b with answer then cite, which drops to 0.19." loading="lazy">
+      <figcaption>Figure 1. Exact match by prompt format. Only one bar falls: the smallest Qwen when it answers before it lists its evidence.</figcaption>
+    </figure>
+
+    <h2>Results</h2>
+    <div class="a-table">
+      <table>
+        <thead><tr><th>Model</th><th>Answer only</th><th>Answer, then cite</th><th>Citation precision</th><th>Citation recall</th><th>Passes check</th></tr></thead>
+        <tbody>
+          <tr><td>llama3.1:8b</td><td>0.500</td><td>0.515</td><td>0.726</td><td>0.467</td><td>81.5%</td></tr>
+          <tr><td>qwen2.5:7b</td><td>0.500</td><td>0.510</td><td>0.663</td><td>0.464</td><td>75.0%</td></tr>
+          <tr><td>llama3.2:3b</td><td>0.400</td><td>0.440</td><td>0.502</td><td>0.487</td><td>77.5%</td></tr>
+          <tr><td><strong>qwen2.5:3b</strong></td><td>0.410</td><td><strong>0.195</strong></td><td>0.469</td><td>0.300</td><td>38.0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Exact match is SQuAD-style. Intervals in the repository come from a paired bootstrap over questions; for qwen2.5:3b the drop is −0.215 [−0.280, −0.155].</p>
+
+    <h2>What I noticed</h2>
+    <ul>
+      <li>The failure is about reasoning, not format. A small model that commits to an answer and is then asked to justify it often switches to an answer taken from a single cited paragraph, which breaks two-hop questions.</li>
+      <li>The fix is free for that model: ask for the evidence first. Citing a fixed answer in a second step gave it its best citation F1 (0.41, up from 0.35) without touching the answer.</li>
+      <li>No order is best for every model. qwen2.5:7b cited best with evidence first (F1 0.62); llama3.1:8b with the answer fixed (0.56). Prompt order is a setting to test per model, not a default to assume.</li>
+      <li>"Right answer, wrong source" was rare (3 to 4.5% of answers). The more common gap is a missing hop: about 1.6 sentences cited where the gold set has two or more.</li>
+      <li>The code check is useful for routing. Its gap is largest where the model is weakest (qwen2.5:3b: 0.38 exact match when it passes, 0.08 when it fails), but it cannot certify an answer.</li>
+    </ul>
+
+    <h2>Limitations</h2>
+    <ul>
+      <li>One sample of 200 development questions, one prompt wording per condition and one run per model at temperature 0.</li>
+      <li>Exact match undercounts correct paraphrases, and the gold sentences are the minimum evidence, so a sensible extra citation lowers precision.</li>
+      <li>The models are small and use Ollama's default quantisation. Larger models may not show the order effect at all.</li>
+    </ul>
+
+    <h2>Reproduce the experiment</h2>
+    <p>The repository downloads the data, runs the four models and the ablation, and stores every reply without dataset text. With Ollama installed, <code>bash scripts/run_mac.sh</code> and then <code>bash scripts/run_ablation_mac.sh</code> repeat both runs; they resume where they stopped.</p>
+    <div class="a-links">
+      <a class="btn btn-grad" href="https://github.com/MHKhan50/rag-evidence-grounding-eval">View code and results</a>
+    </div>
+    <p class="a-ref">Data: HotpotQA (Yang et al., 2018, EMNLP; CC BY-SA 4.0). Related work: <a href="https://arxiv.org/abs/2305.14627">ALCE</a> (Gao et al., 2023) on generating text with citations, and Liu, Zhang and Liang (2023) on verifiability in generative search engines. See also my earlier test of <a href="evidence-gated-rag-refresh.html">evidence-gated RAG refresh</a>.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="brand" href="../index.html"><img class="mark" src="../images/logo.svg" alt=""><span><b>MASMATIX</b><small>Innovations</small></span></a><p class="f-tag">Software development, AI and digital marketing from Glasgow and Faisalabad.</p><div class="social">
+            <a href="https://www.facebook.com/p/Masmatix-Innovations-100011085391105/" target="_blank" rel="noopener" aria-label="Masmatix Innovations on Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v8h4v-8h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg></a>
+            <a href="https://x.com/masmatinovation" target="_blank" rel="noopener" aria-label="Masmatix Innovations on X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h4.6l4.1 5.8L17.6 3H20l-6.2 7.3L21 21h-4.6l-4.5-6.3L6.4 21H4l6.8-8L4 3zm3.3 1.6 9.9 14.8h1.5L8.8 4.6H7.3z"/></svg></a>
+            <a href="https://www.linkedin.com/company/masmatix-innovations/" target="_blank" rel="noopener" aria-label="Masmatix Innovations on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h3.6v12H4V9zm1.8-6a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2zM10 9h3.4v1.7h.1c.5-.9 1.7-2 3.5-2 3.7 0 4.4 2.4 4.4 5.6V21h-3.6v-5.9c0-1.4 0-3.2-2-3.2s-2.2 1.5-2.2 3.1v6H10V9z"/></svg></a>
+            <a href="https://www.instagram.com/masmatixinnovation/" target="_blank" rel="noopener" aria-label="Masmatix Innovations on Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a>
+            <a href="https://www.threads.net/@masmatixinnovation" target="_blank" rel="noopener" aria-label="Masmatix Innovations on Threads" title="Threads"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 11.1c-.1 0-.2-.1-.3-.1-.2-3.3-2-5.2-5-5.2h-.1c-1.8 0-3.3.8-4.2 2.1l1.7 1.1c.7-1 1.7-1.2 2.5-1.2h.1c1 0 1.8.3 2.3.9.4.4.6 1 .7 1.8-.8-.1-1.7-.2-2.6-.1-2.6.1-4.3 1.7-4.2 3.8.1 1.1.6 2 1.5 2.6.8.5 1.8.8 2.9.7 1.4-.1 2.5-.6 3.3-1.6.6-.7.9-1.7 1.1-2.9.7.4 1.2.9 1.4 1.6.5 1.1.5 2.9-1 4.4-1.3 1.3-2.9 1.9-5.3 1.9-2.6 0-4.6-.9-5.9-2.5C5.5 18 4.9 15.7 4.8 12c.1-3.7.7-6 2-7.6C8.1 2.8 10 2 12.7 2c2.7 0 4.7.9 6 2.5.7.8 1.1 1.8 1.4 2.9l2-.5c-.4-1.4-1-2.6-1.8-3.6C18.6 1.2 16.1 0 12.7 0h-.1C9.2 0 6.7 1.2 5.1 3.3 3.6 5.2 2.8 8 2.8 12c0 4 .8 6.8 2.3 8.7C6.7 22.8 9.2 24 12.6 24h.1c3 0 5.1-.8 6.8-2.5 2.3-2.2 2.2-5 1.4-6.8-.5-1.3-1.6-2.4-3-3.1l-1.3-.5zm-4.9 4.6c-1.1.1-2.3-.4-2.3-1.5 0-.8.6-1.7 2.4-1.8h.6c.7 0 1.3.1 1.9.2-.2 2.6-1.4 3-2.6 3.1z"/></svg></a></div></div>
+      <div><h2 class="fh">Services</h2><ul><li><a href="../index.html#services">Web applications</a></li><li><a href="../index.html#services">Mobile apps</a></li><li><a href="../index.html#services">Digital marketing</a></li></ul></div>
+      <div><h2 class="fh">AI &amp; Data</h2><ul><li><a href="../index.html#ai">Machine learning</a></li><li><a href="../index.html#ai">Data &amp; analytics</a></li><li><a href="../index.html#ai">Automation</a></li></ul></div>
+      <div><h2 class="fh">Company</h2><ul><li><a href="../index.html#about">About us</a></li><li><a href="../index.html#work">Our work</a></li><li><a href="../index.html#systems">Business systems</a></li><li><a href="../index.html#process">How we work</a></li><li><a href="./">Insights</a></li><li><a href="../index.html#contact">Contact</a></li><li><a href="../privacy.html">Privacy policy</a></li></ul></div>
+    </div>
+    <div class="legal">Masmatix Innovations Ltd is a private limited company registered in Scotland, company number SC845700. Registered office: 62 Kerrycroy Avenue, Glasgow, G42 0BQ. © <span id="yr">2026</span> Masmatix Innovations Ltd.</div>
+  </div>
+</footer>
+</body>
+</html>

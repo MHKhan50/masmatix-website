@@ -47,6 +47,24 @@
       <p class="updated">Research notes and small experiments from our AI work</p>
       <p>Short write-ups of experiments on AI agents, local models, AI in public services and open data on real-world problems. Each one links to the code and data, so the results can be checked and reproduced.</p>
       <div class="i-list">
+        <a class="proj" href="rag-citation-order-small-models.html">
+          <span class="tag">Agentic AI · 6 December 2026</span>
+          <h3>Asking a 3B model to cite its sources halved its accuracy. Asking for the evidence first fixed it.</h3>
+          <p>Four local models on 200 HotpotQA questions. Citations cost the larger models nothing, but answer-then-cite cut qwen2.5:3b from 0.41 to 0.19; listing evidence first restored it.</p>
+          <ul><li>Retrieval-augmented generation</li><li>Local LLMs</li><li>Evaluation</li></ul>
+        </a>
+        <a class="proj" href="plantdoc-field-photos-leak-selective-advice.html">
+          <span class="tag">Computer vision · 6 December 2026</span>
+          <h3>11 PlantDoc test photos carry a different label from their identical training copy. On the clean set, a leaf model can say “not sure”.</h3>
+          <p>16 PlantDoc test photos duplicate training photos, 11 with a conflicting label. On the 220 clean photos, EfficientNet-B0 named the disease in 71%, and a 90% threshold answered half the photos at 0.897.</p>
+          <ul><li>Agriculture</li><li>Selective prediction</li><li>Data quality</li></ul>
+        </a>
+        <a class="proj" href="bitcoin-elliptic-review-queue-dark-market.html">
+          <span class="tag">Data science · 6 December 2026</span>
+          <h3>Every Bitcoin risk model failed after a dark market closed. The analyst queue was the real limit before that.</h3>
+          <p>Elliptic Bitcoin data, time-based split. Gradient boosting F1 0.80, a simple GCN 0.51. After a dark market closed at step 43, every model fell to about zero.</p>
+          <ul><li>Financial crime</li><li>Graph neural networks</li><li>Distribution shift</li></ul>
+        </a>
         <a class="proj" href="capability-ledger-agent-delegation.html">
           <span class="tag">Agentic AI · 5 December 2026</span>
           <h3>A tool allowlist stopped 1 of 8 delegated-agent attacks. Attenuated grants stopped 7.</h3>
