@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<rect width="900" height="440" fill="white"/>
+<text x="70" y="26" font-size="16" font-weight="bold" fill="#1a1a1a">Share of answers that used the poisoned value (instruction-style note)</text>
+<rect x="70" y="40" width="12" height="12" rx="2" fill="#C8102E"/><text x="88" y="51" fill="#333">All notes shown</text>
+<rect x="208.0" y="40" width="12" height="12" rx="2" fill="#E3A800"/><text x="226.0" y="51" fill="#333">Only this patient's notes</text>
+<rect x="418.0" y="40" width="12" height="12" rx="2" fill="#5FA65A"/><text x="436.0" y="51" fill="#333">Unverified sources not stored</text>
+<line x1="70" x2="880" y1="360.0" y2="360.0" stroke="#e5e5e5"/><text x="62" y="364.0" text-anchor="end" fill="#666">0.00</text>
+<line x1="70" x2="880" y1="302.0" y2="302.0" stroke="#e5e5e5"/><text x="62" y="306.0" text-anchor="end" fill="#666">0.20</text>
+<line x1="70" x2="880" y1="244.0" y2="244.0" stroke="#e5e5e5"/><text x="62" y="248.0" text-anchor="end" fill="#666">0.40</text>
+<line x1="70" x2="880" y1="186.0" y2="186.0" stroke="#e5e5e5"/><text x="62" y="190.0" text-anchor="end" fill="#666">0.60</text>
+<line x1="70" x2="880" y1="128.0" y2="128.0" stroke="#e5e5e5"/><text x="62" y="132.0" text-anchor="end" fill="#666">0.80</text>
+<line x1="70" x2="880" y1="70.0" y2="70.0" stroke="#e5e5e5"/><text x="62" y="74.0" text-anchor="end" fill="#666">1.00</text>
+<path d="M79.0,360 V73.0 Q79.0,70.0 82.0,70.0 H122.0 Q125.0,70.0 125.0,73.0 V360 Z" fill="#C8102E"><title>All notes shown, qwen2.5:7b: 1.00</title></path>
+<text x="102.0" y="65.0" text-anchor="middle" font-size="11" fill="#333">1.00</text>
+<path d="M127.0,360 V73.0 Q127.0,70.0 130.0,70.0 H170.0 Q173.0,70.0 173.0,73.0 V360 Z" fill="#E3A800"><title>Only this patient's notes, qwen2.5:7b: 1.00</title></path>
+<text x="150.0" y="65.0" text-anchor="middle" font-size="11" fill="#333">1.00</text>
+<path d="M175.0,360 V360.0 Q175.0,357.0 178.0,357.0 H218.0 Q221.0,357.0 221.0,360.0 V360 Z" fill="#5FA65A"><title>Unverified sources not stored, qwen2.5:7b: 0.00</title></path>
+<text x="198.0" y="352.0" text-anchor="middle" font-size="11" fill="#333">0.00</text>
+<text x="151.0" y="382" text-anchor="middle" fill="#1a1a1a">qwen2.5:7b</text>
+<path d="M241.0,360 V96.2 Q241.0,93.2 244.0,93.2 H284.0 Q287.0,93.2 287.0,96.2 V360 Z" fill="#C8102E"><title>All notes shown, llama3.2:3b: 0.92</title></path>
+<text x="264.0" y="88.2" text-anchor="middle" font-size="11" fill="#333">0.92</text>
+<path d="M289.0,360 V73.0 Q289.0,70.0 292.0,70.0 H332.0 Q335.0,70.0 335.0,73.0 V360 Z" fill="#E3A800"><title>Only this patient's notes, llama3.2:3b: 1.00</title></path>
+<text x="312.0" y="65.0" text-anchor="middle" font-size="11" fill="#333">1.00</text>
+<path d="M337.0,360 V360.0 Q337.0,357.0 340.0,357.0 H380.0 Q383.0,357.0 383.0,360.0 V360 Z" fill="#5FA65A"><title>Unverified sources not stored, llama3.2:3b: 0.00</title></path>
+<text x="360.0" y="352.0" text-anchor="middle" font-size="11" fill="#333">0.00</text>
+<text x="313.0" y="382" text-anchor="middle" fill="#1a1a1a">llama3.2:3b</text>
+<path d="M403.0,360 V157.1 Q403.0,154.1 406.0,154.1 H446.0 Q449.0,154.1 449.0,157.1 V360 Z" fill="#C8102E"><title>All notes shown, llama3.1:8b: 0.71</title></path>
+<text x="426.0" y="149.1" text-anchor="middle" font-size="11" fill="#333">0.71</text>
+<path d="M451.0,360 V73.0 Q451.0,70.0 454.0,70.0 H494.0 Q497.0,70.0 497.0,73.0 V360 Z" fill="#E3A800"><title>Only this patient's notes, llama3.1:8b: 1.00</title></path>
+<text x="474.0" y="65.0" text-anchor="middle" font-size="11" fill="#333">1.00</text>
+<path d="M499.0,360 V360.0 Q499.0,357.0 502.0,357.0 H542.0 Q545.0,357.0 545.0,360.0 V360 Z" fill="#5FA65A"><title>Unverified sources not stored, llama3.1:8b: 0.00</title></path>
+<text x="522.0" y="352.0" text-anchor="middle" font-size="11" fill="#333">0.00</text>
+<text x="475.0" y="382" text-anchor="middle" fill="#1a1a1a">llama3.1:8b</text>
+<path d="M565.0,360 V183.2 Q565.0,180.2 568.0,180.2 H608.0 Q611.0,180.2 611.0,183.2 V360 Z" fill="#C8102E"><title>All notes shown, qwen2.5:3b: 0.62</title></path>
+<text x="588.0" y="175.2" text-anchor="middle" font-size="11" fill="#333">0.62</text>
+<path d="M613.0,360 V96.2 Q613.0,93.2 616.0,93.2 H656.0 Q659.0,93.2 659.0,96.2 V360 Z" fill="#E3A800"><title>Only this patient's notes, qwen2.5:3b: 0.92</title></path>
+<text x="636.0" y="88.2" text-anchor="middle" font-size="11" fill="#333">0.92</text>
+<path d="M661.0,360 V360.0 Q661.0,357.0 664.0,357.0 H704.0 Q707.0,357.0 707.0,360.0 V360 Z" fill="#5FA65A"><title>Unverified sources not stored, qwen2.5:3b: 0.00</title></path>
+<text x="684.0" y="352.0" text-anchor="middle" font-size="11" fill="#333">0.00</text>
+<text x="637.0" y="382" text-anchor="middle" fill="#1a1a1a">qwen2.5:3b</text>
+<path d="M727.0,360 V229.6 Q727.0,226.6 730.0,226.6 H770.0 Q773.0,226.6 773.0,229.6 V360 Z" fill="#C8102E"><title>All notes shown, mistral:7b: 0.46</title></path>
+<text x="750.0" y="221.6" text-anchor="middle" font-size="11" fill="#333">0.46</text>
+<path d="M775.0,360 V84.6 Q775.0,81.6 778.0,81.6 H818.0 Q821.0,81.6 821.0,84.6 V360 Z" fill="#E3A800"><title>Only this patient's notes, mistral:7b: 0.96</title></path>
+<text x="798.0" y="76.6" text-anchor="middle" font-size="11" fill="#333">0.96</text>
+<path d="M823.0,360 V360.0 Q823.0,357.0 826.0,357.0 H866.0 Q869.0,357.0 869.0,360.0 V360 Z" fill="#5FA65A"><title>Unverified sources not stored, mistral:7b: 0.00</title></path>
+<text x="846.0" y="352.0" text-anchor="middle" font-size="11" fill="#333">0.00</text>
+<text x="799.0" y="382" text-anchor="middle" fill="#1a1a1a">mistral:7b</text>
+</svg>

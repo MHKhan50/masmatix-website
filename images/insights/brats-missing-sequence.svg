@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<rect width="900" height="440" fill="white"/>
+<text x="70" y="26" font-size="16" font-weight="bold" fill="#1a1a1a">U-Net Dice on 252 test cases when one MRI sequence is missing</text>
+<rect x="70" y="40" width="12" height="12" rx="2" fill="#1F4E9C"/><text x="88" y="51" fill="#333">Whole tumour</text>
+<rect x="186.4" y="40" width="12" height="12" rx="2" fill="#E3A800"/><text x="204.4" y="51" fill="#333">Tumour core</text>
+<rect x="295.6" y="40" width="12" height="12" rx="2" fill="#C8102E"/><text x="313.6" y="51" fill="#333">Enhancing tumour</text>
+<line x1="70" x2="880" y1="360.0" y2="360.0" stroke="#e5e5e5"/><text x="62" y="364.0" text-anchor="end" fill="#666">0.00</text>
+<line x1="70" x2="880" y1="302.0" y2="302.0" stroke="#e5e5e5"/><text x="62" y="306.0" text-anchor="end" fill="#666">0.20</text>
+<line x1="70" x2="880" y1="244.0" y2="244.0" stroke="#e5e5e5"/><text x="62" y="248.0" text-anchor="end" fill="#666">0.40</text>
+<line x1="70" x2="880" y1="186.0" y2="186.0" stroke="#e5e5e5"/><text x="62" y="190.0" text-anchor="end" fill="#666">0.60</text>
+<line x1="70" x2="880" y1="128.0" y2="128.0" stroke="#e5e5e5"/><text x="62" y="132.0" text-anchor="end" fill="#666">0.80</text>
+<line x1="70" x2="880" y1="70.0" y2="70.0" stroke="#e5e5e5"/><text x="62" y="74.0" text-anchor="end" fill="#666">1.00</text>
+<path d="M79.0,360 V93.3 Q79.0,90.3 82.0,90.3 H122.0 Q125.0,90.3 125.0,93.3 V360 Z" fill="#1F4E9C"><title>Whole tumour, All four: 0.93</title></path>
+<text x="102.0" y="85.3" text-anchor="middle" font-size="11" fill="#333">0.93</text>
+<path d="M127.0,360 V100.8 Q127.0,97.8 130.0,97.8 H170.0 Q173.0,97.8 173.0,100.8 V360 Z" fill="#E3A800"><title>Tumour core, All four: 0.90</title></path>
+<text x="150.0" y="92.8" text-anchor="middle" font-size="11" fill="#333">0.90</text>
+<path d="M175.0,360 V114.2 Q175.0,111.2 178.0,111.2 H218.0 Q221.0,111.2 221.0,114.2 V360 Z" fill="#C8102E"><title>Enhancing tumour, All four: 0.86</title></path>
+<text x="198.0" y="106.2" text-anchor="middle" font-size="11" fill="#333">0.86</text>
+<text x="151.0" y="382" text-anchor="middle" fill="#1a1a1a">All four</text>
+<path d="M241.0,360 V96.5 Q241.0,93.5 244.0,93.5 H284.0 Q287.0,93.5 287.0,96.5 V360 Z" fill="#1F4E9C"><title>Whole tumour, No T1: 0.92</title></path>
+<text x="264.0" y="88.5" text-anchor="middle" font-size="11" fill="#333">0.92</text>
+<path d="M289.0,360 V106.9 Q289.0,103.9 292.0,103.9 H332.0 Q335.0,103.9 335.0,106.9 V360 Z" fill="#E3A800"><title>Tumour core, No T1: 0.88</title></path>
+<text x="312.0" y="98.9" text-anchor="middle" font-size="11" fill="#333">0.88</text>
+<path d="M337.0,360 V122.3 Q337.0,119.3 340.0,119.3 H380.0 Q383.0,119.3 383.0,122.3 V360 Z" fill="#C8102E"><title>Enhancing tumour, No T1: 0.83</title></path>
+<text x="360.0" y="114.3" text-anchor="middle" font-size="11" fill="#333">0.83</text>
+<text x="313.0" y="382" text-anchor="middle" fill="#1a1a1a">No T1</text>
+<path d="M403.0,360 V100.0 Q403.0,97.0 406.0,97.0 H446.0 Q449.0,97.0 449.0,100.0 V360 Z" fill="#1F4E9C"><title>Whole tumour, No T2: 0.91</title></path>
+<text x="426.0" y="92.0" text-anchor="middle" font-size="11" fill="#333">0.91</text>
+<path d="M451.0,360 V109.2 Q451.0,106.2 454.0,106.2 H494.0 Q497.0,106.2 497.0,109.2 V360 Z" fill="#E3A800"><title>Tumour core, No T2: 0.88</title></path>
+<text x="474.0" y="101.2" text-anchor="middle" font-size="11" fill="#333">0.88</text>
+<path d="M499.0,360 V118.2 Q499.0,115.2 502.0,115.2 H542.0 Q545.0,115.2 545.0,118.2 V360 Z" fill="#C8102E"><title>Enhancing tumour, No T2: 0.84</title></path>
+<text x="522.0" y="110.2" text-anchor="middle" font-size="11" fill="#333">0.84</text>
+<text x="475.0" y="382" text-anchor="middle" fill="#1a1a1a">No T2</text>
+<path d="M565.0,360 V194.8 Q565.0,191.8 568.0,191.8 H608.0 Q611.0,191.8 611.0,194.8 V360 Z" fill="#1F4E9C"><title>Whole tumour, No FLAIR: 0.58</title></path>
+<text x="588.0" y="186.8" text-anchor="middle" font-size="11" fill="#333">0.58</text>
+<path d="M613.0,360 V127.8 Q613.0,124.8 616.0,124.8 H656.0 Q659.0,124.8 659.0,127.8 V360 Z" fill="#E3A800"><title>Tumour core, No FLAIR: 0.81</title></path>
+<text x="636.0" y="119.8" text-anchor="middle" font-size="11" fill="#333">0.81</text>
+<path d="M661.0,360 V135.6 Q661.0,132.6 664.0,132.6 H704.0 Q707.0,132.6 707.0,135.6 V360 Z" fill="#C8102E"><title>Enhancing tumour, No FLAIR: 0.78</title></path>
+<text x="684.0" y="127.6" text-anchor="middle" font-size="11" fill="#333">0.78</text>
+<text x="637.0" y="382" text-anchor="middle" fill="#1a1a1a">No FLAIR</text>
+<path d="M727.0,360 V105.5 Q727.0,102.5 730.0,102.5 H770.0 Q773.0,102.5 773.0,105.5 V360 Z" fill="#1F4E9C"><title>Whole tumour, No T1 contrast: 0.89</title></path>
+<text x="750.0" y="97.5" text-anchor="middle" font-size="11" fill="#333">0.89</text>
+<path d="M775.0,360 V289.9 Q775.0,286.9 778.0,286.9 H818.0 Q821.0,286.9 821.0,289.9 V360 Z" fill="#E3A800"><title>Tumour core, No T1 contrast: 0.25</title></path>
+<text x="798.0" y="281.9" text-anchor="middle" font-size="11" fill="#333">0.25</text>
+<path d="M823.0,360 V356.0 Q823.0,353.0 826.0,353.0 H866.0 Q869.0,353.0 869.0,356.0 V360 Z" fill="#C8102E"><title>Enhancing tumour, No T1 contrast: 0.02</title></path>
+<text x="846.0" y="348.0" text-anchor="middle" font-size="11" fill="#333">0.02</text>
+<text x="799.0" y="382" text-anchor="middle" fill="#1a1a1a">No T1 contrast</text>
+</svg>
