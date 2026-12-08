@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Does machine learning beat Cox regression for survival? On five cohorts: sometimes, and never by much</title>
+  <meta name="description" content="Cox regression against gradient boosting, random survival forests and DeepSurv on five public censored cohorts (500 to 27,964 people), all tuned, over 20 splits. Cox won on the two smallest cohorts; the ML models won on the two largest by under half a point of C. A censoring-blind classifier ranked well but gave survival curves worse than Kaplan-Meier.">
+  <meta name="author" content="Muzammal Hussain">
+  <link rel="canonical" href="https://masmatixinnovations.co.uk/insights/cox-vs-machine-learning-survival-five-cohorts.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Does machine learning beat Cox regression for survival? On five cohorts: sometimes, and never by much">
+  <meta property="og:description" content="Cox regression against gradient boosting, random survival forests and DeepSurv on five public censored cohorts (500 to 27,964 people), all tuned, over 20 splits. Cox won on the two smallest cohorts; the ML models won on the two largest by under half a point of C. A censoring-blind classifier ranked well but gave survival curves worse than Kaplan-Meier.">
+  <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/cox-vs-machine-learning-survival-five-cohorts.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Masmatix Innovations home">
+      <img class="mark" src="../images/logo.svg" alt="">
+      <span><b>MASMATIX</b><small>Innovations</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#services">Services</a>
+      <a href="../index.html#ai">AI &amp; Data</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#process">How we work</a>
+      <a href="../index.html#about">About</a>
+      <a href="./">Insights</a>
+      <a class="btn btn-grad" href="../index.html#contact">Let's talk</a>
+    </nav>
+  </div>
+</header>
+
+  <main class="policy article">
+  <div class="wrap">
+    <a class="back" href="./">← All insights</a>
+    <p class="a-kicker">Experiment · Data science · Survival analysis</p>
+    <h1>Does machine learning beat Cox regression for survival? On five cohorts: sometimes, and never by much</h1>
+    <p class="a-sub">Claims that machine learning beats the Cox model usually rest on one cohort and one split. What happens on five cohorts, tuned fairly, over twenty splits?</p>
+    <p class="updated">By Muzammal Hussain · 8 December 2026 · 6 min read</p>
+    <p class="a-lede">The Cox model is the standard for predicting time to an event such as death or relapse, and papers regularly report that tree ensembles or neural networks beat it. I compared them on five public cohorts under one protocol: the same 20 random splits, every model tuned inside each training split, and two metrics, one for ranking and one for the accuracy of the survival curves.</p>
+
+    <div class="a-keys">
+      <h2>Key findings</h2>
+      <ul>
+        <li>No model family won everywhere. Cox was best on the two smallest cohorts (96 and 215 events).</li>
+        <li>On the two largest cohorts the machine-learning models won consistently but slightly. On NHANES (27,964 people, 5,732 deaths) DeepSurv beat Cox in all 20 splits, by 0.004 in Uno's C.</li>
+        <li>The random survival forest was clearly better only on breast-cancer recurrence (GBSG2: +0.019, 17 of 20 splits).</li>
+        <li>On a single split either side could win: on the HIV trial the boosted model's difference from Cox ranged from −0.10 to +0.04.</li>
+        <li>A classifier that ignores censoring ranked people as well as Cox but gave survival estimates worse than having no covariates at all, on every cohort.</li>
+        <li>One leaked post-outcome variable raised Uno's C from 0.79 to 0.93.</li>
+      </ul>
+    </div>
+
+    <h2>What was tested?</h2>
+    <p>The five cohorts are flchain (Mayo Clinic, 7,871 people), GBSG2 (breast cancer, 686), WHAS500 (heart attack, 500), ACTG 320 (HIV trial, 1,151) and NHANES 1999-2010 linked to death records to 2019 (27,964). The models are Cox regression with a penalty, discrete-time gradient boosting, a random survival forest, DeepSurv (a neural network trained with the Cox likelihood) and a deliberately wrong classifier that treats censored people as survivors. Each cohort was split 70/30 twenty times; hyperparameters were chosen by cross-validation inside each training part. Discrimination is Uno's C, which accounts for censoring; calibration-sensitive accuracy is the integrated Brier score.</p>
+
+    <figure class="a-fig">
+      <img src="../images/insights/cox-vs-ml-by-cohort.svg" alt="Grouped bar chart of Uno's C for Cox, gradient boosting, random survival forest and DeepSurv on five cohorts ordered by number of events. Cox is highest on ACTG 320 and WHAS500; the random survival forest on GBSG2; DeepSurv on flchain and NHANES, all within about 0.03." loading="lazy">
+      <figcaption>Figure 1. Uno's C of four tuned model families on five cohorts, ordered by number of events (in brackets). The bars differ by a few hundredths at most.</figcaption>
+    </figure>
+
+    <h2>What I noticed</h2>
+    <ul>
+      <li>More data makes the machine-learning advantage reliable, not large. With routine variables, a well-specified Cox model already captures nearly all of the signal.</li>
+      <li>Flexible models helped where interactions are plausible (tumour grade, receptors and nodes in breast cancer) and hurt where events are few.</li>
+      <li>The C-index cannot detect a censoring mistake. A model can rank people well while its survival probabilities are badly wrong; a calibration-sensitive score is needed alongside it.</li>
+      <li>A jump to a C far above the field is a reason to look for leakage first.</li>
+    </ul>
+
+    <h2>Limitations</h2>
+    <ul>
+      <li>Five cohorts and four model families; DeepSurv is the only neural model.</li>
+      <li>Small tuning grids; models are compared within cohorts, not across them.</li>
+    </ul>
+
+    <div class="a-links">
+      <a class="btn btn-grad" href="https://github.com/MHKhan50/cox-vs-ml-survival-evaluation">View code and results</a>
+    </div>
+    <p class="a-ref">Data: scikit-survival's public cohorts and NHANES with the NCHS Linked Mortality File (not redistributed). Related work: Christodoulou et al. (2019) on machine learning against logistic regression; Katzman et al. (2018) on DeepSurv; Ishwaran et al. (2008) on random survival forests.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="brand" href="../index.html"><img class="mark" src="../images/logo.svg" alt=""><span><b>MASMATIX</b><small>Innovations</small></span></a><p class="f-tag">Software development, AI and digital marketing from Glasgow and Faisalabad.</p><div class="social">
+            <a href="https://www.facebook.com/p/Masmatix-Innovations-100011085391105/" target="_blank" rel="noopener" aria-label="Masmatix Innovations on Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v8h4v-8h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg></a>
+            <a href="https://x.com/masmatinovation" target="_blank" rel="noopener" aria-label="Masmatix Innovations on X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h4.6l4.1 5.8L17.6 3H20l-6.2 7.3L21 21h-4.6l-4.5-6.3L6.4 21H4l6.8-8L4 3zm3.3 1.6 9.9 14.8h1.5L8.8 4.6H7.3z"/></svg></a>
+            <a href="https://www.linkedin.com/company/masmatix-innovations/" target="_blank" rel="noopener" aria-label="Masmatix Innovations on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h3.6v12H4V9zm1.8-6a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2zM10 9h3.4v1.7h.1c.5-.9 1.7-2 3.5-2 3.7 0 4.4 2.4 4.4 5.6V21h-3.6v-5.9c0-1.4 0-3.2-2-3.2s-2.2 1.5-2.2 3.1v6H10V9z"/></svg></a>
+            <a href="https://www.instagram.com/masmatixinnovation/" target="_blank" rel="noopener" aria-label="Masmatix Innovations on Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a>
+            <a href="https://www.threads.net/@masmatixinnovation" target="_blank" rel="noopener" aria-label="Masmatix Innovations on Threads" title="Threads"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 11.1c-.1 0-.2-.1-.3-.1-.2-3.3-2-5.2-5-5.2h-.1c-1.8 0-3.3.8-4.2 2.1l1.7 1.1c.7-1 1.7-1.2 2.5-1.2h.1c1 0 1.8.3 2.3.9.4.4.6 1 .7 1.8-.8-.1-1.7-.2-2.6-.1-2.6.1-4.3 1.7-4.2 3.8.1 1.1.6 2 1.5 2.6.8.5 1.8.8 2.9.7 1.4-.1 2.5-.6 3.3-1.6.6-.7.9-1.7 1.1-2.9.7.4 1.2.9 1.4 1.6.5 1.1.5 2.9-1 4.4-1.3 1.3-2.9 1.9-5.3 1.9-2.6 0-4.6-.9-5.9-2.5C5.5 18 4.9 15.7 4.8 12c.1-3.7.7-6 2-7.6C8.1 2.8 10 2 12.7 2c2.7 0 4.7.9 6 2.5.7.8 1.1 1.8 1.4 2.9l2-.5c-.4-1.4-1-2.6-1.8-3.6C18.6 1.2 16.1 0 12.7 0h-.1C9.2 0 6.7 1.2 5.1 3.3 3.6 5.2 2.8 8 2.8 12c0 4 .8 6.8 2.3 8.7C6.7 22.8 9.2 24 12.6 24h.1c3 0 5.1-.8 6.8-2.5 2.3-2.2 2.2-5 1.4-6.8-.5-1.3-1.6-2.4-3-3.1l-1.3-.5zm-4.9 4.6c-1.1.1-2.3-.4-2.3-1.5 0-.8.6-1.7 2.4-1.8h.6c.7 0 1.3.1 1.9.2-.2 2.6-1.4 3-2.6 3.1z"/></svg></a></div></div>
+      <div><h2 class="fh">Services</h2><ul><li><a href="../index.html#services">Web applications</a></li><li><a href="../index.html#services">Mobile apps</a></li><li><a href="../index.html#services">Digital marketing</a></li></ul></div>
+      <div><h2 class="fh">AI &amp; Data</h2><ul><li><a href="../index.html#ai">Machine learning</a></li><li><a href="../index.html#ai">Data &amp; analytics</a></li><li><a href="../index.html#ai">Automation</a></li></ul></div>
+      <div><h2 class="fh">Company</h2><ul><li><a href="../index.html#about">About us</a></li><li><a href="../index.html#work">Our work</a></li><li><a href="../index.html#systems">Business systems</a></li><li><a href="../index.html#process">How we work</a></li><li><a href="./">Insights</a></li><li><a href="../index.html#contact">Contact</a></li><li><a href="../privacy.html">Privacy policy</a></li></ul></div>
+    </div>
+    <div class="legal">Masmatix Innovations Ltd is a private limited company registered in Scotland, company number SC845700. Registered office: 62 Kerrycroy Avenue, Glasgow, G42 0BQ. © <span id="yr">2026</span> Masmatix Innovations Ltd.</div>
+  </div>
+</footer>
+</body>
+</html>

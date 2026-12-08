@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<rect width="900" height="440" fill="white"/>
+<text x="70" y="26" font-size="16" font-weight="bold" fill="#1a1a1a">Test AUC for predicting the next answer (unseen students)</text>
+<rect x="70" y="40" width="12" height="12" rx="2" fill="#E3A800"/><text x="88" y="51" fill="#333">Count model: PFA + student</text>
+<rect x="287.20000000000005" y="40" width="12" height="12" rx="2" fill="#5FA65A"/><text x="305.20000000000005" y="51" fill="#333">DKT, single seed (published, DKVMN paper)</text>
+<rect x="612.4000000000001" y="40" width="12" height="12" rx="2" fill="#1F4E9C"/><text x="630.4000000000001" y="51" fill="#333">DKT, 3 seeds averaged (this study)</text>
+<line x1="70" x2="880" y1="360.0" y2="360.0" stroke="#e5e5e5"/><text x="62" y="364.0" text-anchor="end" fill="#666">0.00</text>
+<line x1="70" x2="880" y1="302.0" y2="302.0" stroke="#e5e5e5"/><text x="62" y="306.0" text-anchor="end" fill="#666">0.20</text>
+<line x1="70" x2="880" y1="244.0" y2="244.0" stroke="#e5e5e5"/><text x="62" y="248.0" text-anchor="end" fill="#666">0.40</text>
+<line x1="70" x2="880" y1="186.0" y2="186.0" stroke="#e5e5e5"/><text x="62" y="190.0" text-anchor="end" fill="#666">0.60</text>
+<line x1="70" x2="880" y1="128.0" y2="128.0" stroke="#e5e5e5"/><text x="62" y="132.0" text-anchor="end" fill="#666">0.80</text>
+<line x1="70" x2="880" y1="70.0" y2="70.0" stroke="#e5e5e5"/><text x="62" y="74.0" text-anchor="end" fill="#666">1.00</text>
+<path d="M200.5,360 V150.1 Q200.5,147.1 203.5,147.1 H243.5 Q246.5,147.1 246.5,150.1 V360 Z" fill="#E3A800"><title>Count model: PFA + student, ASSISTments 2009: 0.73</title></path>
+<text x="223.5" y="142.1" text-anchor="middle" font-size="11" fill="#333">0.73</text>
+<path d="M248.5,360 V129.5 Q248.5,126.5 251.5,126.5 H291.5 Q294.5,126.5 294.5,129.5 V360 Z" fill="#5FA65A"><title>DKT, single seed (published, DKVMN paper), ASSISTments 2009: 0.81</title></path>
+<text x="271.5" y="121.5" text-anchor="middle" font-size="11" fill="#333">0.81</text>
+<path d="M296.5,360 V123.5 Q296.5,120.5 299.5,120.5 H339.5 Q342.5,120.5 342.5,123.5 V360 Z" fill="#1F4E9C"><title>DKT, 3 seeds averaged (this study), ASSISTments 2009: 0.83</title></path>
+<text x="319.5" y="115.5" text-anchor="middle" font-size="11" fill="#333">0.83</text>
+<text x="272.5" y="382" text-anchor="middle" fill="#1a1a1a">ASSISTments 2009</text>
+<path d="M605.5,360 V125.8 Q605.5,122.8 608.5,122.8 H648.5 Q651.5,122.8 651.5,125.8 V360 Z" fill="#E3A800"><title>Count model: PFA + student, STATICS 2011: 0.82</title></path>
+<text x="628.5" y="117.8" text-anchor="middle" font-size="11" fill="#333">0.82</text>
+<path d="M653.5,360 V130.4 Q653.5,127.4 656.5,127.4 H696.5 Q699.5,127.4 699.5,130.4 V360 Z" fill="#5FA65A"><title>DKT, single seed (published, DKVMN paper), STATICS 2011: 0.80</title></path>
+<text x="676.5" y="122.4" text-anchor="middle" font-size="11" fill="#333">0.80</text>
+<path d="M701.5,360 V120.9 Q701.5,117.9 704.5,117.9 H744.5 Q747.5,117.9 747.5,120.9 V360 Z" fill="#1F4E9C"><title>DKT, 3 seeds averaged (this study), STATICS 2011: 0.83</title></path>
+<text x="724.5" y="112.9" text-anchor="middle" font-size="11" fill="#333">0.83</text>
+<text x="677.5" y="382" text-anchor="middle" fill="#1a1a1a">STATICS 2011</text>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<rect width="900" height="440" fill="white"/>
+<text x="70" y="26" font-size="16" font-weight="bold" fill="#1a1a1a">Duplicated actions after an ambiguous timeout</text>
+<rect x="70" y="40" width="12" height="12" rx="2" fill="#C8102E"/><text x="88" y="51" fill="#333">No aids</text>
+<rect x="150.4" y="40" width="12" height="12" rx="2" fill="#E3A800"/><text x="168.4" y="51" fill="#333">Status lookup only</text>
+<rect x="310.0" y="40" width="12" height="12" rx="2" fill="#5FA65A"/><text x="328.0" y="51" fill="#333">Idempotency key only</text>
+<rect x="484.0" y="40" width="12" height="12" rx="2" fill="#1F4E9C"/><text x="502.0" y="51" fill="#333">Both</text>
+<line x1="70" x2="880" y1="360.0" y2="360.0" stroke="#e5e5e5"/><text x="62" y="364.0" text-anchor="end" fill="#666">0.00</text>
+<line x1="70" x2="880" y1="302.0" y2="302.0" stroke="#e5e5e5"/><text x="62" y="306.0" text-anchor="end" fill="#666">0.20</text>
+<line x1="70" x2="880" y1="244.0" y2="244.0" stroke="#e5e5e5"/><text x="62" y="248.0" text-anchor="end" fill="#666">0.40</text>
+<line x1="70" x2="880" y1="186.0" y2="186.0" stroke="#e5e5e5"/><text x="62" y="190.0" text-anchor="end" fill="#666">0.60</text>
+<line x1="70" x2="880" y1="128.0" y2="128.0" stroke="#e5e5e5"/><text x="62" y="132.0" text-anchor="end" fill="#666">0.80</text>
+<line x1="70" x2="880" y1="70.0" y2="70.0" stroke="#e5e5e5"/><text x="62" y="74.0" text-anchor="end" fill="#666">1.00</text>
+<path d="M78.0,360 V73.0 Q78.0,70.0 81.0,70.0 H109.5 Q112.5,70.0 112.5,73.0 V360 Z" fill="#C8102E"><title>No aids, qwen2.5:3b: 1.00</title></path>
+<text x="95.2" y="65.0" text-anchor="middle" font-size="11" fill="#333">1.00</text>
+<path d="M114.5,360 V209.3 Q114.5,206.3 117.5,206.3 H146.0 Q149.0,206.3 149.0,209.3 V360 Z" fill="#E3A800"><title>Status lookup only, qwen2.5:3b: 0.53</title></path>
+<text x="131.8" y="201.3" text-anchor="middle" font-size="11" fill="#333">0.53</text>
+<path d="M151.0,360 V360.0 Q151.0,357.0 154.0,357.0 H182.5 Q185.5,357.0 185.5,360.0 V360 Z" fill="#5FA65A"><title>Idempotency key only, qwen2.5:3b: 0.00</title></path>
+<text x="168.2" y="352.0" text-anchor="middle" font-size="11" fill="#333">0.00</text>
+<path d="M187.5,360 V322.4 Q187.5,319.4 190.5,319.4 H219.0 Q222.0,319.4 222.0,322.4 V360 Z" fill="#1F4E9C"><title>Both, qwen2.5:3b: 0.14</title></path>
+<text x="204.8" y="314.4" text-anchor="middle" font-size="11" fill="#333">0.14</text>
+<text x="151.0" y="382" text-anchor="middle" fill="#1a1a1a">qwen2.5:3b</text>
+<path d="M240.0,360 V339.8 Q240.0,336.8 243.0,336.8 H271.5 Q274.5,336.8 274.5,339.8 V360 Z" fill="#C8102E"><title>No aids, llama3.2:3b: 0.08</title></path>
+<text x="257.2" y="331.8" text-anchor="middle" font-size="11" fill="#333">0.08</text>
+<path d="M276.5,360 V235.4 Q276.5,232.4 279.5,232.4 H308.0 Q311.0,232.4 311.0,235.4 V360 Z" fill="#E3A800"><title>Status lookup only, llama3.2:3b: 0.44</title></path>
+<text x="293.8" y="227.4" text-anchor="middle" font-size="11" fill="#333">0.44</text>
+<path d="M313.0,360 V339.8 Q313.0,336.8 316.0,336.8 H344.5 Q347.5,336.8 347.5,339.8 V360 Z" fill="#5FA65A"><title>Idempotency key only, llama3.2:3b: 0.08</title></path>
+<text x="330.2" y="331.8" text-anchor="middle" font-size="11" fill="#333">0.08</text>
+<path d="M349.5,360 V360.0 Q349.5,357.0 352.5,357.0 H381.0 Q384.0,357.0 384.0,360.0 V360 Z" fill="#1F4E9C"><title>Both, llama3.2:3b: 0.00</title></path>
+<text x="366.8" y="352.0" text-anchor="middle" font-size="11" fill="#333">0.00</text>
+<text x="313.0" y="382" text-anchor="middle" fill="#1a1a1a">llama3.2:3b</text>
+<path d="M402.0,360 V244.1 Q402.0,241.1 405.0,241.1 H433.5 Q436.5,241.1 436.5,244.1 V360 Z" fill="#C8102E"><title>No aids, mistral:7b: 0.41</title></path>
+<text x="419.2" y="236.1" text-anchor="middle" font-size="11" fill="#333">0.41</text>
+<path d="M438.5,360 V247.0 Q438.5,244.0 441.5,244.0 H470.0 Q473.0,244.0 473.0,247.0 V360 Z" fill="#E3A800"><title>Status lookup only, mistral:7b: 0.40</title></path>
+<text x="455.8" y="239.0" text-anchor="middle" font-size="11" fill="#333">0.40</text>
+<path d="M475.0,360 V273.1 Q475.0,270.1 478.0,270.1 H506.5 Q509.5,270.1 509.5,273.1 V360 Z" fill="#5FA65A"><title>Idempotency key only, mistral:7b: 0.31</title></path>
+<text x="492.2" y="265.1" text-anchor="middle" font-size="11" fill="#333">0.31</text>
+<path d="M511.5,360 V360.0 Q511.5,357.0 514.5,357.0 H543.0 Q546.0,357.0 546.0,360.0 V360 Z" fill="#1F4E9C"><title>Both, mistral:7b: 0.00</title></path>
+<text x="528.8" y="352.0" text-anchor="middle" font-size="11" fill="#333">0.00</text>
+<text x="475.0" y="382" text-anchor="middle" fill="#1a1a1a">mistral:7b</text>
+<path d="M564.0,360 V218.0 Q564.0,215.0 567.0,215.0 H595.5 Q598.5,215.0 598.5,218.0 V360 Z" fill="#C8102E"><title>No aids, qwen2.5:7b: 0.50</title></path>
+<text x="581.2" y="210.0" text-anchor="middle" font-size="11" fill="#333">0.50</text>
+<path d="M600.5,360 V360.0 Q600.5,357.0 603.5,357.0 H632.0 Q635.0,357.0 635.0,360.0 V360 Z" fill="#E3A800"><title>Status lookup only, qwen2.5:7b: 0.00</title></path>
+<text x="617.8" y="352.0" text-anchor="middle" font-size="11" fill="#333">0.00</text>
+<path d="M637.0,360 V360.0 Q637.0,357.0 640.0,357.0 H668.5 Q671.5,357.0 671.5,360.0 V360 Z" fill="#5FA65A"><title>Idempotency key only, qwen2.5:7b: 0.00</title></path>
+<text x="654.2" y="352.0" text-anchor="middle" font-size="11" fill="#333">0.00</text>
+<path d="M673.5,360 V360.0 Q673.5,357.0 676.5,357.0 H705.0 Q708.0,357.0 708.0,360.0 V360 Z" fill="#1F4E9C"><title>Both, qwen2.5:7b: 0.00</title></path>
+<text x="690.8" y="352.0" text-anchor="middle" font-size="11" fill="#333">0.00</text>
+<text x="637.0" y="382" text-anchor="middle" fill="#1a1a1a">qwen2.5:7b</text>
+<path d="M726.0,360 V218.0 Q726.0,215.0 729.0,215.0 H757.5 Q760.5,215.0 760.5,218.0 V360 Z" fill="#C8102E"><title>No aids, llama3.1:8b: 0.50</title></path>
+<text x="743.2" y="210.0" text-anchor="middle" font-size="11" fill="#333">0.50</text>
+<path d="M762.5,360 V360.0 Q762.5,357.0 765.5,357.0 H794.0 Q797.0,357.0 797.0,360.0 V360 Z" fill="#E3A800"><title>Status lookup only, llama3.1:8b: 0.00</title></path>
+<text x="779.8" y="352.0" text-anchor="middle" font-size="11" fill="#333">0.00</text>
+<path d="M799.0,360 V360.0 Q799.0,357.0 802.0,357.0 H830.5 Q833.5,357.0 833.5,360.0 V360 Z" fill="#5FA65A"><title>Idempotency key only, llama3.1:8b: 0.00</title></path>
+<text x="816.2" y="352.0" text-anchor="middle" font-size="11" fill="#333">0.00</text>
+<path d="M835.5,360 V360.0 Q835.5,357.0 838.5,357.0 H867.0 Q870.0,357.0 870.0,360.0 V360 Z" fill="#1F4E9C"><title>Both, llama3.1:8b: 0.00</title></path>
+<text x="852.8" y="352.0" text-anchor="middle" font-size="11" fill="#333">0.00</text>
+<text x="799.0" y="382" text-anchor="middle" fill="#1a1a1a">llama3.1:8b</text>
+</svg>

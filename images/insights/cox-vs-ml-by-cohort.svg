@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<rect width="900" height="440" fill="white"/>
+<text x="70" y="26" font-size="16" font-weight="bold" fill="#1a1a1a">Uno's C on held-out data, tuned models, mean of 20 splits</text>
+<rect x="70" y="40" width="12" height="12" rx="2" fill="#1F4E9C"/><text x="88" y="51" fill="#333">Cox</text>
+<rect x="121.6" y="40" width="12" height="12" rx="2" fill="#E3A800"/><text x="139.6" y="51" fill="#333">Gradient boosting</text>
+<rect x="274.0" y="40" width="12" height="12" rx="2" fill="#5FA65A"/><text x="292.0" y="51" fill="#333">Random survival forest</text>
+<rect x="462.4" y="40" width="12" height="12" rx="2" fill="#C8102E"/><text x="480.4" y="51" fill="#333">DeepSurv</text>
+<line x1="70" x2="880" y1="360.0" y2="360.0" stroke="#e5e5e5"/><text x="62" y="364.0" text-anchor="end" fill="#666">0.00</text>
+<line x1="70" x2="880" y1="302.0" y2="302.0" stroke="#e5e5e5"/><text x="62" y="306.0" text-anchor="end" fill="#666">0.20</text>
+<line x1="70" x2="880" y1="244.0" y2="244.0" stroke="#e5e5e5"/><text x="62" y="248.0" text-anchor="end" fill="#666">0.40</text>
+<line x1="70" x2="880" y1="186.0" y2="186.0" stroke="#e5e5e5"/><text x="62" y="190.0" text-anchor="end" fill="#666">0.60</text>
+<line x1="70" x2="880" y1="128.0" y2="128.0" stroke="#e5e5e5"/><text x="62" y="132.0" text-anchor="end" fill="#666">0.80</text>
+<line x1="70" x2="880" y1="70.0" y2="70.0" stroke="#e5e5e5"/><text x="62" y="74.0" text-anchor="end" fill="#666">1.00</text>
+<path d="M78.0,360 V150.1 Q78.0,147.1 81.0,147.1 H109.5 Q112.5,147.1 112.5,150.1 V360 Z" fill="#1F4E9C"><title>Cox, ACTG 320 (96): 0.73</title></path>
+<text x="95.2" y="142.1" text-anchor="middle" font-size="11" fill="#333">0.73</text>
+<path d="M114.5,360 V157.1 Q114.5,154.1 117.5,154.1 H146.0 Q149.0,154.1 149.0,157.1 V360 Z" fill="#E3A800"><title>Gradient boosting, ACTG 320 (96): 0.71</title></path>
+<text x="131.8" y="149.1" text-anchor="middle" font-size="11" fill="#333">0.71</text>
+<path d="M151.0,360 V155.1 Q151.0,152.1 154.0,152.1 H182.5 Q185.5,152.1 185.5,155.1 V360 Z" fill="#5FA65A"><title>Random survival forest, ACTG 320 (96): 0.72</title></path>
+<text x="168.2" y="147.1" text-anchor="middle" font-size="11" fill="#333">0.72</text>
+<path d="M187.5,360 V158.0 Q187.5,155.0 190.5,155.0 H219.0 Q222.0,155.0 222.0,158.0 V360 Z" fill="#C8102E"><title>DeepSurv, ACTG 320 (96): 0.71</title></path>
+<text x="204.8" y="150.0" text-anchor="middle" font-size="11" fill="#333">0.71</text>
+<text x="151.0" y="382" text-anchor="middle" fill="#1a1a1a">ACTG 320 (96)</text>
+<path d="M240.0,360 V141.2 Q240.0,138.2 243.0,138.2 H271.5 Q274.5,138.2 274.5,141.2 V360 Z" fill="#1F4E9C"><title>Cox, WHAS500 (215): 0.77</title></path>
+<text x="257.2" y="133.2" text-anchor="middle" font-size="11" fill="#333">0.77</text>
+<path d="M276.5,360 V143.8 Q276.5,140.8 279.5,140.8 H308.0 Q311.0,140.8 311.0,143.8 V360 Z" fill="#E3A800"><title>Gradient boosting, WHAS500 (215): 0.76</title></path>
+<text x="293.8" y="135.8" text-anchor="middle" font-size="11" fill="#333">0.76</text>
+<path d="M313.0,360 V141.7 Q313.0,138.7 316.0,138.7 H344.5 Q347.5,138.7 347.5,141.7 V360 Z" fill="#5FA65A"><title>Random survival forest, WHAS500 (215): 0.76</title></path>
+<text x="330.2" y="133.7" text-anchor="middle" font-size="11" fill="#333">0.76</text>
+<path d="M349.5,360 V144.9 Q349.5,141.9 352.5,141.9 H381.0 Q384.0,141.9 384.0,144.9 V360 Z" fill="#C8102E"><title>DeepSurv, WHAS500 (215): 0.75</title></path>
+<text x="366.8" y="136.9" text-anchor="middle" font-size="11" fill="#333">0.75</text>
+<text x="313.0" y="382" text-anchor="middle" fill="#1a1a1a">WHAS500 (215)</text>
+<path d="M402.0,360 V172.5 Q402.0,169.5 405.0,169.5 H433.5 Q436.5,169.5 436.5,172.5 V360 Z" fill="#1F4E9C"><title>Cox, GBSG2 (299): 0.66</title></path>
+<text x="419.2" y="164.5" text-anchor="middle" font-size="11" fill="#333">0.66</text>
+<path d="M438.5,360 V173.0 Q438.5,170.0 441.5,170.0 H470.0 Q473.0,170.0 473.0,173.0 V360 Z" fill="#E3A800"><title>Gradient boosting, GBSG2 (299): 0.66</title></path>
+<text x="455.8" y="165.0" text-anchor="middle" font-size="11" fill="#333">0.66</text>
+<path d="M475.0,360 V167.2 Q475.0,164.2 478.0,164.2 H506.5 Q509.5,164.2 509.5,167.2 V360 Z" fill="#5FA65A"><title>Random survival forest, GBSG2 (299): 0.68</title></path>
+<text x="492.2" y="159.2" text-anchor="middle" font-size="11" fill="#333">0.68</text>
+<path d="M511.5,360 V172.5 Q511.5,169.5 514.5,169.5 H543.0 Q546.0,169.5 546.0,172.5 V360 Z" fill="#C8102E"><title>DeepSurv, GBSG2 (299): 0.66</title></path>
+<text x="528.8" y="164.5" text-anchor="middle" font-size="11" fill="#333">0.66</text>
+<text x="475.0" y="382" text-anchor="middle" fill="#1a1a1a">GBSG2 (299)</text>
+<path d="M564.0,360 V133.3 Q564.0,130.3 567.0,130.3 H595.5 Q598.5,130.3 598.5,133.3 V360 Z" fill="#1F4E9C"><title>Cox, flchain (2,166): 0.79</title></path>
+<text x="581.2" y="125.3" text-anchor="middle" font-size="11" fill="#333">0.79</text>
+<path d="M600.5,360 V132.2 Q600.5,129.2 603.5,129.2 H632.0 Q635.0,129.2 635.0,132.2 V360 Z" fill="#E3A800"><title>Gradient boosting, flchain (2,166): 0.80</title></path>
+<text x="617.8" y="124.2" text-anchor="middle" font-size="11" fill="#333">0.80</text>
+<path d="M637.0,360 V133.3 Q637.0,130.3 640.0,130.3 H668.5 Q671.5,130.3 671.5,133.3 V360 Z" fill="#5FA65A"><title>Random survival forest, flchain (2,166): 0.79</title></path>
+<text x="654.2" y="125.3" text-anchor="middle" font-size="11" fill="#333">0.79</text>
+<path d="M673.5,360 V131.9 Q673.5,128.9 676.5,128.9 H705.0 Q708.0,128.9 708.0,131.9 V360 Z" fill="#C8102E"><title>DeepSurv, flchain (2,166): 0.80</title></path>
+<text x="690.8" y="123.9" text-anchor="middle" font-size="11" fill="#333">0.80</text>
+<text x="637.0" y="382" text-anchor="middle" fill="#1a1a1a">flchain (2,166)</text>
+<path d="M726.0,360 V114.5 Q726.0,111.5 729.0,111.5 H757.5 Q760.5,111.5 760.5,114.5 V360 Z" fill="#1F4E9C"><title>Cox, NHANES (5,732): 0.86</title></path>
+<text x="743.2" y="106.5" text-anchor="middle" font-size="11" fill="#333">0.86</text>
+<path d="M762.5,360 V113.9 Q762.5,110.9 765.5,110.9 H794.0 Q797.0,110.9 797.0,113.9 V360 Z" fill="#E3A800"><title>Gradient boosting, NHANES (5,732): 0.86</title></path>
+<text x="779.8" y="105.9" text-anchor="middle" font-size="11" fill="#333">0.86</text>
+<path d="M799.0,360 V113.9 Q799.0,110.9 802.0,110.9 H830.5 Q833.5,110.9 833.5,113.9 V360 Z" fill="#5FA65A"><title>Random survival forest, NHANES (5,732): 0.86</title></path>
+<text x="816.2" y="105.9" text-anchor="middle" font-size="11" fill="#333">0.86</text>
+<path d="M835.5,360 V113.3 Q835.5,110.3 838.5,110.3 H867.0 Q870.0,110.3 870.0,113.3 V360 Z" fill="#C8102E"><title>DeepSurv, NHANES (5,732): 0.86</title></path>
+<text x="852.8" y="105.3" text-anchor="middle" font-size="11" fill="#333">0.86</text>
+<text x="799.0" y="382" text-anchor="middle" fill="#1a1a1a">NHANES (5,732)</text>
+</svg>
