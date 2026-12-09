@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>After a big earthquake, generic aftershock forecasts beat ones fitted to the quake itself</title>
+  <meta name="description" content="Across 699 shallow M6.5+ earthquakes worldwide (2000-2023), an Omori aftershock model fitted to the first three days forecast the following weeks worse than generic parameters, and was worse calibrated. After one to two weeks the two were equivalent.">
+  <meta name="author" content="Muzammal Hussain">
+  <link rel="canonical" href="https://masmatixinnovations.co.uk/insights/aftershock-forecast-generic-vs-fitted.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="After a big earthquake, generic aftershock forecasts beat ones fitted to the quake itself">
+  <meta property="og:description" content="Across 699 shallow M6.5+ earthquakes worldwide (2000-2023), an Omori aftershock model fitted to the first three days forecast the following weeks worse than generic parameters, and was worse calibrated. After one to two weeks the two were equivalent.">
+  <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/aftershock-forecast-generic-vs-fitted.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Masmatix Innovations home">
+      <img class="mark" src="../images/logo.svg" alt="">
+      <span><b>MASMATIX</b><small>Innovations</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#services">Services</a>
+      <a href="../index.html#ai">AI &amp; Data</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#process">How we work</a>
+      <a href="../index.html#about">About</a>
+      <a href="./">Insights</a>
+      <a class="btn btn-grad" href="../index.html#contact">Let's talk</a>
+    </nav>
+  </div>
+</header>
+
+  <main class="policy article">
+  <div class="wrap">
+    <a class="back" href="./">← All insights</a>
+    <p class="a-kicker">Experiment · Earth science · Forecasting</p>
+    <h1>After a big earthquake, generic aftershock forecasts beat ones fitted to the quake itself</h1>
+    <p class="a-sub">Right after a large earthquake, forecasters must say how many aftershocks to expect. Should they fit a model to the sequence so far, or trust parameters learned from past earthquakes?</p>
+    <p class="updated">By Muzammal Hussain · 9 December 2026 · 4 min read</p>
+    <p class="a-lede">After a large earthquake the rate of aftershocks falls roughly as Omori's law describes. Agencies publish aftershock forecasts within hours, and face a choice: fit the decay to the few aftershocks recorded so far, or use generic parameters learned from many past sequences. I tested both on every shallow magnitude 6.5 or larger earthquake worldwide from 2000 to 2023 in the USGS catalogue, scoring each forecast only on days it had not seen.</p>
+
+    <div class="a-keys">
+      <h2>Key findings</h2>
+      <ul>
+        <li>Fitted to the first three days, the sequence's own Omori model forecast the next eight weeks worse than generic parameters (−0.26 log-likelihood per aftershock, 95% interval −0.45 to −0.11), and was better in only a third of 368 sequences.</li>
+        <li>It was worst for quiet sequences: with fewer than 10 early aftershocks the loss was −1.07 per aftershock.</li>
+        <li>The generic models were also better calibrated: their forecast counts were consistent with what happened in 59% of sequences, against 36% for the fitted model, which tended to under-predict.</li>
+        <li>After one or two weeks of data the fitted and generic models were equivalent.</li>
+      </ul>
+    </div>
+
+    <h2>What was tested?</h2>
+    <p>From the USGS ComCat catalogue I selected 699 mainshocks of magnitude 6.5 or more, shallower than 70 km, with no larger event nearby in the previous 30 days. Aftershocks of magnitude 4.5 or more within a distance set by the rupture length were counted day by day. Three models were fitted on the first 3, 7 or 14 days and forecast the rest of the first 60: Omori's law fitted to the sequence, Omori with generic parameters, and the generic Reasenberg-Jones model. Sequences needed at least five early aftershocks, which left 368 to 423 per window. Forecasts were scored by Poisson log-likelihood and by the N-test, which asks whether the observed count lies within the forecast's 95% range.</p>
+
+    <figure class="a-fig">
+      <img src="../images/insights/aftershock-fit-vs-generic.png" alt="Bar chart of fitted minus generic log-likelihood per aftershock by number of early aftershocks. After 3 days the fitted model loses about 1.07 with fewer than 10 early aftershocks and 0.12 with 100 or more; after 14 days the differences are close to zero." loading="lazy">
+      <figcaption>Figure 1. Fitted minus generic Omori, per test aftershock, by how many aftershocks were recorded in the fitting window. Below zero, the generic model forecast better.</figcaption>
+    </figure>
+
+    <figure class="a-fig">
+      <img src="../images/insights/aftershock-n-test.png" alt="Bar chart of the share of sequences passing the count test. After 3 days: fitted 36 percent, generic Omori 59 percent, Reasenberg-Jones 47 percent; after 14 days: 59, 70 and 61 percent." loading="lazy">
+      <figcaption>Figure 2. Share of sequences whose observed aftershock count fell within the forecast's 95% range.</figcaption>
+    </figure>
+
+    <h2>Why it matters</h2>
+    <p>In the first days after an earthquake, people decide whether to return home and responders plan for further shaking. A forecast fitted to a handful of early aftershocks looks tailored but is noisy; borrowing strength from past earthquakes is safer until the sequence has produced enough data. This matches how operational systems blend generic and sequence-specific parameters.</p>
+
+    <h2>Limitations</h2>
+    <ul>
+      <li>Aftershocks of magnitude 4.5 and above only; global catalogues miss smaller events, especially in the first hours.</li>
+      <li>Simple circular aftershock zones and a fixed mainshock-selection rule.</li>
+      <li>The generic parameters are fixed published values, not re-estimated by region.</li>
+    </ul>
+
+    <div class="a-links">
+      <a class="btn btn-grad" href="https://github.com/MHKhan50/aftershock-rate-audit">View code and results</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="brand" href="../index.html"><img class="mark" src="../images/logo.svg" alt=""><span><b>MASMATIX</b><small>Innovations</small></span></a><p class="f-tag">Software development, AI and digital marketing from Glasgow and Faisalabad.</p><div class="social">
+            <a href="https://www.facebook.com/p/Masmatix-Innovations-100011085391105/" target="_blank" rel="noopener" aria-label="Masmatix Innovations on Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v8h4v-8h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg></a>
+            <a href="https://x.com/masmatinovation" target="_blank" rel="noopener" aria-label="Masmatix Innovations on X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h4.6l4.1 5.8L17.6 3H20l-6.2 7.3L21 21h-4.6l-4.5-6.3L6.4 21H4l6.8-8L4 3zm3.3 1.6 9.9 14.8h1.5L8.8 4.6H7.3z"/></svg></a>
+            <a href="https://www.linkedin.com/company/masmatix-innovations/" target="_blank" rel="noopener" aria-label="Masmatix Innovations on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h3.6v12H4V9zm1.8-6a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2zM10 9h3.4v1.7h.1c.5-.9 1.7-2 3.5-2 3.7 0 4.4 2.4 4.4 5.6V21h-3.6v-5.9c0-1.4 0-3.2-2-3.2s-2.2 1.5-2.2 3.1v6H10V9z"/></svg></a>
+            <a href="https://www.instagram.com/masmatixinnovation/" target="_blank" rel="noopener" aria-label="Masmatix Innovations on Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a>
+            <a href="https://www.threads.net/@masmatixinnovation" target="_blank" rel="noopener" aria-label="Masmatix Innovations on Threads" title="Threads"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 11.1c-.1 0-.2-.1-.3-.1-.2-3.3-2-5.2-5-5.2h-.1c-1.8 0-3.3.8-4.2 2.1l1.7 1.1c.7-1 1.7-1.2 2.5-1.2h.1c1 0 1.8.3 2.3.9.4.4.6 1 .7 1.8-.8-.1-1.7-.2-2.6-.1-2.6.1-4.3 1.7-4.2 3.8.1 1.1.6 2 1.5 2.6.8.5 1.8.8 2.9.7 1.4-.1 2.5-.6 3.3-1.6.6-.7.9-1.7 1.1-2.9.7.4 1.2.9 1.4 1.6.5 1.1.5 2.9-1 4.4-1.3 1.3-2.9 1.9-5.3 1.9-2.6 0-4.6-.9-5.9-2.5C5.5 18 4.9 15.7 4.8 12c.1-3.7.7-6 2-7.6C8.1 2.8 10 2 12.7 2c2.7 0 4.7.9 6 2.5.7.8 1.1 1.8 1.4 2.9l2-.5c-.4-1.4-1-2.6-1.8-3.6C18.6 1.2 16.1 0 12.7 0h-.1C9.2 0 6.7 1.2 5.1 3.3 3.6 5.2 2.8 8 2.8 12c0 4 .8 6.8 2.3 8.7C6.7 22.8 9.2 24 12.6 24h.1c3 0 5.1-.8 6.8-2.5 2.3-2.2 2.2-5 1.4-6.8-.5-1.3-1.6-2.4-3-3.1l-1.3-.5zm-4.9 4.6c-1.1.1-2.3-.4-2.3-1.5 0-.8.6-1.7 2.4-1.8h.6c.7 0 1.3.1 1.9.2-.2 2.6-1.4 3-2.6 3.1z"/></svg></a></div></div>
+      <div><h2 class="fh">Services</h2><ul><li><a href="../index.html#services">Web applications</a></li><li><a href="../index.html#services">Mobile apps</a></li><li><a href="../index.html#services">Digital marketing</a></li></ul></div>
+      <div><h2 class="fh">AI &amp; Data</h2><ul><li><a href="../index.html#ai">Machine learning</a></li><li><a href="../index.html#ai">Data &amp; analytics</a></li><li><a href="../index.html#ai">Automation</a></li></ul></div>
+      <div><h2 class="fh">Company</h2><ul><li><a href="../index.html#about">About us</a></li><li><a href="../index.html#work">Our work</a></li><li><a href="../index.html#systems">Business systems</a></li><li><a href="../index.html#process">How we work</a></li><li><a href="./">Insights</a></li><li><a href="../index.html#contact">Contact</a></li><li><a href="../privacy.html">Privacy policy</a></li></ul></div>
+    </div>
+    <div class="legal">Masmatix Innovations Ltd is a private limited company registered in Scotland, company number SC845700. Registered office: 62 Kerrycroy Avenue, Glasgow, G42 0BQ. © <span id="yr">2026</span> Masmatix Innovations Ltd.</div>
+  </div>
+</footer>
+</body>
+</html>
