@@ -55,11 +55,12 @@
         <li>It was worst for quiet sequences: with fewer than 10 early aftershocks the loss was −1.07 per aftershock.</li>
         <li>The generic models were also better calibrated: their forecast counts were consistent with what happened in 59% of sequences, against 36% for the fitted model, which tended to under-predict.</li>
         <li>After one or two weeks of data the fitted and generic models were equivalent.</li>
+        <li>The Reasenberg-Jones model, which uses no aftershock data at all, did as well as the fitted model.</li>
       </ul>
     </div>
 
     <h2>What was tested?</h2>
-    <p>From the USGS ComCat catalogue I selected 699 mainshocks of magnitude 6.5 or more, shallower than 70 km, with no larger event nearby in the previous 30 days. Aftershocks of magnitude 4.5 or more within a distance set by the rupture length were counted day by day. Three models were fitted on the first 3, 7 or 14 days and forecast the rest of the first 60: Omori's law fitted to the sequence, Omori with generic parameters, and the generic Reasenberg-Jones model. Sequences needed at least five early aftershocks, which left 368 to 423 per window. Forecasts were scored by Poisson log-likelihood and by the N-test, which asks whether the observed count lies within the forecast's 95% range.</p>
+    <p>From the USGS ComCat catalogue I selected 699 mainshocks of magnitude 6.5 or more, shallower than 70 km, each the largest event within its radius from 30 days before to 60 days after. Aftershocks of magnitude 4.5 or more within a distance set by the rupture length were counted day by day. Three models were fitted on the first 3, 7 or 14 days and forecast the rest of the first 60: Omori's law with its decay fitted to the sequence; Omori with a generic decay (p = 1.08, c = 0.05 days), both scaled to the number of early aftershocks; and the generic Reasenberg-Jones model, which uses only the mainshock's magnitude. Sequences needed at least five early aftershocks, which left 368 to 423 per window. Forecasts were scored by Poisson log-likelihood and by the N-test, which asks whether the observed count lies within the forecast's 95% range.</p>
 
     <figure class="a-fig">
       <img src="../images/insights/aftershock-fit-vs-generic.png" alt="Bar chart of fitted minus generic log-likelihood per aftershock by number of early aftershocks. After 3 days the fitted model loses about 1.07 with fewer than 10 early aftershocks and 0.12 with 100 or more; after 14 days the differences are close to zero." loading="lazy">
@@ -78,7 +79,7 @@
     <ul>
       <li>Aftershocks of magnitude 4.5 and above only; global catalogues miss smaller events, especially in the first hours.</li>
       <li>Simple circular aftershock zones and a fixed mainshock-selection rule.</li>
-      <li>The generic parameters are fixed published values, not re-estimated by region.</li>
+      <li>The generic decay is one published global value, not re-estimated by region.</li>
     </ul>
 
     <div class="a-links">
