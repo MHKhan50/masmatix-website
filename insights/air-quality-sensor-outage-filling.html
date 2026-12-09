@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>When an air-quality sensor goes silent, its neighbours know more than its last reading</title>
+  <meta name="description" content="On 12 Beijing monitoring stations, repeating a failed PM2.5 sensor's last reading was off by 44 µg/m³ after 12 hours and 73 after 48. The median of neighbouring stations stayed within about 16 µg/m³ whatever the outage length; a learned model added most in the first hours.">
+  <meta name="author" content="Muzammal Hussain">
+  <link rel="canonical" href="https://masmatixinnovations.co.uk/insights/air-quality-sensor-outage-filling.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="When an air-quality sensor goes silent, its neighbours know more than its last reading">
+  <meta property="og:description" content="On 12 Beijing monitoring stations, repeating a failed PM2.5 sensor's last reading was off by 44 µg/m³ after 12 hours and 73 after 48. The median of neighbouring stations stayed within about 16 µg/m³ whatever the outage length; a learned model added most in the first hours.">
+  <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/air-quality-sensor-outage-filling.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Masmatix Innovations home">
+      <img class="mark" src="../images/logo.svg" alt="">
+      <span><b>MASMATIX</b><small>Innovations</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#services">Services</a>
+      <a href="../index.html#ai">AI &amp; Data</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#process">How we work</a>
+      <a href="../index.html#about">About</a>
+      <a href="./">Insights</a>
+      <a class="btn btn-grad" href="../index.html#contact">Let's talk</a>
+    </nav>
+  </div>
+</header>
+
+  <main class="policy article">
+  <div class="wrap">
+    <a class="back" href="./">← All insights</a>
+    <p class="a-kicker">Experiment · Environmental data · Missing data</p>
+    <h1>When an air-quality sensor goes silent, its neighbours know more than its last reading</h1>
+    <p class="a-sub">Monitoring stations fail, and gaps are often filled by repeating the last value. How wrong is that, and what does a network of neighbours buy?</p>
+    <p class="updated">By Muzammal Hussain · 9 December 2026 · 4 min read</p>
+    <p class="a-lede">Air-quality alerts and health studies rely on hourly readings from monitoring stations, and those stations go quiet: power cuts, maintenance, broken links. The gap is usually filled silently, often by repeating the last value. I measured how wrong that is on four years of data from 12 stations in Beijing, and compared it with using neighbouring stations and a learned model.</p>
+
+    <div class="a-keys">
+      <h2>Key findings</h2>
+      <ul>
+        <li>Repeating the last reading is fine for an hour (error 10 µg/m³) but poor after that: 44 µg/m³ after 12 hours and 73 after 48, when the average level was 78.</li>
+        <li>The median of the other stations at the same hour was off by about 16 µg/m³ whatever the outage length, and beat the last reading from three hours on.</li>
+        <li>A learned model combining both was best at every length, mainly in the first hours; after 12 hours it was within about 1 µg/m³ of the neighbours.</li>
+        <li>If the whole network is out, the error after 48 hours is 40 µg/m³: more than twice as large as with neighbours.</li>
+        <li>Long outages are rare but matter: 42 outages of a day or more held 29% of all missing hours; the longest lasted 14 days.</li>
+      </ul>
+    </div>
+
+    <h2>What was tested?</h2>
+    <p>The data are the public UCI Beijing Multi-Site Air Quality records: hourly PM2.5 and weather at 12 stations from March 2013 to February 2017. For a station whose sensor has been silent for 1 to 48 hours, I estimated the current value five ways: the last reading, the station's usual value for that month and hour, the median of the other stations, and a gradient-boosted model with and without the neighbours. Everything was fitted on 2013 to 2016 and tested on the last year, about 100,000 station-hours per outage length, with intervals from resampling test days.</p>
+
+    <figure class="a-fig">
+      <img src="../images/insights/air-quality-outage-error.png" alt="Line chart of mean absolute error against hours since the last reading. The last reading rises from 10 to 73 micrograms per cubic metre; the neighbours' median stays near 16; the learned model stays between 9 and 16; the learned model without neighbours rises to 40; the usual value stays near 58." loading="lazy">
+      <figcaption>Figure 1. Error of each method by how long the sensor has been silent. Shaded bands are 95% intervals.</figcaption>
+    </figure>
+
+    <figure class="a-fig">
+      <img src="../images/insights/air-quality-real-outages.png" alt="Bar chart of real outage lengths. Single-hour outages are 58 percent of outages but 19 percent of missing hours; outages of a day or more are under 2 percent of outages but 29 percent of missing hours." loading="lazy">
+      <figcaption>Figure 2. Real outages in the record: most are short, but the long ones hold much of the missing data.</figcaption>
+    </figure>
+
+    <h2>What I noticed</h2>
+    <ul>
+      <li>After a day, repeating the last reading is worse than knowing nothing about the day and using the usual value for that month and hour.</li>
+      <li>The learned model's advantage over the neighbours shrinks as the outage grows: the neighbours carry nearly all the information.</li>
+    </ul>
+
+    <h2>Why it matters</h2>
+    <p>Gap filling decides what a dashboard shows during a smog episode. In a dense network, neighbouring stations are a strong, simple fallback. Most Pakistani cities have only a handful of sensors, as my <a href="pakistan-cities-air.html">six-city comparison</a> showed, so they lose exactly this safety net, and a long outage there can hide a pollution peak.</p>
+
+    <h2>Limitations</h2>
+    <ul>
+      <li>One city with a dense network; stations further apart will help each other less.</li>
+      <li>Outages were simulated by hiding readings; real outages may cluster in bad weather.</li>
+      <li>The station's own weather sensors were assumed to keep working, and the model was not tuned.</li>
+    </ul>
+
+    <div class="a-links">
+      <a class="btn btn-grad" href="https://github.com/MHKhan50/agentic-ai-research-log/tree/main/air-quality-sensor-outages">View code and results</a>
+    </div>
+    <p class="a-ref">Related: <a href="lahore-smog.html">Lahore's year of air</a> and <a href="pakistan-cities-air.html">six Pakistani cities compared</a>.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="brand" href="../index.html"><img class="mark" src="../images/logo.svg" alt=""><span><b>MASMATIX</b><small>Innovations</small></span></a><p class="f-tag">Software development, AI and digital marketing from Glasgow and Faisalabad.</p><div class="social">
+            <a href="https://www.facebook.com/p/Masmatix-Innovations-100011085391105/" target="_blank" rel="noopener" aria-label="Masmatix Innovations on Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v8h4v-8h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg></a>
+            <a href="https://x.com/masmatinovation" target="_blank" rel="noopener" aria-label="Masmatix Innovations on X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h4.6l4.1 5.8L17.6 3H20l-6.2 7.3L21 21h-4.6l-4.5-6.3L6.4 21H4l6.8-8L4 3zm3.3 1.6 9.9 14.8h1.5L8.8 4.6H7.3z"/></svg></a>
+            <a href="https://www.linkedin.com/company/masmatix-innovations/" target="_blank" rel="noopener" aria-label="Masmatix Innovations on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h3.6v12H4V9zm1.8-6a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2zM10 9h3.4v1.7h.1c.5-.9 1.7-2 3.5-2 3.7 0 4.4 2.4 4.4 5.6V21h-3.6v-5.9c0-1.4 0-3.2-2-3.2s-2.2 1.5-2.2 3.1v6H10V9z"/></svg></a>
+            <a href="https://www.instagram.com/masmatixinnovation/" target="_blank" rel="noopener" aria-label="Masmatix Innovations on Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a>
+            <a href="https://www.threads.net/@masmatixinnovation" target="_blank" rel="noopener" aria-label="Masmatix Innovations on Threads" title="Threads"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 11.1c-.1 0-.2-.1-.3-.1-.2-3.3-2-5.2-5-5.2h-.1c-1.8 0-3.3.8-4.2 2.1l1.7 1.1c.7-1 1.7-1.2 2.5-1.2h.1c1 0 1.8.3 2.3.9.4.4.6 1 .7 1.8-.8-.1-1.7-.2-2.6-.1-2.6.1-4.3 1.7-4.2 3.8.1 1.1.6 2 1.5 2.6.8.5 1.8.8 2.9.7 1.4-.1 2.5-.6 3.3-1.6.6-.7.9-1.7 1.1-2.9.7.4 1.2.9 1.4 1.6.5 1.1.5 2.9-1 4.4-1.3 1.3-2.9 1.9-5.3 1.9-2.6 0-4.6-.9-5.9-2.5C5.5 18 4.9 15.7 4.8 12c.1-3.7.7-6 2-7.6C8.1 2.8 10 2 12.7 2c2.7 0 4.7.9 6 2.5.7.8 1.1 1.8 1.4 2.9l2-.5c-.4-1.4-1-2.6-1.8-3.6C18.6 1.2 16.1 0 12.7 0h-.1C9.2 0 6.7 1.2 5.1 3.3 3.6 5.2 2.8 8 2.8 12c0 4 .8 6.8 2.3 8.7C6.7 22.8 9.2 24 12.6 24h.1c3 0 5.1-.8 6.8-2.5 2.3-2.2 2.2-5 1.4-6.8-.5-1.3-1.6-2.4-3-3.1l-1.3-.5zm-4.9 4.6c-1.1.1-2.3-.4-2.3-1.5 0-.8.6-1.7 2.4-1.8h.6c.7 0 1.3.1 1.9.2-.2 2.6-1.4 3-2.6 3.1z"/></svg></a></div></div>
+      <div><h2 class="fh">Services</h2><ul><li><a href="../index.html#services">Web applications</a></li><li><a href="../index.html#services">Mobile apps</a></li><li><a href="../index.html#services">Digital marketing</a></li></ul></div>
+      <div><h2 class="fh">AI &amp; Data</h2><ul><li><a href="../index.html#ai">Machine learning</a></li><li><a href="../index.html#ai">Data &amp; analytics</a></li><li><a href="../index.html#ai">Automation</a></li></ul></div>
+      <div><h2 class="fh">Company</h2><ul><li><a href="../index.html#about">About us</a></li><li><a href="../index.html#work">Our work</a></li><li><a href="../index.html#systems">Business systems</a></li><li><a href="../index.html#process">How we work</a></li><li><a href="./">Insights</a></li><li><a href="../index.html#contact">Contact</a></li><li><a href="../privacy.html">Privacy policy</a></li></ul></div>
+    </div>
+    <div class="legal">Masmatix Innovations Ltd is a private limited company registered in Scotland, company number SC845700. Registered office: 62 Kerrycroy Avenue, Glasgow, G42 0BQ. © <span id="yr">2026</span> Masmatix Innovations Ltd.</div>
+  </div>
+</footer>
+</body>
+</html>
