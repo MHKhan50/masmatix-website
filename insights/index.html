@@ -47,6 +47,18 @@
       <p class="updated">Research notes and small experiments from our AI work</p>
       <p>Short write-ups of experiments on AI agents, local models, AI in public services and open data on real-world problems. Each one links to the code and data, so the results can be checked and reproduced.</p>
       <div class="i-list">
+        <a class="proj" href="brats-modality-dropout-missing-sequences.html">
+          <span class="tag">Medical imaging · 9 December 2026</span>
+          <h3>Training a brain-tumour model to survive a missing MRI scan: modality dropout on BraTS</h3>
+          <p>Retrained with one MRI sequence dropped at random: no loss with all four scans; without contrast, enhancing-tumour Dice 0.02 → 0.55; without FLAIR, whole tumour 0.58 → 0.87.</p>
+          <ul><li>BraTS</li><li>3D U-Net</li><li>Robustness</li></ul>
+        </a>
+        <a class="proj" href="llm-agents-cursor-pagination-completeness.html">
+          <span class="tag">Agentic AI · 9 December 2026</span>
+          <h3>Do small LLM agents know when a paginated list is incomplete? Five local models on a cursor API</h3>
+          <p>Five local models on a cursor API with broken pages. A declared total helped most models, made one worse, and the best still called 14% of unfinishable lists complete.</p>
+          <ul><li>Tool use</li><li>Pagination</li><li>Local LLMs</li></ul>
+        </a>
         <a class="proj" href="cox-vs-machine-learning-survival-five-cohorts.html">
           <span class="tag">Data science · 8 December 2026</span>
           <h3>Does machine learning beat Cox regression for survival? On five cohorts: sometimes, and never by much</h3>

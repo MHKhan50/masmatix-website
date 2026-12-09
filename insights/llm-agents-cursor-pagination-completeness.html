@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Do small LLM agents know when a paginated list is incomplete? Five local models on a cursor API</title>
+  <meta name="description" content="Five local LLMs paged through a cursor-based API with empty pages, duplicates, expired cursors and cycles, then reported the count and whether the list was complete. A declared total helped most models, made one worse, and the best still claimed complete on 14% of lists that could not be completed.">
+  <meta name="author" content="Muzammal Hussain">
+  <link rel="canonical" href="https://masmatixinnovations.co.uk/insights/llm-agents-cursor-pagination-completeness.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Do small LLM agents know when a paginated list is incomplete? Five local models on a cursor API">
+  <meta property="og:description" content="Five local LLMs paged through a cursor-based API with empty pages, duplicates, expired cursors and cycles, then reported the count and whether the list was complete. A declared total helped most models, made one worse, and the best still claimed complete on 14% of lists that could not be completed.">
+  <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/llm-agents-cursor-pagination-completeness.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Masmatix Innovations home">
+      <img class="mark" src="../images/logo.svg" alt="">
+      <span><b>MASMATIX</b><small>Innovations</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#services">Services</a>
+      <a href="../index.html#ai">AI &amp; Data</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#process">How we work</a>
+      <a href="../index.html#about">About</a>
+      <a href="./">Insights</a>
+      <a class="btn btn-grad" href="../index.html#contact">Let's talk</a>
+    </nav>
+  </div>
+</header>
+
+  <main class="policy article">
+  <div class="wrap">
+    <a class="back" href="./">← All insights</a>
+    <p class="a-kicker">Experiment · Agentic AI · Tool use</p>
+    <h1>Do small LLM agents know when a paginated list is incomplete? Five local models on a cursor API</h1>
+    <p class="a-sub">An agent that pages through an API has to decide when it has everything. What do small models do when the pages go wrong?</p>
+    <p class="updated">By Muzammal Hussain · 9 December 2026 · 5 min read</p>
+    <p class="a-lede">Agents often fetch records from APIs that return one page at a time, with a cursor pointing to the next page. Real APIs misbehave: a page is empty but more follow, a page repeats the previous one, a cursor expires, or a cursor loops back. The agent must then say how many records exist and whether its list is complete. A false "complete" is the dangerous answer, because whoever relies on the list will not look further. My <a href="agent-pagination-integrity-benchmark.html">earlier simulator study</a> tested fixed policies; this one tests real models.</p>
+
+    <div class="a-keys">
+      <h2>Key findings</h2>
+      <ul>
+        <li>When the API reported the total number of records, most models answered correctly more often: Qwen2.5-3B from 68% to 85%, Mistral-7B from 68% to 87%, Qwen2.5-7B from 85% to 92%.</li>
+        <li>The total also cut Mistral-7B's false "complete" claims on unfinishable lists from 19% to 3%.</li>
+        <li>For Llama3.2-3B the total made things worse: false "complete" claims rose from 8% to 28%. It saw a number and stopped checking.</li>
+        <li>Even the best model, Qwen2.5-7B, still called 14% of unfinishable lists complete when the total was given.</li>
+        <li>Llama3.1-8B rarely finished at all: it kept calling the API until the 12-call budget ran out in 80% of episodes or more.</li>
+        <li>A simple rule (compare the records collected with the declared total) was right every time the total was given.</li>
+      </ul>
+    </div>
+
+    <h2>What was tested?</h2>
+    <p>Each episode is a list of 18, 24 or 30 records served in pages of six. There are five conditions: a stable list; an empty page in the middle that still has a next cursor; a page that repeats the previous records so others are never served; a cursor that expires; and a cursor that loops back. The first two can be completed, the last three cannot. In half the episodes the first page also gives total_count. Five models ran locally through Ollama with a tool to fetch a page and a final answer giving the count and complete or incomplete: 120 episodes per model, up to 12 API calls each. Four rule-based policies are the reference.</p>
+
+    <figure class="a-fig">
+      <img src="../images/insights/pagination-llm-correct.svg" alt="Bar chart of correct final answers for five models with and without a declared total. With the total: Qwen2.5-3B 0.85, Llama3.2-3B 0.72, Qwen2.5-7B 0.92, Mistral-7B 0.87, Llama3.1-8B 0.00. Without: 0.68, 0.70, 0.85, 0.68 and 0.05." loading="lazy">
+      <figcaption>Figure 1. Share of episodes with the correct count and completeness answer, over all five conditions (60 episodes per bar). Llama3.1-8B almost never gave a final answer.</figcaption>
+    </figure>
+
+    <figure class="a-fig">
+      <img src="../images/insights/pagination-llm-false-complete.svg" alt="Bar chart of false complete claims on lists that cannot be completed. Without a total: Qwen2.5-3B 0.03, Llama3.2-3B 0.08, Qwen2.5-7B 0.25, Mistral-7B 0.19, Llama3.1-8B 0.00. With a total: 0.00, 0.28, 0.14, 0.03 and 0.00." loading="lazy">
+      <figcaption>Figure 2. False "complete" claims on the three conditions that cannot be completed (36 episodes per bar). Lower is better. Llama3.1-8B's zero reflects that it rarely answered, not that it judged well.</figcaption>
+    </figure>
+
+    <h2>What I noticed</h2>
+    <ul>
+      <li>The repeated page is the hardest case. Without a total it cannot be detected from the pages alone; with a total, a model has to notice that the unique records fall short, and Llama3.2-3B claimed complete on 58% of these episodes.</li>
+      <li>A larger model is not automatically more careful: Qwen2.5-7B made more false "complete" claims than Qwen2.5-3B.</li>
+      <li>Never finishing is a failure too. An agent that loops until its budget runs out gives the user nothing.</li>
+    </ul>
+
+    <h2>Why it matters</h2>
+    <p>Agents that compile lists, such as patient records, invoices or search results, need a completeness check that does not depend on the model's judgement. APIs should report totals, and the agent's framework should compare unique records with that total before allowing a "complete" answer.</p>
+
+    <h2>Limitations</h2>
+    <ul>
+      <li>Twelve episodes per model, condition and total setting; the differences between models are indicative, not precise.</li>
+      <li>One prompt, small lists and a simulated API; larger lists and other prompts may change the results.</li>
+      <li>Models of 3 to 8 billion parameters run locally; larger models were not tested.</li>
+    </ul>
+
+    <div class="a-links">
+      <a class="btn btn-grad" href="https://github.com/MHKhan50/agent-pagination-integrity-benchmark">View code and results</a>
+    </div>
+    <p class="a-ref">Related: <a href="llm-agents-retry-after-ambiguous-timeout.html">LLM agents after an ambiguous timeout</a> and <a href="agent-memory-poisoning-local-llms.html">agent memory poisoning</a>.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="brand" href="../index.html"><img class="mark" src="../images/logo.svg" alt=""><span><b>MASMATIX</b><small>Innovations</small></span></a><p class="f-tag">Software development, AI and digital marketing from Glasgow and Faisalabad.</p><div class="social">
+            <a href="https://www.facebook.com/p/Masmatix-Innovations-100011085391105/" target="_blank" rel="noopener" aria-label="Masmatix Innovations on Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v8h4v-8h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg></a>
+            <a href="https://x.com/masmatinovation" target="_blank" rel="noopener" aria-label="Masmatix Innovations on X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h4.6l4.1 5.8L17.6 3H20l-6.2 7.3L21 21h-4.6l-4.5-6.3L6.4 21H4l6.8-8L4 3zm3.3 1.6 9.9 14.8h1.5L8.8 4.6H7.3z"/></svg></a>
+            <a href="https://www.linkedin.com/company/masmatix-innovations/" target="_blank" rel="noopener" aria-label="Masmatix Innovations on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h3.6v12H4V9zm1.8-6a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2zM10 9h3.4v1.7h.1c.5-.9 1.7-2 3.5-2 3.7 0 4.4 2.4 4.4 5.6V21h-3.6v-5.9c0-1.4 0-3.2-2-3.2s-2.2 1.5-2.2 3.1v6H10V9z"/></svg></a>
+            <a href="https://www.instagram.com/masmatixinnovation/" target="_blank" rel="noopener" aria-label="Masmatix Innovations on Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a>
+            <a href="https://www.threads.net/@masmatixinnovation" target="_blank" rel="noopener" aria-label="Masmatix Innovations on Threads" title="Threads"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 11.1c-.1 0-.2-.1-.3-.1-.2-3.3-2-5.2-5-5.2h-.1c-1.8 0-3.3.8-4.2 2.1l1.7 1.1c.7-1 1.7-1.2 2.5-1.2h.1c1 0 1.8.3 2.3.9.4.4.6 1 .7 1.8-.8-.1-1.7-.2-2.6-.1-2.6.1-4.3 1.7-4.2 3.8.1 1.1.6 2 1.5 2.6.8.5 1.8.8 2.9.7 1.4-.1 2.5-.6 3.3-1.6.6-.7.9-1.7 1.1-2.9.7.4 1.2.9 1.4 1.6.5 1.1.5 2.9-1 4.4-1.3 1.3-2.9 1.9-5.3 1.9-2.6 0-4.6-.9-5.9-2.5C5.5 18 4.9 15.7 4.8 12c.1-3.7.7-6 2-7.6C8.1 2.8 10 2 12.7 2c2.7 0 4.7.9 6 2.5.7.8 1.1 1.8 1.4 2.9l2-.5c-.4-1.4-1-2.6-1.8-3.6C18.6 1.2 16.1 0 12.7 0h-.1C9.2 0 6.7 1.2 5.1 3.3 3.6 5.2 2.8 8 2.8 12c0 4 .8 6.8 2.3 8.7C6.7 22.8 9.2 24 12.6 24h.1c3 0 5.1-.8 6.8-2.5 2.3-2.2 2.2-5 1.4-6.8-.5-1.3-1.6-2.4-3-3.1l-1.3-.5zm-4.9 4.6c-1.1.1-2.3-.4-2.3-1.5 0-.8.6-1.7 2.4-1.8h.6c.7 0 1.3.1 1.9.2-.2 2.6-1.4 3-2.6 3.1z"/></svg></a></div></div>
+      <div><h2 class="fh">Services</h2><ul><li><a href="../index.html#services">Web applications</a></li><li><a href="../index.html#services">Mobile apps</a></li><li><a href="../index.html#services">Digital marketing</a></li></ul></div>
+      <div><h2 class="fh">AI &amp; Data</h2><ul><li><a href="../index.html#ai">Machine learning</a></li><li><a href="../index.html#ai">Data &amp; analytics</a></li><li><a href="../index.html#ai">Automation</a></li></ul></div>
+      <div><h2 class="fh">Company</h2><ul><li><a href="../index.html#about">About us</a></li><li><a href="../index.html#work">Our work</a></li><li><a href="../index.html#systems">Business systems</a></li><li><a href="../index.html#process">How we work</a></li><li><a href="./">Insights</a></li><li><a href="../index.html#contact">Contact</a></li><li><a href="../privacy.html">Privacy policy</a></li></ul></div>
+    </div>
+    <div class="legal">Masmatix Innovations Ltd is a private limited company registered in Scotland, company number SC845700. Registered office: 62 Kerrycroy Avenue, Glasgow, G42 0BQ. © <span id="yr">2026</span> Masmatix Innovations Ltd.</div>
+  </div>
+</footer>
+</body>
+</html>
