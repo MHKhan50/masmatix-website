@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Does machine learning beat Cox regression for survival? On five cohorts: sometimes, and never by much</title>
-  <meta name="description" content="Cox regression against gradient boosting, random survival forests and DeepSurv on five public censored cohorts (500 to 27,964 people), all tuned, over 20 splits. Cox won on the two smallest cohorts; the ML models won on the two largest by under half a point of C. A censoring-blind classifier ranked well but gave survival curves worse than Kaplan-Meier.">
+  <meta name="description" content="Cox regression against gradient boosting, random survival forests and DeepSurv on five public censored cohorts (500 to 26,425 people), all tuned, over 20 splits. Cox won on the two smallest cohorts; the ML models won on the two largest by under half a point of C. A censoring-blind classifier ranked well but gave survival curves worse than Kaplan-Meier.">
   <meta name="author" content="Muzammal Hussain">
   <link rel="canonical" href="https://masmatixinnovations.co.uk/insights/cox-vs-machine-learning-survival-five-cohorts.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Does machine learning beat Cox regression for survival? On five cohorts: sometimes, and never by much">
-  <meta property="og:description" content="Cox regression against gradient boosting, random survival forests and DeepSurv on five public censored cohorts (500 to 27,964 people), all tuned, over 20 splits. Cox won on the two smallest cohorts; the ML models won on the two largest by under half a point of C. A censoring-blind classifier ranked well but gave survival curves worse than Kaplan-Meier.">
+  <meta property="og:description" content="Cox regression against gradient boosting, random survival forests and DeepSurv on five public censored cohorts (500 to 26,425 people), all tuned, over 20 splits. Cox won on the two smallest cohorts; the ML models won on the two largest by under half a point of C. A censoring-blind classifier ranked well but gave survival curves worse than Kaplan-Meier.">
   <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/cox-vs-machine-learning-survival-five-cohorts.html">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
@@ -52,16 +52,16 @@
       <h2>Key findings</h2>
       <ul>
         <li>No model family won everywhere. Cox was best on the two smallest cohorts (96 and 215 events).</li>
-        <li>On the two largest cohorts the machine-learning models won consistently but slightly. On NHANES (27,964 people, 5,732 deaths) DeepSurv beat Cox in all 20 splits, by 0.004 in Uno's C.</li>
-        <li>The random survival forest was clearly better only on breast-cancer recurrence (GBSG2: +0.019, 17 of 20 splits).</li>
-        <li>On a single split either side could win: on the HIV trial the boosted model's difference from Cox ranged from −0.10 to +0.04.</li>
+        <li>On the two largest cohorts the machine-learning models were ahead by very little. On NHANES (26,425 people aged 20 to 79, 4,448 deaths) DeepSurv beat Cox in all 20 splits, by 0.003 in Uno's C; the forest did not beat it at all.</li>
+        <li>The random survival forest was clearly better only on breast-cancer recurrence (GBSG2: +0.018, 17 of 20 splits).</li>
+        <li>On a single split either side could win: on the HIV trial the boosted model's difference from Cox ranged from −0.08 to +0.04.</li>
         <li>A classifier that ignores censoring ranked people as well as Cox but gave survival estimates worse than having no covariates at all, on every cohort.</li>
         <li>One leaked post-outcome variable raised Uno's C from 0.79 to 0.93.</li>
       </ul>
     </div>
 
     <h2>What was tested?</h2>
-    <p>The five cohorts are flchain (Mayo Clinic, 7,871 people), GBSG2 (breast cancer, 686), WHAS500 (heart attack, 500), ACTG 320 (HIV trial, 1,151) and NHANES 1999-2010 linked to death records to 2019 (27,964). The models are Cox regression with a penalty, discrete-time gradient boosting, a random survival forest, DeepSurv (a neural network trained with the Cox likelihood) and a deliberately wrong classifier that treats censored people as survivors. Each cohort was split 70/30 twenty times; hyperparameters were chosen by cross-validation inside each training part. Discrimination is Uno's C, which accounts for censoring; calibration-sensitive accuracy is the integrated Brier score.</p>
+    <p>The five cohorts are flchain (Mayo Clinic, 7,871 people), GBSG2 (breast cancer, 686), WHAS500 (heart attack, 500), ACTG 320 (HIV trial, 1,151) and NHANES 1999-2010 linked to death records to 2019 (26,425 adults aged 20 to 79). The models are Cox regression with a penalty, discrete-time gradient boosting, a random survival forest, DeepSurv (a neural network trained with the Cox likelihood) and a deliberately wrong classifier that treats censored people as survivors. Each cohort was split 70/30 twenty times; hyperparameters were chosen by cross-validation inside each training part. Discrimination is Uno's C, which accounts for censoring; calibration-sensitive accuracy is the integrated Brier score.</p>
 
     <figure class="a-fig">
       <img src="../images/insights/cox-vs-ml-by-cohort.svg" alt="Grouped bar chart of Uno's C for Cox, gradient boosting, random survival forest and DeepSurv on five cohorts ordered by number of events. Cox is highest on ACTG 320 and WHAS500; the random survival forest on GBSG2; DeepSurv on flchain and NHANES, all within about 0.03." loading="lazy">
@@ -74,6 +74,7 @@
       <li>Flexible models helped where interactions are plausible (tumour grade, receptors and nodes in breast cancer) and hurt where events are few.</li>
       <li>The C-index cannot detect a censoring mistake. A model can rank people well while its survival probabilities are badly wrong; a calibration-sensitive score is needed alongside it.</li>
       <li>A jump to a C far above the field is a reason to look for leakage first.</li>
+      <li>Tune the baseline properly. With a Cox penalty grid that stopped too early, boosting looked twice as good on one cohort as it did once the grid was widened.</li>
     </ul>
 
     <h2>Limitations</h2>
