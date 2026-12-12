@@ -47,6 +47,36 @@
       <p class="updated">Research notes and small experiments from our AI work</p>
       <p>Short write-ups of experiments on AI agents, local models, AI in public services and open data on real-world problems. Each one links to the code and data, so the results can be checked and reproduced.</p>
       <div class="i-list">
+        <a class="proj" href="local-llm-agents-ignore-cancellation.html">
+          <span class="tag">AI agents · 12 December 2026</span>
+          <h3>Told to stop, most small local AI agents keep going</h3>
+          <p>Five local models ran a multi-step workflow and were cancelled midway. Without instructions they kept dispatching steps; with a stop protocol one model reached 89% clean stops, another stayed at 3%.</p>
+          <ul><li>AI agents</li><li>Local models</li><li>Cancellation</li></ul>
+        </a>
+        <a class="proj" href="roman-urdu-byt5-spelling-normaliser.html">
+          <span class="tag">Roman Urdu NLP · 12 December 2026</span>
+          <h3>A small byte-level model fixes Roman Urdu spellings better than phonetic rules, if it has a word list</h3>
+          <p>Fine-tuned ByT5-small with a list of accepted spellings: 83% top-1 on unseen words against 71% for a phonetic key. Its raw first guess was right only 34% of the time; a model twice the size did no better.</p>
+          <ul><li>Roman Urdu</li><li>ByT5</li><li>Text normalisation</li></ul>
+        </a>
+        <a class="proj" href="chest-xray-model-external-validation-chexpert.html">
+          <span class="tag">Medical AI · 12 December 2026</span>
+          <h3>A chest X-ray model moved to another hospital: rankings held up, probabilities did not</h3>
+          <p>A DenseNet121 trained on NIH ChestX-ray14, run unchanged on 64,736 CheXpert images: AUROC 0.80 to 0.71 on report labels but level on radiologist labels; calibration error rose to 0.20 and a small local refit fixed it.</p>
+          <ul><li>Chest X-ray</li><li>External validation</li><li>Calibration</li></ul>
+        </a>
+        <a class="proj" href="gas-sensor-drift-retraining.html">
+          <span class="tag">Machine learning · 12 December 2026</span>
+          <h3>Gas sensors drift for three years: a frozen classifier loses half its accuracy, and only fresh labels bring it back</h3>
+          <p>UCI gas sensor array, 10 batches over 36 months: logistic regression fell from 0.86 to 0.45 accuracy when frozen; retraining on all earlier batches recovered +0.26. Label-free re-centring helped only the linear model.</p>
+          <ul><li>Sensors</li><li>Drift</li><li>Retraining</li></ul>
+        </a>
+        <a class="proj" href="urban-heat-landsat-new-city.html">
+          <span class="tag">Environmental AI · 12 December 2026</span>
+          <h3>A satellite heat map model works inside a city and fails in a new one</h3>
+          <p>Landsat land surface temperature in eight cities: about 1.8 °C error inside a city, 4.8-5.3 °C in a city the model never saw. Shifting to the new city's mean temperature cut the error to 2.7 °C.</p>
+          <ul><li>Satellites</li><li>Urban heat</li><li>Generalisation</li></ul>
+        </a>
         <a class="proj" href="aftershock-forecast-generic-vs-fitted.html">
           <span class="tag">Data science · 9 December 2026</span>
           <h3>After a big earthquake, generic aftershock forecasts beat ones fitted to the quake itself</h3>
