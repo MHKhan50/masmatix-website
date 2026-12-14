@@ -1,0 +1,991 @@
+[
+ {
+  "title": "EcoRecordTriageBench: Tool-Using Agent Triage of Citizen-Science Biodiversity Records",
+  "type": "software",
+  "doi": "10.5281/zenodo.24227217",
+  "related": [
+   "https://github.com/MHKhan50/ecorecord-triage-benchmark/tree/v0.1.0"
+  ]
+ },
+ {
+  "title": "Correlated Audit Ledger: responsibility-gap detection when multi-agent logs go missing",
+  "type": "software",
+  "doi": "10.5281/zenodo.24228793",
+  "related": [
+   "https://github.com/MHKhan50/correlated-audit-ledger/tree/v0.2.0"
+  ]
+ },
+ {
+  "title": "Heart Disease Prediction V2: Leakage Audit and Leave-One-Hospital-Out Validation (code, results and preprint)",
+  "type": "software",
+  "doi": "10.5281/zenodo.23833909",
+  "related": [
+   "https://www.kaggle.com/code/muzammalhussain11/heart-disease-v2-leakage-audit-hospital-split",
+   "https://masmatixinnovations.co.uk/insights/heart-disease-v2-leakage-hospitals.html",
+   "10.24432/C52P4X"
+  ]
+ },
+ {
+  "title": "Smart City Air Quality Monitoring & Cloud IoT Pipeline",
+  "type": "software",
+  "doi": "10.5281/zenodo.23307425",
+  "related": []
+ },
+ {
+  "title": "Alarm thresholds on a real pump rig: healthy-run versus in-run calibration (SKAB)",
+  "type": "software",
+  "doi": "10.5281/zenodo.25127348",
+  "related": [
+   "https://github.com/MHKhan50/industrial-alarm-threshold-calibration/tree/v0.2.0"
+  ]
+ },
+ {
+  "title": "Personalised learning: knowledge-tracing baselines on ASSISTments and STATICS",
+  "type": "software",
+  "doi": "10.5281/zenodo.25128647",
+  "related": [
+   "https://github.com/MHKhan50/education-personalised-learning-agents/tree/v0.2.0"
+  ]
+ },
+ {
+  "title": "MemoryTrace: A Synthetic Benchmark for Evidence-Aware Agent Memory",
+  "type": "software",
+  "doi": "10.5281/zenodo.24228852",
+  "related": [
+   "https://github.com/MHKhan50/memorytrace-agent-evidence-benchmark/tree/v1.1.0"
+  ]
+ },
+ {
+  "title": "MENA report verification: claim-only shortcuts in Arabic news claim stance (ANS)",
+  "type": "software",
+  "doi": "10.5281/zenodo.25134076",
+  "related": [
+   "https://github.com/MHKhan50/mena-report-verification-agents/tree/v0.1.0"
+  ]
+ },
+ {
+  "title": "Agent Memory Integrity Benchmark (AMIB)",
+  "type": "software",
+  "doi": "10.5281/zenodo.24227858",
+  "related": [
+   "https://github.com/MHKhan50/agent-memory-integrity-benchmark/tree/v0.2.0"
+  ]
+ },
+ {
+  "title": "CarePath: care-gap lists from CSV and FHIR R4 with a reader cross-check",
+  "type": "software",
+  "doi": "10.5281/zenodo.25128642",
+  "related": [
+   "https://github.com/MHKhan50/carepath-clinic-coordination/tree/v0.1.0"
+  ]
+ },
+ {
+  "title": "Do open machine-translation models keep the numbers? A hand-audited check of OPUS-MT into Urdu, Arabic, Hindi, French and German",
+  "type": "software",
+  "doi": "10.5281/zenodo.25134236",
+  "related": [
+   "https://github.com/MHKhan50/multilingual-translation-agents/tree/v0.2.0"
+  ]
+ },
+ {
+  "title": "Supply chain disruption: demand and shortfall warning on SupplyGraph",
+  "type": "software",
+  "doi": "10.5281/zenodo.25128665",
+  "related": [
+   "https://github.com/MHKhan50/supply-chain-disruption-agents/tree/v0.1.0"
+  ]
+ },
+ {
+  "title": "Archive OCR Evidence Retrieval: what OCR noise costs evidence search in a historical newspaper archive",
+  "type": "software",
+  "doi": "10.5281/zenodo.25136133",
+  "related": [
+   "https://github.com/MHKhan50/archive-ocr-evidence-retrieval/tree/v0.3.0"
+  ]
+ },
+ {
+  "title": "When 90% Means 75%: Conformal Crop Yield Intervals for Pakistan's Districts under Temporal Shift",
+  "type": "publication",
+  "doi": "10.5281/zenodo.24138898",
+  "related": [
+   "10.5281/zenodo.24138382",
+   "https://github.com/MHKhan50/harvestguard-pk"
+  ]
+ },
+ {
+  "title": "ReAct Abstention Benchmark (RAB)",
+  "type": "software",
+  "doi": "10.5281/zenodo.24228926",
+  "related": [
+   "https://github.com/MHKhan50/react-abstention-benchmark/tree/v0.1.0"
+  ]
+ },
+ {
+  "title": "BigQuery ML: Health Professional Shortage Area analytics",
+  "type": "software",
+  "doi": "10.5281/zenodo.23272223",
+  "related": [
+   "https://github.com/MHKhan50/enterprise-bigquery-ml-healthcare/tree/v2.0.1"
+  ]
+ },
+ {
+  "title": "Spacecraft telemetry anomaly detection: point adjustment ranks a random detector first on SMAP and MSL",
+  "type": "software",
+  "doi": "10.5281/zenodo.25132093",
+  "related": [
+   "https://github.com/MHKhan50/spacecraft-telemetry-anomaly-evaluation/tree/v0.1.0"
+  ]
+ },
+ {
+  "title": "Agent Decomposition Granularity Benchmark (ADGB)",
+  "type": "software",
+  "doi": "10.5281/zenodo.24167595",
+  "related": [
+   "https://github.com/MHKhan50/agent-decomposition-granularity-benchmark/tree/v0.2.0"
+  ]
+ },
+ {
+  "title": "Maritime Search Radius: how large must a maritime search area be? Drift forecast error from real ocean drifters",
+  "type": "software",
+  "doi": "10.5281/zenodo.25137037",
+  "related": [
+   "https://github.com/MHKhan50/maritime-search-radius/tree/v0.2.0"
+  ]
+ },
+ {
+  "title": "Climate and disaster response: crisis tweet filtering under transfer to unseen disasters",
+  "type": "software",
+  "doi": "10.5281/zenodo.25128644",
+  "related": [
+   "https://github.com/MHKhan50/climate-disaster-response-agents/tree/v0.1.0"
+  ]
+ },
+ {
+  "title": "Smart farming advisory: leaf-disease advice with abstention on PlantDoc",
+  "type": "software",
+  "doi": "10.5281/zenodo.25128659",
+  "related": [
+   "https://github.com/MHKhan50/smart-farming-advisory-agents/tree/v0.1.0"
+  ]
+ },
+ {
+  "title": "Frozen versus retrained streamflow forecasts under climate shift: USGS gauges and CAMELS basins",
+  "type": "software",
+  "doi": "10.5281/zenodo.25127352",
+  "related": [
+   "https://github.com/MHKhan50/hydro-shift-audit/tree/v0.2.0"
+  ]
+ },
+ {
+  "title": "Seeing the Problem Is Not Following the Policy: Small Local LLM Agents in Two Rule-Bound Triage Tasks",
+  "type": "publication",
+  "doi": "10.5281/zenodo.24509188",
+  "related": [
+   "https://zenodo.org/records/24227218",
+   "https://github.com/MHKhan50/ecorecord-triage-benchmark"
+  ]
+ },
+ {
+  "title": "Accurate Age, Weaker Signal: An Audit of Blood-Based Biological-Age Clocks against Ten-Year Mortality in NHANES 1999-2010",
+  "type": "publication",
+  "doi": "10.5281/zenodo.25158556",
+  "related": [
+   "https://github.com/MHKhan50/longevity-clock-audit",
+   "10.5281/zenodo.25099325"
+  ]
+ },
+ {
+  "title": "AgentShiftBench: tool-environment drift in agentic AI systems",
+  "type": "software",
+  "doi": "10.5281/zenodo.24167500",
+  "related": [
+   "https://github.com/MHKhan50/agent-shift-bench/tree/v0.3.0"
+  ]
+ },
+ {
+  "title": "TreatyVerify: verification of public arms-control treaty-status claims",
+  "type": "software",
+  "doi": "10.5281/zenodo.24429803",
+  "related": [
+   "https://github.com/MHKhan50/treaty-status-claim-verification/tree/v0.5.0"
+  ]
+ },
+ {
+  "title": "O\u011fuzTamga: evidence-stamped cross-lingual retrieval for Turkic languages",
+  "type": "software",
+  "doi": "10.5281/zenodo.24167552",
+  "related": [
+   "https://github.com/MHKhan50/oguz-tamga/tree/v0.1.0"
+  ]
+ },
+ {
+  "title": "CrisisLens-AgentBench: dataset audit and document-grouped baselines for multilingual humanitarian text classification (HumSet)",
+  "type": "software",
+  "doi": "10.5281/zenodo.24429734",
+  "related": [
+   "https://github.com/MHKhan50/CrisisLens-AgentBench/tree/v0.1.2"
+  ]
+ },
+ {
+  "title": "Smart City Air Quality Monitoring & Cloud IoT Pipeline",
+  "type": "software",
+  "doi": "10.5281/zenodo.24229966",
+  "related": [
+   "https://github.com/MHKhan50/smart-city-air-quality-monitoring/tree/v1.1.0"
+  ]
+ },
+ {
+  "title": "Agent Retry Amplification Benchmark (ARAM)",
+  "type": "software",
+  "doi": "10.5281/zenodo.24228327",
+  "related": [
+   "https://github.com/MHKhan50/agent-retry-amplification-benchmark/tree/v0.1.1"
+  ]
+ },
+ {
+  "title": "When the Channel Changes: Layer Choice, Calibration Transfer and a Padding Pitfall in Frozen-WavLM Speech Deepfake Detection",
+  "type": "publication",
+  "doi": "10.5281/zenodo.24141725",
+  "related": [
+   "10.5281/zenodo.24139946",
+   "https://github.com/MHKhan50/voiceguard-crosslingual-audio-deepfake-detection",
+   "https://huggingface.co/spaces/MHkhan50/voiceguard-fake-voice-check"
+  ]
+ },
+ {
+  "title": "Routers and Cascades Miss a 15-Point Oracle Gap in Multi-Agent RAG",
+  "type": "publication",
+  "doi": "10.5281/zenodo.24464706",
+  "related": [
+   "10.5281/zenodo.24355946",
+   "https://github.com/MHKhan50/agentic-rag-router",
+   "10.5281/zenodo.24463124"
+  ]
+ },
+ {
+  "title": "PTB-XL ECG superclass benchmark: 1D CNN and 1D ResNet with selective prediction",
+  "type": "software",
+  "doi": "10.5281/zenodo.24407647",
+  "related": [
+   "https://github.com/MHKhan50/ptbxl-ecg-superclass-benchmark/tree/v0.3.2"
+  ]
+ },
+ {
+  "title": "Agent Cancellation Propagation Benchmark (ACPB)",
+  "type": "software",
+  "doi": "10.5281/zenodo.24227758",
+  "related": [
+   "https://github.com/MHKhan50/agent-cancellation-propagation-benchmark/tree/v0.3.1"
+  ]
+ },
+ {
+  "title": "TutorPolicyBench: Longitudinal Evaluation of Agentic Tutoring Policies",
+  "type": "software",
+  "doi": "10.5281/zenodo.24167477",
+  "related": [
+   "https://github.com/MHKhan50/tutor-policy-bench/tree/v0.1.0"
+  ]
+ },
+ {
+  "title": "PakPriceSentinel: Leakage-Safe Early Warning of Essential-Item Price Shocks in Pakistan",
+  "type": "software",
+  "doi": "10.5281/zenodo.24229150",
+  "related": [
+   "https://github.com/MHKhan50/pakistan-essential-price-shock-early-warning-v0.1.0/tree/v0.2.0"
+  ]
+ },
+ {
+  "title": "Code: Benchmarking large vision-language models for multilingual image caption generation",
+  "type": "other",
+  "doi": "10.5281/zenodo.21840819",
+  "related": []
+ },
+ {
+  "title": "Lung Disease Classification from Chest X-rays",
+  "type": "software",
+  "doi": "10.5281/zenodo.23065563",
+  "related": [
+   "https://github.com/MHKhan50/lung-disease-classification/tree/v2.1.2"
+  ]
+ },
+ {
+  "title": "Equal in Voxels, Not in Lesions: A Paired Comparison of a 3D U-Net and SwinUNETR on BraTS 2023 Adult Glioma",
+  "type": "publication",
+  "doi": "10.5281/zenodo.24720800",
+  "related": [
+   "10.5281/zenodo.24713525",
+   "https://github.com/MHKhan50/brats-glioma-segmentation"
+  ]
+ },
+ {
+  "title": "SentinelAid: evidence gaps in local humanitarian data, from the HDX HAPI availability table",
+  "type": "software",
+  "doi": "10.5281/zenodo.25135041",
+  "related": [
+   "https://github.com/MHKhan50/sentinelaid-ai/tree/v0.1.0"
+  ]
+ },
+ {
+  "title": "Log template normalisation on LogHub-2k: masking, Drain, and the cost of per-dataset tuning",
+  "type": "software",
+  "doi": "10.5281/zenodo.25128626",
+  "related": [
+   "https://github.com/MHKhan50/log-template-normalizer/tree/v0.1.0"
+  ]
+ },
+ {
+  "title": "Legal intake case summary: clause triage on CUAD",
+  "type": "software",
+  "doi": "10.5281/zenodo.25128653",
+  "related": [
+   "https://github.com/MHKhan50/legal-intake-case-summary/tree/v0.1.0"
+  ]
+ },
+ {
+  "title": "Class Weights Miscalibrate Chest X-ray Classifiers by a Predictable Amount: Calibration, Prevalence Shift and Subgroup Noise in a Reproducible ChestX-ray14 Baseline",
+  "type": "publication",
+  "doi": "10.5281/zenodo.23840864",
+  "related": [
+   "10.5281/zenodo.23065563",
+   "https://huggingface.co/spaces/MHkhan50/chest-xray-14-findings"
+  ]
+ },
+ {
+  "title": "AgentRetry: A Synthetic Benchmark for Recovering from Ambiguous Tool Outcomes",
+  "type": "software",
+  "doi": "10.5281/zenodo.24228675",
+  "related": [
+   "https://github.com/MHKhan50/agentretry-tool-recovery-benchmark/tree/v0.1.0"
+  ]
+ },
+ {
+  "title": "PakGround: Pakistan Groundwater Monitoring",
+  "type": "software",
+  "doi": "10.5281/zenodo.24229051",
+  "related": [
+   "https://github.com/MHKhan50/pakground-groundwater-monitoring/tree/v0.2.0"
+  ]
+ },
+ {
+  "title": "Agent Pagination Integrity Benchmark (APIB)",
+  "type": "software",
+  "doi": "10.5281/zenodo.24228066",
+  "related": [
+   "https://github.com/MHKhan50/agent-pagination-integrity-benchmark/tree/v0.2.0"
+  ]
+ },
+ {
+  "title": "Agent tool-policy benchmark: permission rules and hidden instructions in a clinic",
+  "type": "software",
+  "doi": "10.5281/zenodo.24228475",
+  "related": [
+   "https://github.com/MHKhan50/agent-tool-policy-benchmark/tree/v0.2.1"
+  ]
+ },
+ {
+  "title": "Longevity clock audit: does biological age predict mortality beyond chronological age?",
+  "type": "software",
+  "doi": "10.5281/zenodo.25099324",
+  "related": [
+   "https://github.com/MHKhan50/longevity-clock-audit/tree/v0.3.1"
+  ]
+ },
+ {
+  "title": "Jersey Number Localisation: a from-scratch anchor-free detector and evaluation protocol",
+  "type": "software",
+  "doi": "10.5281/zenodo.24040614",
+  "related": [
+   "https://github.com/MHKhan50/jersey-number-detection/tree/v2.2.0"
+  ]
+ },
+ {
+  "title": "ProcureGateBench: Process-Gate Compliance and Red-Flag Calibration for Agentic Public Procurement Triage",
+  "type": "software",
+  "doi": "10.5281/zenodo.24223129",
+  "related": [
+   "https://github.com/MHKhan50/ProcureGateBench/tree/v0.1.0"
+  ]
+ },
+ {
+  "title": "Intrusion detectors and unseen attack families: a leave-one-family-out test on NSL-KDD and UNSW-NB15",
+  "type": "software",
+  "doi": "10.5281/zenodo.25132815",
+  "related": [
+   "https://github.com/MHKhan50/soc-incident-response-workbench/tree/v0.1.0"
+  ]
+ },
+ {
+  "title": "Marking the Note Is Not Enough: Datamarking, Roman Urdu and Argument Checks Against Hidden Instructions for Small Local Tool Agents",
+  "type": "publication",
+  "doi": "10.5281/zenodo.24545705",
+  "related": [
+   "https://github.com/MHKhan50/agent-tool-policy-benchmark",
+   "10.5281/zenodo.24544891"
+  ]
+ },
+ {
+  "title": "FloodLink-PK: Pakistan Flood-Exposure and Emergency Road-Access Research Benchmark",
+  "type": "software",
+  "doi": "10.5281/zenodo.24229217",
+  "related": [
+   "https://github.com/MHKhan50/pakistan-flood-road-access-benchmark/tree/v0.1.0"
+  ]
+ },
+ {
+  "title": "VoiceGuard: speech deepfake detection under phone-line conditions",
+  "type": "software",
+  "doi": "10.5281/zenodo.24139945",
+  "related": [
+   "https://github.com/MHKhan50/voiceguard-crosslingual-audio-deepfake-detection/tree/v0.5.0"
+  ]
+ },
+ {
+  "title": "Jersey Number Detection: 2025 coursework CNN",
+  "type": "software",
+  "doi": "10.5281/zenodo.23281895",
+  "related": [
+   "10.5281/zenodo.24040615",
+   "10.5281/zenodo.24040745"
+  ]
+ },
+ {
+  "title": "DAR-RB: Dynamic Agentic RAG Reliability Benchmark",
+  "type": "software",
+  "doi": "10.5281/zenodo.24167524",
+  "related": [
+   "https://github.com/MHKhan50/dynamic-agentic-rag/tree/v0.2.0"
+  ]
+ },
+ {
+  "title": "Leak alarms on the BattLeDIM water network: detection rates against a chance control",
+  "type": "software",
+  "doi": "10.5281/zenodo.25131880",
+  "related": [
+   "https://github.com/MHKhan50/water-network-incident-agents/tree/v0.1.0"
+  ]
+ },
+ {
+  "title": "Recalibrating a clinical risk model at a new hospital: which method, and how many local labels",
+  "type": "software",
+  "doi": "10.5281/zenodo.25128598",
+  "related": [
+   "https://github.com/MHKhan50/calibration-transfer-across-hospitals/tree/v0.1.0"
+  ]
+ },
+ {
+  "title": "Config baseline audit: OpenSSH server settings checked the way sshd reads them",
+  "type": "software",
+  "doi": "10.5281/zenodo.25128630",
+  "related": [
+   "https://github.com/MHKhan50/config-baseline-audit/tree/v0.1.0"
+  ]
+ },
+ {
+  "title": "Medical claim evidence checking: drug-label claims and a PubMedQA shortcut study",
+  "type": "software",
+  "doi": "10.5281/zenodo.25132829",
+  "related": [
+   "https://github.com/MHKhan50/medical-claim-evidence-checking/tree/v0.1.0"
+  ]
+ },
+ {
+  "title": "Cyber resilience planner: patch-queue policies on the CISA KEV stream",
+  "type": "software",
+  "doi": "10.5281/zenodo.25128667",
+  "related": [
+   "https://github.com/MHKhan50/cyber-resilience-planner/tree/v0.1.0"
+  ]
+ },
+ {
+  "title": "A11yBridge: accessibility defects and element choice by small local LLM web agents",
+  "type": "software",
+  "doi": "10.5281/zenodo.24045413",
+  "related": [
+   "https://github.com/MHKhan50/a11ybridge-accessibility-benchmark/tree/v1.0.0",
+   "10.5281/zenodo.24045501"
+  ]
+ },
+ {
+  "title": "Pretrained Backbones, Calibration and Referral for Fracture Detection on FracAtlas: A Three-Seed Comparison of a Small CNN, ConvNeXt, DINOv2 and YOLO",
+  "type": "publication",
+  "doi": "10.5281/zenodo.24503923",
+  "related": [
+   "10.5281/zenodo.24429478",
+   "https://github.com/MHKhan50/fracatlas-fracture-benchmark",
+   "https://huggingface.co/spaces/MHkhan50/fracture-xray-check"
+  ]
+ },
+ {
+  "title": "Evening load forecasts for microgrid reserve sizing: point versus quantile forecasts",
+  "type": "software",
+  "doi": "10.5281/zenodo.25127350",
+  "related": [
+   "https://github.com/MHKhan50/microgrid-resilience-agents/tree/v0.2.0"
+  ]
+ },
+ {
+  "title": "Duplicates, Hospital Shift and Missingness Shortcuts: A Leakage Audit and Leave-One-Hospital-Out Re-evaluation of Machine Learning on the UCI Heart Disease Data",
+  "type": "publication",
+  "doi": "10.5281/zenodo.23841455",
+  "related": [
+   "10.5281/zenodo.23833910",
+   "10.24432/C52P4X"
+  ]
+ },
+ {
+  "title": "HeatBridge-PK: A Synthetic Benchmark for Outage-Aware Cooling-Centre Allocation",
+  "type": "software",
+  "doi": "10.5281/zenodo.24228979",
+  "related": [
+   "https://github.com/MHKhan50/heatbridge-pk-cooling-allocation-benchmark/tree/v0.2.0"
+  ]
+ },
+ {
+  "title": "Are plain-language summaries of medical evidence plain? A readability study of Cochrane abstract-summary pairs",
+  "type": "software",
+  "doi": "10.5281/zenodo.25134238",
+  "related": [
+   "https://github.com/MHKhan50/medical-document-explainer-agents/tree/v0.1.0"
+  ]
+ },
+ {
+  "title": "Agent Tool Permission Gateway: a runtime gate for AI-agent tool calls",
+  "type": "software",
+  "doi": "10.5281/zenodo.25128604",
+  "related": [
+   "https://github.com/MHKhan50/agent-tool-permission-gateway/tree/v0.1.0"
+  ]
+ },
+ {
+  "title": "RAG evidence grounding: do small local models cite the sentences behind their answers",
+  "type": "software",
+  "doi": "10.5281/zenodo.25128618",
+  "related": [
+   "https://github.com/MHKhan50/rag-evidence-grounding-eval/tree/v0.1.0"
+  ]
+ },
+ {
+  "title": "Told the Price, Buying Everything: Small LLM Agents in Cost-Aware Evidence Acquisition for Kepler Candidate Vetting",
+  "type": "publication",
+  "doi": "10.5281/zenodo.24471822",
+  "related": [
+   "10.5281/zenodo.24407524",
+   "https://github.com/MHKhan50/exovet-agentbench/tree/main"
+  ]
+ },
+ {
+  "title": "Brain-tumour segmentation on BraTS-GLI: 3D U-Net vs SwinUNETR",
+  "type": "software",
+  "doi": "10.5281/zenodo.24713525",
+  "related": [
+   "https://github.com/MHKhan50/brats-glioma-segmentation/tree/v0.2.0"
+  ]
+ },
+ {
+  "title": "Research Log: reproducible experiments on LLM agents, air quality and AI in public services",
+  "type": "software",
+  "doi": "10.5281/zenodo.23460405",
+  "related": [
+   "https://github.com/MHKhan50/agentic-ai-research-log/tree/v0.2.0"
+  ]
+ },
+ {
+  "title": "RevocationLag: a benchmark for permission revocation in tool-using AI agents",
+  "type": "software",
+  "doi": "10.5281/zenodo.23932495",
+  "related": [
+   "https://github.com/MHKhan50/agent-revocation-lag-benchmark/tree/v1.2.0"
+  ]
+ },
+ {
+  "title": "NewsSum V2: Transformers, a Small LLM and Extractive Baselines on BBC News Summary (code, results and preprint)",
+  "type": "software",
+  "doi": "10.5281/zenodo.24046038",
+  "related": [
+   "https://github.com/MHKhan50/NewsSum-Bench",
+   "https://www.kaggle.com/datasets/pariza/bbc-news-summary"
+  ]
+ },
+ {
+  "title": "Blockchain transaction risk review on the Elliptic dataset",
+  "type": "software",
+  "doi": "10.5281/zenodo.25128638",
+  "related": [
+   "https://github.com/MHKhan50/blockchain-transaction-risk-review/tree/v0.1.0"
+  ]
+ },
+ {
+  "title": "ChronoFact-AgentBench: Tool-Augmented Temporal Verification of Time-Qualified Knowledge Claims",
+  "type": "software",
+  "doi": "10.5281/zenodo.24356041",
+  "related": [
+   "https://github.com/MHKhan50/ChronoFact-AgentBench/tree/v0.3.0"
+  ]
+ },
+ {
+  "title": "HarvestGuard-PK: Leakage-Safe District-Crop Yield Shock Forecasting for Pakistan",
+  "type": "software",
+  "doi": "10.5281/zenodo.24138381",
+  "related": [
+   "https://github.com/MHKhan50/harvestguard-pk/tree/v0.3.1"
+  ]
+ },
+ {
+  "title": "Which Model, Which Cohort: Cox Regression against Machine-Learning Survival Models on Five Censored Cohorts",
+  "type": "publication",
+  "doi": "10.5281/zenodo.25159537",
+  "related": [
+   "10.5281/zenodo.25099334",
+   "https://github.com/MHKhan50/cox-vs-ml-survival-evaluation"
+  ]
+ },
+ {
+  "title": "Censored survival benchmark: Cox versus machine learning on real cohorts",
+  "type": "software",
+  "doi": "10.5281/zenodo.25099333",
+  "related": [
+   "https://github.com/MHKhan50/cox-vs-ml-survival-evaluation/tree/v0.3.0",
+   "10.5281/zenodo.25159538"
+  ]
+ },
+ {
+  "title": "Roman Variant Lab: evaluating Roman Urdu spelling normalisers",
+  "type": "software",
+  "doi": "10.5281/zenodo.25106510",
+  "related": [
+   "https://github.com/MHKhan50/roman-urdu-variant-normalisation/tree/v0.3.0"
+  ]
+ },
+ {
+  "title": "FracAtlas Fracture Benchmark: classification, localisation, calibration and abstention on musculoskeletal X-rays",
+  "type": "software",
+  "doi": "10.5281/zenodo.24429477",
+  "related": [
+   "https://github.com/MHKhan50/fracatlas-fracture-benchmark/tree/v0.2.0",
+   "10.1038/s41597-023-02432-4"
+  ]
+ },
+ {
+  "title": "Localising jersey numbers without pretraining: how much of the gap to YOLOv8n is pretraining?",
+  "type": "publication",
+  "doi": "10.5281/zenodo.24040744",
+  "related": [
+   "10.5281/zenodo.23281896",
+   "https://github.com/MHKhan50/jersey-number-detection",
+   "10.5281/zenodo.24040615",
+   "https://huggingface.co/spaces/MHkhan50/jersey-number-detection",
+   "https://www.kaggle.com/datasets/muzammalhussain11/jersey-2 [0.1.107]"
+  ]
+ },
+ {
+  "title": "NewsSum-Bench: Comparative Benchmarking of Abstractive Text Summarization using Transformer Architectures (T5, BART, PEGASUS, mT5, BERT)",
+  "type": "software",
+  "doi": "10.5281/zenodo.23264726",
+  "related": [
+   "10.5281/zenodo.24046039"
+  ]
+ },
+ {
+  "title": "Humanitarian needs triage: rare needs and direct requests in disaster response messages",
+  "type": "software",
+  "doi": "10.5281/zenodo.25134620",
+  "related": [
+   "https://github.com/MHKhan50/humanitarian-needs-triage-agents/tree/v0.1.0"
+  ]
+ },
+ {
+  "title": "ConflictLens AI: how predictable is next month's conflict violence, district by district?",
+  "type": "software",
+  "doi": "10.5281/zenodo.25136319",
+  "related": [
+   "https://github.com/MHKhan50/conflictlens-ai/tree/v0.2.0"
+  ]
+ },
+ {
+  "title": "Number-preservation checks for translated public information: a cross-script audit on OPUS-100",
+  "type": "software",
+  "doi": "10.5281/zenodo.25133939",
+  "related": [
+   "https://github.com/MHKhan50/multilingual-public-info-accessibility/tree/v0.1.0"
+  ]
+ },
+ {
+  "title": "SmartVision: a local dashboard for four trained image models (chest X-ray findings, fracture check, jersey numbers, leaf disease)",
+  "type": "software",
+  "doi": "10.5281/zenodo.25137033",
+  "related": [
+   "https://github.com/MHKhan50/SmartVision-AI-DeepLearning/tree/v0.2.0"
+  ]
+ },
+ {
+  "title": "Relief logistics simulator: scarce aid allocation under access risk",
+  "type": "software",
+  "doi": "10.5281/zenodo.25128677",
+  "related": [
+   "https://github.com/MHKhan50/relief-logistics-simulator/tree/v0.1.0"
+  ]
+ },
+ {
+  "title": "Aftershock Rate Audit: out-of-sample tests of simple aftershock rate models on M6.5+ mainshocks, 2000-2023",
+  "type": "software",
+  "doi": "10.5281/zenodo.25127968",
+  "related": [
+   "https://github.com/MHKhan50/aftershock-rate-audit/tree/v0.1.0"
+  ]
+ },
+ {
+  "title": "Agent Uncertainty Wire: a reproducible synthetic benchmark",
+  "type": "software",
+  "doi": "10.5281/zenodo.24228562",
+  "related": [
+   "https://github.com/MHKhan50/agent-uncertainty-wire/tree/v0.3.0"
+  ]
+ },
+ {
+  "title": "Yemen humanitarian needs triage: do HNO people-in-need and IPC phase 3+ rank districts the same way?",
+  "type": "software",
+  "doi": "10.5281/zenodo.25134616",
+  "related": [
+   "https://github.com/MHKhan50/yemen-humanitarian-needs-triage/tree/v0.2.0"
+  ]
+ },
+ {
+  "title": "Multilingual fact-check artefacts (CivIntel-AgentBench): format and verdict artefacts in LLM-built fact-checking evidence",
+  "type": "software",
+  "doi": "10.5281/zenodo.24370943",
+  "related": [
+   "https://github.com/MHKhan50/multilingual-factcheck-artefacts/tree/v0.5.0"
+  ]
+ },
+ {
+  "title": "ExoVet-AgentBench: Budgeted Agentic Evidence Acquisition for Kepler Exoplanet Candidate Vetting",
+  "type": "software",
+  "doi": "10.5281/zenodo.24407523",
+  "related": [
+   "https://github.com/MHKhan50/exovet-agentbench/tree/v0.3.0"
+  ]
+ },
+ {
+  "title": "OrmanG\u00f6zc\u00fc: a next-day forest-fire risk benchmark for T\u00fcrkiye",
+  "type": "software",
+  "doi": "10.5281/zenodo.24223203",
+  "related": [
+   "https://github.com/MHKhan50/orman-gozcu/tree/v0.1.0"
+  ]
+ },
+ {
+  "title": "DialysisFlow-AgentBench: re-placing displaced dialysis patients after a unit closure",
+  "type": "software",
+  "doi": "10.5281/zenodo.24354744",
+  "related": [
+   "https://github.com/MHKhan50/dialysisflow-agentbench/tree/v0.2.1"
+  ]
+ },
+ {
+  "title": "Agentic RAG Router: question-only routers and answer-level cascades for cost-aware multi-agent RAG",
+  "type": "software",
+  "doi": "10.5281/zenodo.24339545",
+  "related": [
+   "https://github.com/MHKhan50/agentic-rag-router/tree/v1.0.1"
+  ]
+ },
+ {
+  "title": "Reading the Format, Not the Facts: Artefacts in LLM-Optimised Evidence Inflate Multilingual Fact-Checking Scores",
+  "type": "publication",
+  "doi": "10.5281/zenodo.24465909",
+  "related": [
+   "10.5281/zenodo.24382558",
+   "https://github.com/MHKhan50/multilingual-factcheck-artefacts"
+  ]
+ },
+ {
+  "title": "Small Convolutional Networks for PTB-XL Superclasses: A Five-Seed Comparison with Patient-Level Intervals and Selective Prediction",
+  "type": "publication",
+  "doi": "10.5281/zenodo.24467012",
+  "related": [
+   "10.5281/zenodo.24408025",
+   "https://github.com/MHKhan50/ptbxl-ecg-superclass-benchmark",
+   "https://huggingface.co/MHkhan50/ptbxl-ecg-resnet",
+   "10.5281/zenodo.23840865"
+  ]
+ },
+ {
+  "title": "When the Reference Is Extracted: TextRank Outscores Fine-Tuned Transformers and a Small LLM on BBC News Summary",
+  "type": "publication",
+  "doi": "10.5281/zenodo.24136872",
+  "related": [
+   "10.5281/zenodo.24046039",
+   "https://github.com/MHKhan50/NewsSum-Bench",
+   "https://huggingface.co/spaces/MHkhan50/newssum-demo",
+   "https://huggingface.co/MHkhan50/newssum-pegasus-large-bbc",
+   "https://huggingface.co/MHkhan50/newssum-bart-base-bbc"
+  ]
+ },
+ {
+  "title": "SBOM-lite: declared-dependency inventory and a pinning study of popular Python and npm projects",
+  "type": "software",
+  "doi": "10.5281/zenodo.25128671",
+  "related": [
+   "https://github.com/MHKhan50/sbom-dependency-inventory/tree/v0.1.0"
+  ]
+ },
+ {
+  "title": "Capability Ledger: which authorization designs stop which attacks on delegated AI-agent tool calls",
+  "type": "software",
+  "doi": "10.5281/zenodo.25128610",
+  "related": [
+   "https://github.com/MHKhan50/capability-ledger/tree/v0.2.0"
+  ]
+ },
+ {
+  "title": "CivicBridge: service-request routing and hand-off to a person, with a CLINC150 out-of-scope study",
+  "type": "software",
+  "doi": "10.5281/zenodo.25134618",
+  "related": [
+   "https://github.com/MHKhan50/civicbridge-service-navigation/tree/v0.1.0"
+  ]
+ },
+ {
+  "title": "Tabular data contracts: which pipeline faults a simple contract catches, and which ones matter to the model",
+  "type": "software",
+  "doi": "10.5281/zenodo.25128622",
+  "related": [
+   "https://github.com/MHKhan50/tabular-data-contract-validator/tree/v0.1.0"
+  ]
+ },
+ {
+  "title": "Public-service request routing across languages: English-trained versus in-language routers on MASSIVE",
+  "type": "software",
+  "doi": "10.5281/zenodo.25135039",
+  "related": [
+   "https://github.com/MHKhan50/multilingual-service-request-routing/tree/v0.1.0"
+  ]
+ },
+ {
+  "title": "AirFusion: bird or drone under camera degradation, robustness and abstention of an image classifier",
+  "type": "software",
+  "doi": "10.5281/zenodo.25136426",
+  "related": [
+   "https://github.com/MHKhan50/airspace-sensor-fusion-robustness/tree/v0.2.0"
+  ]
+ },
+ {
+  "title": "ProvenanceFlow: Agent Tool-Output Provenance Benchmark",
+  "type": "software",
+  "doi": "10.5281/zenodo.24228184",
+  "related": [
+   "https://github.com/MHKhan50/agent-provenance-flow-benchmark/tree/v0.3.0"
+  ]
+ },
+ {
+  "title": "Give the Model the Overlap, Not the Dates: Tool Evidence for Checking Time-Qualified Claims with Small Local Models",
+  "type": "publication",
+  "doi": "10.5281/zenodo.24468881",
+  "related": [
+   "10.5281/zenodo.24399736",
+   "https://github.com/MHKhan50/ChronoFact-AgentBench",
+   "https://huggingface.co",
+   "10.5281/zenodo.24465910",
+   "10.5281/zenodo.24429803"
+  ]
+ },
+ {
+  "title": "LogTriage Agents: local multi-agent triage of authorised security logs",
+  "type": "software",
+  "doi": "10.5281/zenodo.25127346",
+  "related": [
+   "https://github.com/MHKhan50/log-threat-triage-agents/tree/v0.2.0"
+  ]
+ },
+ {
+  "title": "Separate Units Lose Patients, Greedy Planners Lose Fairness: Re-placing Dialysis Patients After a Unit Closure",
+  "type": "publication",
+  "doi": "10.5281/zenodo.24468134",
+  "related": [
+   "10.5281/zenodo.24355057",
+   "https://github.com/MHKhan50/dialysisflow-agentbench",
+   "https://huggingface.co/datasets/MHkhan50/dialysisflow-agentbench"
+  ]
+ },
+ {
+  "title": "Revoked, Not Stopped: Late Revocation Notices and Channel-Switching in LLM Agents",
+  "type": "publication",
+  "doi": "10.5281/zenodo.23964291",
+  "related": [
+   "10.5281/zenodo.23964230",
+   "https://github.com/MHKhan50/agent-revocation-lag-benchmark"
+  ]
+ },
+ {
+  "title": "Missing Names, Wrong Clicks: Accessibility Defects and Element Choice by Small Local LLM Web Agents",
+  "type": "publication",
+  "doi": "10.5281/zenodo.24045500",
+  "related": [
+   "10.5281/zenodo.24045414",
+   "https://github.com/MHKhan50/a11ybridge-accessibility-benchmark"
+  ]
+ },
+ {
+  "title": "Lost in Roman Urdu: Small Local Language Models Drop Red Flags, Body Parts and Laterality When Drafting Physiotherapy Notes",
+  "type": "publication",
+  "doi": "10.5281/zenodo.24463123",
+  "related": [
+   "https://github.com/MHKhan50/roman-urdu-soap-notes-benchmark",
+   "10.5281/zenodo.24339413",
+   "10.5281/zenodo.24045043"
+  ]
+ },
+ {
+  "title": "Tool-Call Reliability Bench: repeated-trial reliability of small local LLM tool calls in English and Roman Urdu",
+  "type": "software",
+  "doi": "10.5281/zenodo.24339820",
+  "related": [
+   "https://github.com/MHKhan50/tool-call-reliability-bench/tree/v1.0.1"
+  ]
+ },
+ {
+  "title": "Roman Urdu ReAct benchmark: clinic questions in English and Roman Urdu for small local agents",
+  "type": "software",
+  "doi": "10.5281/zenodo.24044982",
+  "related": [
+   "https://github.com/MHKhan50/roman-urdu-react-bench/tree/v1.0.1"
+  ]
+ },
+ {
+  "title": "When Splitting Hurts: Task Decomposition for Small Local LLMs Filling Clinic Forms in English and Roman Urdu",
+  "type": "publication",
+  "doi": "10.5281/zenodo.24508528",
+  "related": [
+   "https://github.com/MHKhan50/roman-urdu-react-bench",
+   "https://github.com/MHKhan50/agent-decom position-granularity-benchmark"
+  ]
+ },
+ {
+  "title": "Roman Urdu Input Costs Small Local ReAct Agents up to 35 Accuracy Points: A Paired Benchmark on Clinic Questions",
+  "type": "publication",
+  "doi": "10.5281/zenodo.24045042",
+  "related": [
+   "10.5281/zenodo.24044983",
+   "https://github.com/MHKhan50/roman-urdu-react-bench"
+  ]
+ },
+ {
+  "title": "Right Once, Wrong Next Time: Repeated-Trial Reliability of Small Local Models on Roman Urdu Clinic Tool Calls",
+  "type": "publication",
+  "doi": "10.5281/zenodo.24515450",
+  "related": [
+   "10.5281/zenodo.24339821",
+   "https://github.com/MHKhan50/tool-call-reliability-benc",
+   "10.5281/zenodo.24045043",
+   "10.5281/zenodo.24508529"
+  ]
+ },
+ {
+  "title": "Roman Urdu SOAP Notes Benchmark: small local LLMs drafting physiotherapy notes from Roman Urdu and English consultations",
+  "type": "software",
+  "doi": "10.5281/zenodo.24339412",
+  "related": [
+   "https://github.com/MHKhan50/roman-urdu-soap-notes-benchmark/tree/v1.0.1"
+  ]
+ }
+]

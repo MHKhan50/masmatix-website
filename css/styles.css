@@ -2003,3 +2003,9 @@ footer .wrap {
   border-radius: 4px;
   color: var(--ink);
 }
+
+/* research page */
+.article ul.pubs { list-style: none; padding-left: 0; }
+.article ul.pubs li { margin: 0 0 14px; line-height: 1.45; }
+.article ul.pubs small { color: var(--muted, #667); font-family: "IBM Plex Mono", monospace; font-size: .78rem; }
+.article h3 { margin-top: 26px; }
