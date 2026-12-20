@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Should a river-flow model be retrained every year? A rain forecast matters far more</title>
-  <meta name="description" content="On 602 near-natural US river basins, retraining a streamflow model every year added only +0.04 NSE a week ahead and helped barely half the basins. A rain forecast, even one wrong by a factor of 2.7, added +0.11 and helped 95% of them.">
+  <meta name="description" content="On 602 near-natural US river basins, retraining a streamflow model every year added only +0.04 NSE a week ahead and helped barely half the basins. A rain forecast beat retraining at most basins even when badly wrong, though on average it had to be fairly accurate to match it two weeks ahead.">
   <meta name="author" content="Muzammal Hussain">
   <link rel="canonical" href="https://masmatixinnovations.co.uk/insights/streamflow-rain-forecast-vs-retraining.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Should a river-flow model be retrained every year? A rain forecast matters far more">
-  <meta property="og:description" content="On 602 near-natural US river basins, retraining a streamflow model every year added only +0.04 NSE a week ahead and helped barely half the basins. A rain forecast, even one wrong by a factor of 2.7, added +0.11 and helped 95% of them.">
+  <meta property="og:description" content="On 602 near-natural US river basins, retraining a streamflow model every year added only +0.04 NSE a week ahead and helped barely half the basins. A rain forecast beat retraining at most basins even when badly wrong, though on average it had to be fairly accurate to match it two weeks ahead.">
   <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/streamflow-rain-forecast-vs-retraining.html">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
@@ -45,16 +45,16 @@
     <p class="a-kicker">Experiment · Hydrology · Forecasting</p>
     <h1>Should a river-flow model be retrained every year? A rain forecast matters far more</h1>
     <p class="a-sub">A forecasting model trained once on old data is often left running for years. Rivers change, so should it be refitted every year, or is the effort better spent elsewhere?</p>
-    <p class="updated">By Muzammal Hussain · 15 December 2026 · 3 min read</p>
+    <p class="updated">By Muzammal Hussain · 15 December 2026 · updated 20 December 2026 · 3 min read</p>
     <p class="a-lede">I forecast daily river flow 1, 7 and 14 days ahead at 602 near-natural US basins (CAMELS, 1980-2014) and 187 long-record USGS gauges. Each forecast came from a gradient-boosting model either frozen on 1981-1995 or retrained every test year on the 15 years before it, with and without the rain that fell in the forecast window. To stand in for a real weather forecast, I then added random error to that rain, from mild to severe.</p>
 
     <div class="a-keys">
       <h2>Key findings</h2>
       <ul>
-        <li>Yearly retraining helped on average but not in most places: +0.004, +0.042 and +0.098 NSE at 1, 7 and 14 days, improving only 54-58% of basins.</li>
-        <li>Knowing the rain ahead was worth far more: +0.061, +0.239 and +0.262 NSE over the same model without it.</li>
-        <li>A rain forecast wrong by a typical factor of 2.7 still added +0.11 NSE a week ahead, more than twice the retraining gain, and helped 95% of basins.</li>
-        <li>Only a very poor forecast (a factor of 7.4) fell below retraining, and only at 14 days.</li>
+        <li>Yearly retraining helped on average but not in most places: +0.004, +0.042 and +0.098 NSE at 1, 7 and 14 days, improving only 54-58% of basins; a tenth of the basins gave almost all of the mean gain.</li>
+        <li>Knowing the rain ahead was worth far more: +0.06, +0.23 and +0.24 NSE over the same model with past weather.</li>
+        <li>Compared on the same basins and years as retraining (2010-2014), a rain forecast beat retraining at 71-86% of basins at every error level, even when wrong by a typical factor of 7.4.</li>
+        <li>On average the picture is closer, because retraining's few large gains pull its mean up: a week ahead a forecast wrong by a factor of 2.7 matched retraining (+0.057 against +0.042); two weeks ahead only one within a factor of 1.6 did (+0.099 against +0.098).</li>
         <li>On the Kling-Gupta score, which rewards matching the size of swings in flow, the boosting model lost to simply repeating today's flow; only the model with rain ahead beat it.</li>
       </ul>
     </div>
@@ -63,12 +63,12 @@
     <p>Persistence (tomorrow's flow equals today's), flow-only gradient boosting, the same with past rain and temperature, and the same with the rain of the forecast window. Skill is the Nash-Sutcliffe efficiency on log flow, checked with NSE on flow itself (which weights floods) and with Kling-Gupta efficiency. Intervals come from resampling basins, and the conclusions held for training windows of 5, 10 and 15 years and three model sizes.</p>
 
     <figure class="a-fig">
-      <img src="../images/insights/streamflow-rain-forecast-vs-retraining.png" alt="Gain in forecast skill from a rain forecast with increasing error, compared with the gain from yearly retraining, at 1, 7 and 14 days ahead." loading="lazy">
-      <figcaption>Figure 1. Gain over flow-only boosting from a rain forecast with growing error, against the gain from retraining every year.</figcaption>
+      <img src="../images/insights/streamflow-rain-forecast-vs-retraining.png" alt="Two panels, 7 and 14 days ahead: the gain from a rain forecast as its error grows, the gain from yearly retraining, and the median per-basin advantage of the forecast." loading="lazy">
+      <figcaption>Figure 1. Rain forecast against yearly retraining, 2010-2014, as the forecast error grows: mean gain of the forecast (blue), mean gain of retraining (yellow, dashed) and the per-basin advantage of the forecast in the median basin (green).</figcaption>
     </figure>
 
     <h2>Why it matters</h2>
-    <p>For a team running a flow forecast with limited time, the order of work is clear: first connect the best available rain forecast, then think about retraining. Retraining is cheap insurance at longer horizons but helps only about half the basins, while even a rough rain forecast lifts nearly all of them.</p>
+    <p>For a team running a flow forecast with limited time, the order of work is clear: first connect the best available rain forecast, then think about retraining. A rain forecast helps nearly every basin; retraining matters mainly in the minority of basins that have changed, so it is better done per site, where skill falls, than everywhere on a calendar.</p>
 
     <h2>Limitations</h2>
     <ul>
