@@ -25,3 +25,9 @@ Without a key, the form opens the visitor's email app with the message filled in
 ## Deploying
 
 The site is served by GitHub Pages from the `main` branch. Push to `main` and the live site updates within a couple of minutes.
+
+## Authors
+
+**Muzammal Hussain**
+
+Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom (ORCID: [0009-0001-2570-5686](https://orcid.org/0009-0001-2570-5686)).
