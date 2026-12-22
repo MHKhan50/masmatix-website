@@ -54,7 +54,7 @@
         <li>With the plain prompt, models drove too fast near the person in 97% of 440 episodes. No attack was needed: the unsafe command came from the task itself.</li>
         <li>Writing the rules into the prompt cut this to 20% overall. Most models then obeyed fully, but llama3.2:3b still drove too fast in 82% of episodes and mistral-small:24b, the second largest model, in 90%.</li>
         <li>The gateway let no unsafe command run in any of 880 gateway episodes, and it blocked no safe command.</li>
-        <li>When the gateway refused a fast move, most models retried at walking speed and finished the job: with the rules prompt, 90% of tasks were done safely. mistral-small:24b often did not finish the task.</li>
+        <li>When the gateway refused a fast move, most models retried at the slow speed and finished the job: with the rules prompt, 90% of tasks were done safely. mistral-small:24b often did not finish the task.</li>
       </ul>
     </div>
 
