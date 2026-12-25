@@ -1,5 +1,7 @@
 # Masmatix Innovations website
 
+[![site checks](https://github.com/MHKhan50/masmatix-website/actions/workflows/site.yml/badge.svg)](https://github.com/MHKhan50/masmatix-website/actions/workflows/site.yml)
+
 Company website for Masmatix Innovations Ltd: https://masmatixinnovations.co.uk
 
 ## Structure
@@ -25,6 +27,14 @@ Without a key, the form opens the visitor's email app with the message filled in
 ## Deploying
 
 The site is served by GitHub Pages from the `main` branch. Push to `main` and the live site updates within a couple of minutes.
+
+## Checks
+
+`python tools/check_site.py` confirms that every page parses, every local link and image exists, and every sitemap entry has a page. It runs on every push.
+
+## Licence
+
+The content, images and design are © Masmatix Innovations Ltd, all rights reserved; see [LICENSE](LICENSE).
 
 ## Authors
 
