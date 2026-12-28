@@ -2018,3 +2018,7 @@ footer .wrap {
 .article ul.pubs li { margin: 0 0 14px; line-height: 1.45; }
 .article ul.pubs small { color: var(--muted, #667); font-family: "IBM Plex Mono", monospace; font-size: .78rem; }
 .article h3 { margin-top: 26px; }
+
+/* Business suite page: screenshots inside project cards */
+.proj img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid rgba(0,0,0,.08); }
+.proj figcaption { margin-top: .6rem; font-size: .9rem; }
