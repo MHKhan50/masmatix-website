@@ -10,6 +10,7 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="Right once, wrong next time: small AI models got Roman Urdu clinic bookings right all five times on only 13-38% of tasks">
   <meta property="og:description" content="Five tries of the same clinic tool call with qwen2.5:3b and llama3.1:8b. In English 75-88% of tasks were right every time; in Roman Urdu 13-38%, even when single tries of reworded requests were right 63-80% of the time.">
+  <meta property="og:image" content="https://masmatixinnovations.co.uk/images/insights/tool-call-consistency-pass-k.png">
   <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/tool-call-consistency-pass-k-roman-urdu.html">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
@@ -64,7 +65,7 @@
       <p>Each task was repeated five times in two ways. In the <b>wording</b> condition the model saw the original request and four rewordings with the same meaning, at temperature 0; the Roman Urdu wordings use the spellings people really type, such as kr and kar, or nai and nahi. In the <b>sampling</b> condition it saw the original wording five times at temperature 0.7 with five seeds. That is 2 models × 8 tasks × 2 languages × 2 conditions × 5 tries = 320 calls, run with Ollama on a MacBook M4.</p>
 
       <figure class="a-fig">
-        <img src="../images/insights/tool-call-consistency-pass-k.png" alt="Two line charts of pass^k from k equals 1 to 5. Left: five wordings at temperature 0. Right: same wording, temperature 0.7, five seeds. English lines for llama3.1:8b (blue) and qwen2.5:3b (yellow) stay between 75% and 98%. Roman Urdu lines for llama3.1:8b (red, dashed) and qwen2.5:3b (green, dashed) start between 48% and 80% and fall to between 12% and 38% at k equals 5." loading="lazy">
+        <img src="../images/insights/tool-call-consistency-pass-k.png" alt="Two line charts of pass^k from k equals 1 to 5. Left: five wordings at temperature 0. Right: same wording, temperature 0.7, five seeds. English lines for llama3.1:8b (blue) and qwen2.5:3b (yellow) stay between 75% and 98%. Roman Urdu lines for llama3.1:8b (red, dashed) and qwen2.5:3b (green, dashed) start between 48% and 80% and fall to between 12% and 38% at k equals 5." loading="lazy" width="1680" height="688">
         <figcaption>pass^k: the chance that all k tries of a task are fully correct, averaged over eight tasks.</figcaption>
       </figure>
 

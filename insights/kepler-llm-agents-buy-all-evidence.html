@@ -10,6 +10,7 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="Told the price and told that stopping is free, small AI agents still bought every piece of evidence">
   <meta property="og:description" content="Vetting 5,323 Kepler planet signals, a simple rule that stops at 85% confidence spent 29% less for the same accuracy. Two small local LLM agents, given the same costs, bought every evidence group in all 300 episodes.">
+  <meta property="og:image" content="https://masmatixinnovations.co.uk/images/insights/kepler-llm-agents-buy-all-evidence.png">
   <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/kepler-llm-agents-buy-all-evidence.html">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
@@ -64,7 +65,7 @@
       <p>The data are 5,323 Kepler objects of interest (KOIs) with the DR25 Supplemental disposition as the label. Every policy starts with four cheap signal metrics and may buy three more groups: transit geometry (cost 1.2), fit quality (1.4) and stellar context (1.8); the signal metrics cost 1.0, so everything costs 5.4. A fixed logistic-regression classifier gives the label, so policies differ only in what they buy. Cross-validation groups KOIs by host star, so no star appears in both training and test. The two LLM agents ran locally on 300 KOIs from one fold, at temperature 0, with the classifier's current probability and the costs in the prompt.</p>
 
       <figure class="a-fig">
-        <img src="../images/insights/kepler-llm-agents-buy-all-evidence.png" alt="Scatter plot of ROC AUC against mean evidence cost. Signal only: cost 1, AUC 0.805. Rule policies at budget 5.4: cost about 3.8 to 4.0, AUC about 0.863. Full information: cost 5.4, AUC 0.867. LLM agents: cost 5.4 and about 4.0 under a tighter budget, AUC about 0.86." loading="lazy">
+        <img src="../images/insights/kepler-llm-agents-buy-all-evidence.png" alt="Scatter plot of ROC AUC against mean evidence cost. Signal only: cost 1, AUC 0.805. Rule policies at budget 5.4: cost about 3.8 to 4.0, AUC about 0.863. Full information: cost 5.4, AUC 0.867. LLM agents: cost 5.4 and about 4.0 under a tighter budget, AUC about 0.86." loading="lazy" width="1280" height="760">
         <figcaption>Accuracy against cost. Rule policies sit near full-information accuracy at lower cost; the LLM agents sit at full cost.</figcaption>
       </figure>
 

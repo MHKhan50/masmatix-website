@@ -10,6 +10,7 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="Should a river-flow model be retrained every year? A rain forecast matters far more">
   <meta property="og:description" content="On 602 near-natural US river basins, retraining a streamflow model every year added only +0.04 NSE a week ahead and helped barely half the basins. A rain forecast beat retraining at most basins even when badly wrong, though on average it had to be fairly accurate to match it two weeks ahead.">
+  <meta property="og:image" content="https://masmatixinnovations.co.uk/images/insights/streamflow-rain-forecast-vs-retraining.png">
   <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/streamflow-rain-forecast-vs-retraining.html">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
@@ -63,7 +64,7 @@
     <p>Persistence (tomorrow's flow equals today's), flow-only gradient boosting, the same with past rain and temperature, and the same with the rain of the forecast window. Skill is the Nash-Sutcliffe efficiency on log flow, checked with NSE on flow itself (which weights floods) and with Kling-Gupta efficiency. Intervals come from resampling basins, and the conclusions held for training windows of 5, 10 and 15 years and three model sizes.</p>
 
     <figure class="a-fig">
-      <img src="../images/insights/streamflow-rain-forecast-vs-retraining.png" alt="Two panels, 7 and 14 days ahead: the gain from a rain forecast as its error grows, the gain from yearly retraining, and the median per-basin advantage of the forecast." loading="lazy">
+      <img src="../images/insights/streamflow-rain-forecast-vs-retraining.png" alt="Two panels, 7 and 14 days ahead: the gain from a rain forecast as its error grows, the gain from yearly retraining, and the median per-basin advantage of the forecast." loading="lazy" width="1260" height="510">
       <figcaption>Figure 1. Rain forecast against yearly retraining, 2010-2014, as the forecast error grows: mean gain of the forecast (blue), mean gain of retraining (yellow, dashed) and the per-basin advantage of the forecast in the median basin (green).</figcaption>
     </figure>
 

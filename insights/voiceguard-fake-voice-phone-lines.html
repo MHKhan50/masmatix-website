@@ -67,7 +67,7 @@
 
     <h2>Which layer survives the phone line</h2>
     <figure class="a-fig">
-      <img src="../images/insights/voiceguard-eer-by-layer.png" alt="Grouped bar chart of equal error rate for five feature sets with a neural network classifier, in four conditions. MFCC: 16.3% clean, 40.6% phone line, 50.8% phone line with noise, 13.4% Opus. WavLM layer 3: 2.1, 6.9, 23.6, 2.5. Layer 6: 1.7, 2.2, 8.1, 2.1. Layer 9: 3.5, 5.8, 8.9, 3.7. Layer 12: 5.6, 6.0, 27.0, 5.6.">
+      <img src="../images/insights/voiceguard-eer-by-layer.png" alt="Grouped bar chart of equal error rate for five feature sets with a neural network classifier, in four conditions. MFCC: 16.3% clean, 40.6% phone line, 50.8% phone line with noise, 13.4% Opus. WavLM layer 3: 2.1, 6.9, 23.6, 2.5. Layer 6: 1.7, 2.2, 8.1, 2.1. Layer 9: 3.5, 5.8, 8.9, 3.7. Layer 12: 5.6, 6.0, 27.0, 5.6." width="1605" height="735">
       <figcaption>Figure 1. Equal error rate on the 9,800 evaluation clips, mean of three seeds; error bars are one standard deviation across seeds. Neural network classifier on each feature set.</figcaption>
     </figure>
     <div class="a-table">
@@ -91,7 +91,7 @@
     <h2>A bug in my own pipeline: zero padding</h2>
     <p>To build the browser demo, I checked the browser model against the experiment pipeline clip by clip, and they disagreed. The cause was in the experiments, not the browser. To process clips in batches, shorter clips had been padded with silence up to the longest clip in each batch. WavLM Base+ normalises its first layer over the whole input, silence included, so the padding changed the features of short clips. The browser processes one clip at a time and never pads.</p>
     <figure class="a-fig">
-      <img src="../images/insights/voiceguard-padding-effect.png" alt="Bar chart of the mean absolute difference in log-likelihood ratio between the browser model and the experiment pipeline, by clip length. Before the fix: 2.98 under 2 s, 1.07 for 2-3 s, 0.41 for 3-4 s and 0.01 for 4 s clips that were never padded. After the fix: 0.01 in every group.">
+      <img src="../images/insights/voiceguard-padding-effect.png" alt="Bar chart of the mean absolute difference in log-likelihood ratio between the browser model and the experiment pipeline, by clip length. Before the fix: 2.98 under 2 s, 1.07 for 2-3 s, 0.41 for 3-4 s and 0.01 for 4 s clips that were never padded. After the fix: 0.01 in every group." width="1280" height="640">
       <figcaption>Figure 2. Mean absolute difference in log-likelihood ratio between the browser model and the experiment pipeline on 920 evaluation clips, by clip length, before and after the fix.</figcaption>
     </figure>
     <p>The pattern was clean: the more padding a clip had received, the further its score moved, and clips cut at exactly 4 seconds, which were never padded, matched to 0.01. For clips under 2 seconds the verdict changed on 11% of them. I changed the pipeline so that each batch holds only clips of equal length, re-extracted every feature and re-ran every experiment; the numbers in this article are from the fixed run. The conclusions did not change, but the headline did move (layer 6, clean, seed 42: 1.8% before, 2.1% after). After the fix, browser and pipeline agree on 100% of verdicts in every length group, with identical EER on the check clips. If you batch audio through a self-supervised model, check whether padding changes your features.</p>

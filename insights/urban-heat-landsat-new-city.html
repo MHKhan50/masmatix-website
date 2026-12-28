@@ -10,6 +10,7 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="A satellite heat map model works inside a city and fails in a new one">
   <meta property="og:description" content="Predicting Landsat land surface temperature from spectral indices in eight cities: about 1.8 °C error within a city, 4.8 to 5.3 °C in a city left out of training. Most of the extra error was the new city&#x27;s overall temperature level.">
+  <meta property="og:image" content="https://masmatixinnovations.co.uk/images/insights/urban-heat-new-city.png">
   <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/urban-heat-landsat-new-city.html">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
@@ -62,7 +63,7 @@
     <p>Scenes came from the Landsat Collection 2 Level-2 archive on Microsoft's Planetary Computer, with cloud and shadow masked from the quality band. Surface temperature was predicted from spectral indices with ridge regression and gradient boosting. Within-city tests used random pixels or 2 km spatial blocks; the between-city test trained on seven cities and predicted the eighth, with and without re-centring on that city's mean temperature.</p>
 
     <figure class="a-fig">
-      <img src="../images/insights/urban-heat-new-city.png" alt="Left: average error over eight cities for four tests; random pixels and 2 km blocks about 1.7-1.9 degrees, other cities 4.8-5.3, re-centred 2.7-3.1. Right: ridge error by city; Phoenix and Madrid have the largest errors in a new city." loading="lazy">
+      <img src="../images/insights/urban-heat-new-city.png" alt="Left: average error over eight cities for four tests; random pixels and 2 km blocks about 1.7-1.9 degrees, other cities 4.8-5.3, re-centred 2.7-3.1. Right: ridge error by city; Phoenix and Madrid have the largest errors in a new city." loading="lazy" width="1950" height="690">
       <figcaption>Figure 1. Left: mean absolute error averaged over eight cities. Right: ridge regression by city.</figcaption>
     </figure>
 

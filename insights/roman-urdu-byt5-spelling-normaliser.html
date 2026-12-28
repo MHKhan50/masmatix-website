@@ -10,6 +10,7 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="A small byte-level model fixes Roman Urdu spellings better than phonetic rules, if it has a word list">
   <meta property="og:description" content="On unseen Roman Urdu words, a fine-tuned ByT5-small with a list of accepted spellings mapped variants to their common form 83% of the time, against 71% for a phonetic key. A model twice the size matched it but did not beat it.">
+  <meta property="og:image" content="https://masmatixinnovations.co.uk/images/insights/roman-urdu-byt5-normaliser.png">
   <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/roman-urdu-byt5-spelling-normaliser.html">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
@@ -62,7 +63,7 @@
     <p>The RUWV-NSR dataset lists Roman Urdu words with their common spelling and up to several variants. Words were split 80/10/10 by common spelling, so every test word and all of its variants were unseen in training, and this was repeated with three different splits. ByT5-small was fine-tuned to map a variant to its common form; at prediction time it produced eight candidates and the first one found in the list of accepted spellings was taken, with the phonetic ranking filling the rest. The phonetic method was scored on the same words. Each run took about 17 minutes on one Kaggle T4 GPU.</p>
 
     <figure class="a-fig">
-      <img src="../images/insights/roman-urdu-byt5-normaliser.png" alt="Bar chart of top-1 accuracy on unseen words: phonetic key 0.706, ByT5-small with lexicon 0.831, ByT5-base at learning rate 3e-4 0.774, ByT5-base at 1e-4 0.833." loading="lazy">
+      <img src="../images/insights/roman-urdu-byt5-normaliser.png" alt="Bar chart of top-1 accuracy on unseen words: phonetic key 0.706, ByT5-small with lexicon 0.831, ByT5-base at learning rate 3e-4 0.774, ByT5-base at 1e-4 0.833." loading="lazy" width="1200" height="600">
       <figcaption>Figure 1. Top-1 accuracy on unseen words, mean of three word splits.</figcaption>
     </figure>
 

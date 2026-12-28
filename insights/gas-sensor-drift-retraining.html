@@ -10,6 +10,7 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="Gas sensors drift for three years: a frozen classifier loses half its accuracy, and only fresh labels bring it back">
   <meta property="og:description" content="On the UCI gas sensor drift dataset (10 batches over 36 months), a classifier trained on the first batch lost about half its accuracy. Retraining on all earlier batches recovered most of it; label-free re-centring helped only a linear model.">
+  <meta property="og:image" content="https://masmatixinnovations.co.uk/images/insights/gas-sensor-drift.png">
   <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/gas-sensor-drift-retraining.html">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
@@ -62,7 +63,7 @@
     <p>Three models (nearest centroid, logistic regression, gradient boosting) were trained on batch 1 and scored on batches 2-10 under four schemes: frozen; frozen with each new batch re-centred on its own feature means (no labels needed); retrained on the previous batch; and retrained on all earlier batches. Differences between schemes were tested with paired bootstrap intervals over test measurements.</p>
 
     <figure class="a-fig">
-      <img src="../images/insights/gas-sensor-drift.png" alt="Three line charts of accuracy by test batch for nearest centroid, logistic regression and gradient boosting. The frozen model declines across batches; retraining on all earlier batches stays highest for logistic regression and boosting." loading="lazy">
+      <img src="../images/insights/gas-sensor-drift.png" alt="Three line charts of accuracy by test batch for nearest centroid, logistic regression and gradient boosting. The frozen model declines across batches; retraining on all earlier batches stays highest for logistic regression and boosting." loading="lazy" width="1950" height="570">
       <figcaption>Figure 1. Accuracy on each later batch for the four schemes.</figcaption>
     </figure>
 

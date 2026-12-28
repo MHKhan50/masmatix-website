@@ -10,6 +10,7 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="After a timeout, small LLM agents retry blindly. Giving them a status tool is not enough; an idempotency key is.">
   <meta property="og:description" content="Five local models decided what to do after a side-effecting tool call timed out, with and without a status lookup and an idempotency key. Without aids, qwen2.5:3b duplicated every action that had already gone through; with only a status tool, three models still duplicated 40-53% of the time; with an idempotency key, the Qwen models handled every timeout exactly once.">
+  <meta property="og:image" content="https://masmatixinnovations.co.uk/images/og-image.png">
   <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/llm-agents-retry-after-ambiguous-timeout.html">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">

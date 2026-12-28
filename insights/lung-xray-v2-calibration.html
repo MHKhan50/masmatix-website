@@ -75,7 +75,7 @@
     <p>The two results measure different things, so they cannot be compared. The V2 split puts 77,719 images in training, 8,805 in validation and 25,596 in test, and the code checks that no patient appears in two of them. Both models were ImageNet-pretrained, trained at 224x224 with the same settings on a Kaggle T4 GPU, and stopped after 7 epochs, keeping the weights from epoch 5. After that the training loss kept falling while the validation AUROC dropped, which is the overfitting V1 never caught.</p>
 
     <figure class="a-fig">
-      <img src="../images/insights/lung-v2-per-class-auroc.png" alt="Horizontal bar chart of test AUROC for 14 chest X-ray labels for DenseNet121 and ResNet50. Highest are emphysema, hernia and cardiomegaly near 0.88 to 0.91; lowest are infiltration, pneumonia and consolidation near 0.69 to 0.73.">
+      <img src="../images/insights/lung-v2-per-class-auroc.png" alt="Horizontal bar chart of test AUROC for 14 chest X-ray labels for DenseNet121 and ResNet50. Highest are emphysema, hernia and cardiomegaly near 0.88 to 0.91; lowest are infiltration, pneumonia and consolidation near 0.69 to 0.73." width="1200" height="1050">
       <figcaption>Figure 1. Per-class test AUROC on the official patient-wise test split. One run per model.</figcaption>
     </figure>
     <p>The easiest labels were emphysema (0.912), hernia (0.892) and cardiomegaly (0.879). The hardest were infiltration (0.695), pneumonia (0.711) and consolidation (0.728). On an X-ray all three appear as white opacity where air should be, so they overlap visually, and their labels, which were mined from report text, may also be the least reliable.</p>
@@ -83,7 +83,7 @@
     <h2>The percentages were wrong</h2>
     <p>AUROC only asks whether a sick patient gets a higher score than a healthy one. It says nothing about whether "49%" means 49%. I compared the average predicted probability with the real share of test images for each label.</p>
     <figure class="a-fig">
-      <img src="../images/insights/lung-v2-calibration-gap.png" alt="Bar chart comparing, for 14 labels, the share of test images with the label and DenseNet121's mean predicted probability. The predicted probability is several times higher for every label.">
+      <img src="../images/insights/lung-v2-calibration-gap.png" alt="Bar chart comparing, for 14 labels, the share of test images with the label and DenseNet121's mean predicted probability. The predicted probability is several times higher for every label." width="1350" height="675">
       <figcaption>Figure 2. Mean predicted probability against the real share of test images with each label, DenseNet121.</figcaption>
     </figure>
     <p>Every label was overestimated, from 2.5 times for infiltration to 10.9 times for pneumonia. The likely cause is a choice I made on purpose: during training, rare labels were given more weight so the model would not ignore them. That helps the ranking but inflates the probabilities. Fitting a one-line logistic correction for each label on half of the test images and applying it to the other half brought the mean expected calibration error from 0.265 to 0.005 and the mean Brier score from 0.175 to 0.058. The AUROC stayed at 0.801.</p>

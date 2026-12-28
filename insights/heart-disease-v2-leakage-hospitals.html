@@ -77,7 +77,7 @@
     <h2>Why 99.5% means nothing</h2>
     <p>The most popular heart disease file on Kaggle has 1,025 rows, but only 302 of them are different. The rest are copies. Split it at random into training and test sets, and almost every test patient already has an identical twin in the training set. The model does not need to predict anything; it only needs to remember. I repeated a random 80/20 split 20 times with and without the copies, using the same Random Forest each time.</p>
     <figure class="a-fig">
-      <img src="../images/insights/heart-v2-leakage.png" alt="Bar chart: with duplicates a Random Forest scores 0.995 accuracy and 0.999 AUROC; with duplicates removed 0.833 accuracy and 0.909 AUROC.">
+      <img src="../images/insights/heart-v2-leakage.png" alt="Bar chart: with duplicates a Random Forest scores 0.995 accuracy and 0.999 AUROC; with duplicates removed 0.833 accuracy and 0.909 AUROC." width="1110" height="615">
       <figcaption>Figure 1. Mean accuracy and AUROC over 20 random splits, with and without duplicate rows. Error bars show one standard deviation.</figcaption>
     </figure>
     <p>With the copies, 97.1% of test rows were already in training, and accuracy reached 99.5%. Without them, accuracy fell to 83.3%. The features and labels in my 2022 slides match this file, so my 92% was most likely inflated in the same way, though I can no longer re-run that exact code. Published papers still report results on this 1,025-row file, so it is worth counting unique rows before trusting any score on it.</p>
@@ -102,7 +102,7 @@
     <h2>A new hospital is a different test</h2>
     <p>Internal cross-validation mixes patients from all four hospitals into every training set. A model used in a new hospital does not get that luxury. So I trained on three hospitals and tested on the fourth, once for each hospital, and put 95% confidence intervals on every result by resampling patients.</p>
     <figure class="a-fig">
-      <img src="../images/insights/heart-v2-internal-vs-external.png" alt="Grouped bar chart of AUROC for six models: internal cross-validation about 0.88 to 0.91; Cleveland and Hungary held out about 0.85 to 0.90; Switzerland and VA Long Beach about 0.70 to 0.73 with wide error bars for Switzerland.">
+      <img src="../images/insights/heart-v2-internal-vs-external.png" alt="Grouped bar chart of AUROC for six models: internal cross-validation about 0.88 to 0.91; Cleveland and Hungary held out about 0.85 to 0.90; Switzerland and VA Long Beach about 0.70 to 0.73 with wide error bars for Switzerland." width="2000" height="1040">
       <figcaption>Figure 2. Internal cross-validation against each held-out hospital. Error bars are 95% bootstrap intervals.</figcaption>
     </figure>
     <p>Cleveland and Hungary held up at 0.85 to 0.90. VA Long Beach did not: every model fell to between 0.70 and 0.73, and even the top of each interval (0.79 to 0.82) stayed below the internal scores. Specificity there, the share of healthy patients correctly cleared, dropped to about 0.56. Switzerland looks similar, but I would not read anything into it: 115 of its 123 patients had disease, so its score rests on 8 healthy people and its interval runs from about 0.47 to 0.97.</p>
@@ -110,7 +110,7 @@
     <h2>The risks stop meaning what they say</h2>
     <p>A model that says "70% risk" should be right about 70% of the time for such patients. That roughly held inside the pooled data, with calibration errors of 0.06 to 0.10. It broke between hospitals, because they differ so much in how many patients are ill: 36% in Hungary, 93% in Switzerland.</p>
     <figure class="a-fig">
-      <img src="../images/insights/heart-v2-calibration.png" alt="Calibration curves for logistic regression on four held-out hospitals. Hungary lies below the diagonal, Switzerland far above it, VA Long Beach above it and Cleveland above it.">
+      <img src="../images/insights/heart-v2-calibration.png" alt="Calibration curves for logistic regression on four held-out hospitals. Hungary lies below the diagonal, Switzerland far above it, VA Long Beach above it and Cleveland above it." width="498" height="490">
       <figcaption>Figure 3. Predicted risk against the real share with disease on each held-out hospital, logistic regression. The dashed line is perfect calibration.</figcaption>
     </figure>
     <p>Across the six models, the real number of patients with disease was 0.65 to 0.79 times the predicted number in Hungary, so risks were too high, and 1.31 to 1.48 times in Switzerland and 1.05 to 1.23 times at VA, so risks were too low. A hospital that took one of these models would need to recalibrate it on its own patients before trusting any single percentage.</p>
@@ -118,7 +118,7 @@
     <h2>The model learned where patients came from</h2>
     <p>SHAP values show how much each input pushed a prediction up or down. For XGBoost, the strongest signals were the ones a cardiologist would expect: chest pain with no typical symptoms, chest pain brought on by exercise, ST depression on the exercise test, male sex, a flat ST segment and the number of narrowed vessels.</p>
     <figure class="a-fig">
-      <img src="../images/insights/heart-v2-shap.png" alt="SHAP summary plot for XGBoost. Top features: chest pain type 4, exercise-induced angina, ST depression, sex, flat ST slope and number of vessels. Indicators for missing cholesterol, missing vessel count and missing fasting blood sugar also appear.">
+      <img src="../images/insights/heart-v2-shap.png" alt="SHAP summary plot for XGBoost. Top features: chest pain type 4, exercise-induced angina, ST depression, sex, flat ST slope and number of vessels. Indicators for missing cholesterol, missing vessel count and missing fasting blood sugar also appear." width="783" height="740">
       <figcaption>Figure 4. SHAP values for XGBoost trained on all 918 patients. Names starting with "missingindicator" mark whether a value was recorded.</figcaption>
     </figure>
     <p>But three of the top 15 inputs say only whether a value was missing: cholesterol, vessel count and fasting blood sugar. No Switzerland patient has a cholesterol value, and 93% of them have disease, so "cholesterol not recorded" mostly means "this patient is from Zurich". The model picked up the hospital's record-keeping, not the patient's heart. When I removed the three measurements that are mostly missing outside Cleveland (ST slope, vessel count and thallium test), the score fell at Cleveland, which records them, and rose slightly at Switzerland and VA for most models. The intervals overlap, so this is a hint rather than proof.</p>

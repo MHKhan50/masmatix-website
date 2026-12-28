@@ -74,7 +74,7 @@
       <p>Road cameras work the same way. Most drivers are wearing a seatbelt and not holding a phone. If the camera wrongly flags just 1 in 200 law-abiding drivers, that error is applied to millions of journeys.</p>
       <p>I modelled this with one formula. Two inputs come from public estimates: the share of drivers offending (Scotland's government figures, and phone-use rates from New South Wales before and after cameras). Two are assumptions, because no UK trial has published them: the camera catches 90% of real offences, and its specificity (how often it correctly leaves law-abiding drivers alone) varies from 95% to 100%.</p>
       <figure class="a-fig">
-        <img src="../images/insights/uk-cameras-precision.png" alt="Line chart of the share of AI flags that are real offences against camera specificity from 95 to 100 percent, for four offence rates: Scotland seatbelt 3.6 percent, New South Wales phone 2019 at 1.2 percent, Scotland phone 0.6 percent, and New South Wales phone 2021 at 0.2 percent. Lower offence rates give lower precision; all curves rise steeply near 100 percent." loading="lazy">
+        <img src="../images/insights/uk-cameras-precision.png" alt="Line chart of the share of AI flags that are real offences against camera specificity from 95 to 100 percent, for four offence rates: Scotland seatbelt 3.6 percent, New South Wales phone 2019 at 1.2 percent, Scotland phone 0.6 percent, and New South Wales phone 2021 at 0.2 percent. Lower offence rates give lower precision; all curves rise steeply near 100 percent." loading="lazy" width="1275" height="690">
         <figcaption>Share of AI flags that are real offences, by camera specificity and offence rate. Sensitivity fixed at 90% (assumed).</figcaption>
       </figure>
       <div class="a-table">
@@ -97,7 +97,7 @@
       <h2>Why human review matters</h2>
       <p>Review is the last filter. If reviewers approve even a small share of wrong flags, those become wrong notices. For the West Midlands volume of 19,145 flags, a camera with 80% precision and reviewers who approve 1% of wrong flags would still send about 38 wrong notices in two weeks; at 2% it would be about 77.</p>
       <figure class="a-fig">
-        <img src="../images/insights/uk-cameras-wrong-notices.png" alt="Line chart of wrong notices from 19,145 flags against AI precision from 50 to 99 percent, for reviewers who approve 0.5, 1, 2 or 5 percent of wrong flags. At 50 percent precision and 5 percent approval, about 480 wrong notices; all lines fall towards zero as precision approaches 100 percent." loading="lazy">
+        <img src="../images/insights/uk-cameras-wrong-notices.png" alt="Line chart of wrong notices from 19,145 flags against AI precision from 50 to 99 percent, for reviewers who approve 0.5, 1, 2 or 5 percent of wrong flags. At 50 percent precision and 5 percent approval, about 480 wrong notices; all lines fall towards zero as precision approaches 100 percent." loading="lazy" width="1275" height="690">
         <figcaption>Wrong notices from the West Midlands two-week volume, by AI precision and reviewer error (both assumed).</figcaption>
       </figure>
       <p>Review also takes time: about 80 hours for those 19,145 images at 15 seconds each, or 160 hours at 30 seconds. Under that kind of workload, careful checking is hard to keep up.</p>

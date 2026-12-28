@@ -80,7 +80,7 @@
     <h2>JerseyNet: a detector trained from scratch</h2>
     <p>JerseyNet follows the CenterNet idea (Zhou et al., 2019): instead of regressing one box, it predicts a heat map with a peak at the centre of every number, plus the width, height and a small offset at each peak. Reading the boxes off is simple: keep the local peaks, no anchor boxes and no non-maximum suppression needed. The network has a residual backbone and a feature pyramid that brings every level back to a quarter of the input resolution, because the numbers are small. It has about 4.7 million parameters and starts from random weights. Each seed trained for 140 epochs in about 22 minutes on one free Kaggle T4 GPU.</p>
     <figure class="a-fig">
-      <img src="../images/insights/jersey-val-curves.png" alt="Line chart of validation AP50:95 against epoch for three seeds. All rise to about 0.23 by epoch 25 and level off between 0.24 and 0.26.">
+      <img src="../images/insights/jersey-val-curves.png" alt="Line chart of validation AP50:95 against epoch for three seeds. All rise to about 0.23 by epoch 25 and level off between 0.24 and 0.26." width="1275" height="720">
       <figcaption>Figure 1. Validation AP50:95 every five epochs for three seeds. The large marker is the checkpoint used for testing, chosen on validation only.</figcaption>
     </figure>
 
@@ -89,7 +89,7 @@
 
     <h2>Results</h2>
     <figure class="a-fig">
-      <img src="../images/insights/jersey-ap-comparison.png" alt="Horizontal bar chart of test AP50:95: mean-box 0.000, v1 CNN 0.000, JerseyNet 0.241, YOLOv8n from scratch 256 px 0.352, YOLOv8n COCO 256 px 0.384, YOLOv8n COCO 640 px 0.419.">
+      <img src="../images/insights/jersey-ap-comparison.png" alt="Horizontal bar chart of test AP50:95: mean-box 0.000, v1 CNN 0.000, JerseyNet 0.241, YOLOv8n from scratch 256 px 0.352, YOLOv8n COCO 256 px 0.384, YOLOv8n COCO 640 px 0.419." width="1605" height="765">
       <figcaption>Figure 2. Test AP50:95. Detectors are the mean of three seeds with one standard deviation; the two baselines are single runs.</figcaption>
     </figure>
     <div class="a-table">
