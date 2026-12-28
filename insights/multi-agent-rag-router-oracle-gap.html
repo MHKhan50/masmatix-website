@@ -10,6 +10,7 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="Routing questions between RAG agents leaves a 15-point gap on the table, and nothing we tried could find it">
   <meta property="og:description" content="Five Qwen2.5 RAG agents answered 2,000 questions. An oracle picking the cheapest correct agent reached 61.0% accuracy at 61% of the strongest agent's compute (45.7%). Neural, logistic and kNN routers and answer-level cascades all stayed within 1.5 points of a fixed mix.">
+  <meta property="og:image" content="https://masmatixinnovations.co.uk/images/insights/multi-agent-rag-router-oracle-gap.png">
   <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/multi-agent-rag-router-oracle-gap.html">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
@@ -63,7 +64,7 @@
       <p>Five agents of different cost were built from Qwen2.5 1.5B and 7B: no retrieval, one retrieval step, or iterative retrieval. They answered 2,000 questions from NQ-Open, SQuAD, HotpotQA and MuSiQue over one pooled corpus, and every answer was scored and its compute measured, so every routing policy can be evaluated on the same saved answers. We tested question-only routers (a gated neural router over question embeddings with five seeds, logistic regression and k-nearest neighbours) and answer-level cascades that run the cheap agents first and escalate when their answers disagree, refuse or look unreliable. The reference is the fixed-agent mix: the best accuracy reachable at each compute budget by sending a fixed share of questions to each agent, without looking at the question at all.</p>
 
       <figure class="a-fig">
-        <img src="../images/insights/multi-agent-rag-router-oracle-gap.png" alt="Scatter of answer accuracy against mean compute per question. Five single agents lie on a dashed fixed-mix line from 14% to 45.7%; all routers and cascades sit on or near that line between 43% and 46%; the oracle star is far above at 61% and 10.8 TFLOPs." loading="lazy">
+        <img src="../images/insights/multi-agent-rag-router-oracle-gap.png" alt="Scatter of answer accuracy against mean compute per question. Five single agents lie on a dashed fixed-mix line from 14% to 45.7%; all routers and cascades sit on or near that line between 43% and 46%; the oracle star is far above at 61% and 10.8 TFLOPs." loading="lazy" width="1440" height="920">
         <figcaption>Accuracy against compute on the test split: single agents (squares), the fixed-agent mix (dashed), routers (circles), cascades (triangles), the cascade ceiling (diamond) and the oracle (star).</figcaption>
       </figure>
 

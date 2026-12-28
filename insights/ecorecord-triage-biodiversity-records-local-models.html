@@ -10,6 +10,7 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="Small AI models checking biodiversity records found every listed issue when the checks were run for them, and almost none without">
   <meta property="og:description" content="EcoRecordTriageBench tests local AI agents on 114 synthetic occurrence records. With the validators run, issue sets were 90-100% correct; without tools, 7-10%. Choosing the right curator action was harder.">
+  <meta property="og:image" content="https://masmatixinnovations.co.uk/images/insights/ecorecord-triage-biodiversity-records-local-models.png">
   <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/ecorecord-triage-biodiversity-records-local-models.html">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
@@ -64,7 +65,7 @@
       <p>The agent has five read-only checking tools (record type, coordinates, dates, verifiability, identification) and was tested in three ways. In <i>all tools</i>, every check that applies to the record runs and the model reads the results. In <i>model picks tools</i>, the model first decides which checks to run. In <i>no tools</i>, it reads the record and the issue definitions and decides on its own. I ran qwen2.5:3b and llama3.1:8b through Ollama on a Mac at temperature 0: 912 model calls, none with an unreadable reply. Intervals are 95% bootstrap intervals that resample the 19 families, so they are wide.</p>
 
       <figure class="a-fig">
-        <img src="../images/insights/ecorecord-triage-biodiversity-records-local-models.png" alt="Grouped bar chart with all tools run (blue), model picks tools (yellow) and no tools (red). Exact issue set: llama3.1:8b 100, 100 and 7 percent; qwen2.5:3b 90, 79 and 10 percent. Triage action: llama3.1:8b 84, 79 and 26 percent; qwen2.5:3b 90, 84 and 25 percent. Error bars are wide." loading="lazy">
+        <img src="../images/insights/ecorecord-triage-biodiversity-records-local-models.png" alt="Grouped bar chart with all tools run (blue), model picks tools (yellow) and no tools (red). Exact issue set: llama3.1:8b 100, 100 and 7 percent; qwen2.5:3b 90, 79 and 10 percent. Triage action: llama3.1:8b 84, 79 and 26 percent; qwen2.5:3b 90, 84 and 25 percent. Error bars are wide." loading="lazy" width="1275" height="703">
         <figcaption>Share of 114 records with the exact issue set and the correct action, with 95% cluster-bootstrap intervals.</figcaption>
       </figure>
 

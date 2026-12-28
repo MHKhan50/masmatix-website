@@ -10,6 +10,7 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="A 195,000-parameter network reads five heart conditions from an ECG as well as models twice its size">
   <meta property="og:description" content="Trained five times on 21,388 PTB-XL ECGs, a small 1D ResNet reached macro AUROC 0.925, ahead of a plain CNN by 0.009 with a patient-level interval above zero. Setting aside its least confident records raised macro F1 from 0.757 to 0.807.">
+  <meta property="og:image" content="https://masmatixinnovations.co.uk/images/insights/small-ecg-networks-ptbxl-five-seeds.png">
   <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/small-ecg-networks-ptbxl-five-seeds.html">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
@@ -65,7 +66,7 @@
       <p>Everything that could leak the test set was fixed on the validation fold: the normalisation statistics, early stopping and the per-class decision thresholds. Intervals come from resampling test patients 1,000 times, with all of a patient's ECGs moving together, because ECGs from the same person are not independent.</p>
 
       <figure class="a-fig">
-        <img src="../images/insights/small-ecg-networks-ptbxl-five-seeds.png" alt="Left: bar chart of test AUROC per class for the plain CNN and the ResNet; the ResNet is equal or higher on all five classes and both are lowest on HYP. Right: macro F1 rising as fewer, more confident ECGs are kept, from 0.757 to 0.807 for the ResNet and from 0.748 to 0.794 for the CNN." loading="lazy">
+        <img src="../images/insights/small-ecg-networks-ptbxl-five-seeds.png" alt="Left: bar chart of test AUROC per class for the plain CNN and the ResNet; the ResNet is equal or higher on all five classes and both are lowest on HYP. Right: macro F1 rising as fewer, more confident ECGs are kept, from 0.757 to 0.807 for the ResNet and from 0.748 to 0.794 for the CNN." loading="lazy" width="1900" height="680">
         <figcaption>Left: test AUROC per class, mean over five seeds. Right: macro F1 of the five-seed ensembles on the most confident share of test ECGs.</figcaption>
       </figure>
 

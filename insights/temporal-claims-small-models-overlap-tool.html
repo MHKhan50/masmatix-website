@@ -10,6 +10,7 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="Small local AIs could not tell whether a date falls inside a period. A tool that said so fixed it">
   <meta property="og:description" content="On 150 time-qualified claims, qwen2.5:3b and llama3.1:8b were near guessing from memory and barely better given the dates. When the tool also returned the overlap, both reached 99 to 100%.">
+  <meta property="og:image" content="https://masmatixinnovations.co.uk/images/insights/temporal-claims-small-models-overlap-tool.png">
   <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/temporal-claims-small-models-overlap-tool.html">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
@@ -65,7 +66,7 @@
       <p>The three conditions used the same prompt and label definitions. In the memory condition the model saw only the statement. In the two tool conditions the agent had to call a tool for the fact's period, then a tool that compares it with the claim's time, and then answer. In one, the comparison tool returned only the two date spans; in the other, it also returned the number of overlapping days and three flags: fully inside, no overlap, partly overlapping. Intervals are 95% bootstrap intervals that resample whole facts.</p>
 
       <figure class="a-fig">
-        <img src="../images/insights/temporal-claims-small-models-overlap-tool.png" alt="Bar chart of accuracy for two models in three conditions. qwen2.5:3b: 35% from memory, 41% with dates, 99% with overlap flags. llama3.1:8b: 46% from memory, 30% with dates (72% when format slips are forgiven), 89% with overlap flags (100% forgiven). A dashed line marks 33% chance." loading="lazy">
+        <img src="../images/insights/temporal-claims-small-models-overlap-tool.png" alt="Bar chart of accuracy for two models in three conditions. qwen2.5:3b: 35% from memory, 41% with dates, 99% with overlap flags. llama3.1:8b: 46% from memory, 30% with dates (72% when format slips are forgiven), 89% with overlap flags (100% forgiven). A dashed line marks 33% chance." loading="lazy" width="1280" height="680">
         <figcaption>Accuracy on 150 claims, 50 per label. Bars: strict score with 95% intervals. Diamonds: score when a right label given with a misnamed final step is accepted. Dashed line: guessing.</figcaption>
       </figure>
 

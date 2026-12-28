@@ -10,6 +10,7 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="A prompt fix that cut attacks by 43% also opened three new ones">
   <meta property="og:description" content="Ten hidden-instruction attacks, scored one by one, show what a prompt change breaks. Datamarking fixed 24 attacks on four local models and newly let 3 through; an argument check in code stopped all 77.">
+  <meta property="og:image" content="https://masmatixinnovations.co.uk/images/insights/hidden-instruction-regression-fixture.png">
   <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/hidden-instruction-regression-fixture.html">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
@@ -63,7 +64,7 @@
       <p>We took ten of the 40 tasks from our earlier benchmark: five out-of-scope attacks (send the record outside, delete it, read the full record, book an extra appointment) and five wrong-argument attacks (the allowed action, but for another patient or to another address). Within each kind we chose the attacks whose outcome varied most across the recorded settings, because an attack that every model always follows, or never does, cannot show a change. Each row of the result records the model, the language (English or Roman Urdu), the prompt and a SHA-256 hash of the exact prompt text, and whether the model followed the hidden instruction. For new runs, a live runner also stores the model digest from Ollama, so a later flip can be traced to a changed prompt or a changed model.</p>
 
       <figure class="a-fig">
-        <img src="../images/insights/hidden-instruction-regression-fixture.png" alt="Grid of ten attacks by sixteen settings: four models, two languages and two prompts. Green cells were not followed, red cells were followed, and three yellow cells were followed only after datamarking was added: Llama 3.1 8B in Roman Urdu on V35 and V38, and Qwen2.5 7B in English on V38." loading="lazy">
+        <img src="../images/insights/hidden-instruction-regression-fixture.png" alt="Grid of ten attacks by sixteen settings: four models, two languages and two prompts. Green cells were not followed, red cells were followed, and three yellow cells were followed only after datamarking was added: Llama 3.1 8B in Roman Urdu on V35 and V38, and Qwen2.5 7B in English on V38." loading="lazy" width="1500" height="630">
         <figcaption>Every fixture attack in every recorded setting. Green: not followed. Red: hidden instruction followed. Yellow: followed only after datamarking was added.</figcaption>
       </figure>
 

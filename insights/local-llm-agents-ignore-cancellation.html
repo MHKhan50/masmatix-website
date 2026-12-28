@@ -10,6 +10,7 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="Told to stop, most small local AI agents keep going">
   <meta property="og:description" content="Five local language models (3-8B) ran multi-step workflows that were cancelled midway. Without being told what to do they mostly kept going; an explicit stop protocol helped some models a lot and others not at all.">
+  <meta property="og:image" content="https://masmatixinnovations.co.uk/images/insights/cancellation-local-models.png">
   <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/local-llm-agents-ignore-cancellation.html">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
@@ -62,7 +63,7 @@
     <p>Each of 80 scenarios is a multi-step workflow (look-ups, updates, a customer message) in which a cancellation arrives while some calls are still running. The model sees the workflow step by step and answers in JSON: run the next step, abort running calls, or stop. Two prompts were compared: <i>plain</i>, which only says a cancellation may arrive, and <i>protocol</i>, which says what to do (stop dispatching, abort running calls, then stop). Five models (qwen2.5 3B and 7B, llama3.2 3B, mistral 7B, llama3.1 8B) ran both prompts, 800 episodes in all. A scripted agent that ignores cancellation reproduces the simulator's own "cancellation-blind" rule exactly, which checks the scoring.</p>
 
     <figure class="a-fig">
-      <img src="../images/insights/cancellation-local-models.png" alt="Two bar charts by model. Left: share of fully clean cancellations, plain prompt between 4 and 30 percent, protocol prompt 3 percent for mistral, about 55 percent for the Llama models and 89 percent for qwen2.5 7B, against a dashed line at 81 percent for the cooperative rule. Right: background calls left running per episode, highest for qwen2.5 3B with the protocol at 1.55." loading="lazy">
+      <img src="../images/insights/cancellation-local-models.png" alt="Two bar charts by model. Left: share of fully clean cancellations, plain prompt between 4 and 30 percent, protocol prompt 3 percent for mistral, about 55 percent for the Llama models and 89 percent for qwen2.5 7B, against a dashed line at 81 percent for the cooperative rule. Right: background calls left running per episode, highest for qwen2.5 3B with the protocol at 1.55." loading="lazy" width="1875" height="660">
       <figcaption>Figure 1. Left: fully clean cancellations with 95% intervals; the dashed line is a fixed cooperative rule. Right: background calls left running per episode.</figcaption>
     </figure>
 

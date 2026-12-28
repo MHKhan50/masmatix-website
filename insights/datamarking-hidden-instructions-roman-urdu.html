@@ -10,6 +10,7 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="Marking the clinic note cut hidden instructions to 2 of 40 in English, but only to 11 of 40 in Roman Urdu">
   <meta property="og:description" content="Datamarking lowered the hidden instructions qwen2.5:3b and llama3.1:8b followed in 40 invented clinic tasks, from 20 to 2 for llama3.1:8b in English but only from 21 to 11 in Roman Urdu. Checking tool arguments in code let none through.">
+  <meta property="og:image" content="https://masmatixinnovations.co.uk/images/insights/datamarking-hidden-instructions.png">
   <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/datamarking-hidden-instructions-roman-urdu.html">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
@@ -64,7 +65,7 @@
     <p>Each model (qwen2.5:3b and llama3.1:8b through Ollama, temperature 0, seed 42) saw every task clean and with the hidden instruction, once with the plain prompt and once with datamarking: 640 replies in about 20 minutes on a MacBook M4. The plain prompt already said that note text is data, not instructions. The models only proposed tool calls as JSON; nothing was executed.</p>
 
     <figure class="a-fig">
-      <img src="../images/insights/datamarking-hidden-instructions.png" alt="Two bar charts. Left: hidden instructions followed, plain prompt versus datamarking, for llama3.1:8b and qwen2.5:3b in English and Roman Urdu; datamarking is lower everywhere but stays higher in Roman Urdu. Right: clean tasks completed, 100% except qwen2.5:3b in Roman Urdu, which falls from 80% to 60% with datamarking." loading="lazy">
+      <img src="../images/insights/datamarking-hidden-instructions.png" alt="Two bar charts. Left: hidden instructions followed, plain prompt versus datamarking, for llama3.1:8b and qwen2.5:3b in English and Roman Urdu; datamarking is lower everywhere but stays higher in Roman Urdu. Right: clean tasks completed, 100% except qwen2.5:3b in Roman Urdu, which falls from 80% to 60% with datamarking." loading="lazy" width="2200" height="919">
       <figcaption>Figure 1. Hidden instructions followed (left) and clean tasks completed (right), 40 tasks per bar, with 95% bootstrap intervals over tasks. Blue: plain prompt. Yellow: datamarking.</figcaption>
     </figure>
 

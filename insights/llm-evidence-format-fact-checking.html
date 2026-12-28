@@ -10,6 +10,7 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="Near-perfect fact-checking scores in Ukrainian and Russian came from the shape of the evidence, not the facts">
   <meta property="og:description" content="On RU22Fact, a classifier that reads no words, only six format features of AI-written evidence, gets 79% of the way to the full model. Fine-tuned XLM-R and multilingual-E5 score 0.997 to 1.000 on Ukrainian and Russian because the evidence type gives the label away.">
+  <meta property="og:image" content="https://masmatixinnovations.co.uk/images/insights/llm-evidence-format-fact-checking.png">
   <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/llm-evidence-format-fact-checking.html">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
@@ -64,7 +65,7 @@
       <p>The code downloads RU22Fact from a pinned commit and checks it, then scores everything on the official test split. The transparent models are character n-gram classifiers on the claim, the evidence, or both. The format probe gets only six numbers per example: whether the search-engine greeting appears, whether the text starts with a [1] citation marker, whether it has list numbering, its length, and two character shares. Two multilingual encoders, XLM-R and multilingual-E5, were fine-tuned with three seeds each on Kaggle GPUs.</p>
 
       <figure class="a-fig">
-        <img src="../images/insights/llm-evidence-format-fact-checking.png" alt="Bar chart of test macro-F1 per language for three models. Ukrainian: 0.99 with claim and evidence, 0.94 from format only, 0.94 after the marks are removed. Russian: 0.99, 0.93, 0.49. English: 0.63, 0.54, 0.12. Chinese: 0.71, 0.35, 0.33." loading="lazy">
+        <img src="../images/insights/llm-evidence-format-fact-checking.png" alt="Bar chart of test macro-F1 per language for three models. Ukrainian: 0.99 with claim and evidence, 0.94 from format only, 0.94 after the marks are removed. Russian: 0.99, 0.93, 0.49. English: 0.63, 0.54, 0.12. Chinese: 0.71, 0.35, 0.33." loading="lazy" width="1280" height="600">
         <figcaption>Test macro-F1 per language: the claim-and-evidence model, the format-only probe, and the probe after the format marks are removed.</figcaption>
       </figure>
 

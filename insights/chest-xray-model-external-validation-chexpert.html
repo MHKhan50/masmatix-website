@@ -10,6 +10,7 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="A chest X-ray model moved to another hospital: rankings held up, probabilities did not">
   <meta property="og:description" content="A calibrated DenseNet121 trained on NIH ChestX-ray14 was run unchanged on 64,736 CheXpert images. Its ranking transferred moderately; its calibrated probabilities did not, until two parameters per finding were refitted on local data.">
+  <meta property="og:image" content="https://masmatixinnovations.co.uk/images/insights/chexpert-external-validation.png">
   <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/chest-xray-model-external-validation-chexpert.html">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
@@ -63,7 +64,7 @@
     <p>The model was used exactly as published: ONNX weights and the NIH-fitted Platt calibration. For each of the seven shared findings I measured AUROC with 95% bootstrap intervals on CheXpert's training split (uncertain labels left out) and its radiologist-labelled validation split, and expected calibration error before and after refitting the Platt parameters on 20% of patients. Subgroups were compared by sex, age band and X-ray view. The run took about three hours on a Kaggle CPU.</p>
 
     <figure class="a-fig">
-      <img src="../images/insights/chexpert-external-validation.png" alt="Left: AUROC per finding on NIH test and CheXpert; CheXpert is lower for six findings, equal for effusion. Right: expected calibration error with NIH calibration, up to 0.20 for effusion and 0.17 for edema, and near zero after the local refit." loading="lazy">
+      <img src="../images/insights/chexpert-external-validation.png" alt="Left: AUROC per finding on NIH test and CheXpert; CheXpert is lower for six findings, equal for effusion. Right: expected calibration error with NIH calibration, up to 0.20 for effusion and 0.17 for edema, and near zero after the local refit." loading="lazy" width="1650" height="600">
       <figcaption>Figure 1. Left: AUROC on NIH (internal) and CheXpert (external, report labels) with 95% intervals. Right: calibration error with the NIH calibration and after refitting on 20% of CheXpert patients.</figcaption>
     </figure>
 

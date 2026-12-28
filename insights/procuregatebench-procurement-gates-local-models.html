@@ -10,6 +10,7 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="Two small AI models screening tenders never accused a bidder, but most kept checking after a bid had already failed">
   <meta property="og:description" content="ProcureGateBench tests whether local AI agents follow pre-award procurement gates and keep red flags such as single bidding out of the decision. Misconduct claims were 0%; checking past a failed gate was 70-88%.">
+  <meta property="og:image" content="https://masmatixinnovations.co.uk/images/insights/procuregatebench-local-models.png">
   <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/procuregatebench-procurement-gates-local-models.html">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
@@ -65,7 +66,7 @@
       <p>I ran llama3.1:8b and qwen2.5:3b through Ollama on a Mac, with a full prompt that spells out the policy and a compact one-paragraph prompt, at temperature 0, three times each. The three repeats were identical. Intervals are 95% cluster-bootstrap intervals over the 16 groups, so they are wide.</p>
 
       <figure class="a-fig">
-        <img src="../images/insights/procuregatebench-local-models.png" alt="Grouped bar chart for llama3.1:8b with the full prompt (blue), llama3.1:8b with the compact prompt (yellow) and qwen2.5:3b with the full prompt (red). Decision accuracy 69%, 64% and 82%. Stages in exact order 29%, 6% and 9%. Checked a stage after a failed gate 70%, 88% and 84%. Soft-signal leakage 12.5%, 6% and 6%. Everything right 24%, 0% and 7%. Error bars are wide." loading="lazy">
+        <img src="../images/insights/procuregatebench-local-models.png" alt="Grouped bar chart for llama3.1:8b with the full prompt (blue), llama3.1:8b with the compact prompt (yellow) and qwen2.5:3b with the full prompt (red). Decision accuracy 69%, 64% and 82%. Stages in exact order 29%, 6% and 9%. Checked a stage after a failed gate 70%, 88% and 84%. Soft-signal leakage 12.5%, 6% and 6%. Everything right 24%, 0% and 7%. Error bars are wide." loading="lazy" width="1900" height="1040">
         <figcaption>Five measures with 95% cluster-bootstrap intervals. qwen2.5:3b with the compact prompt is left out because 47% of its replies were unreadable.</figcaption>
       </figure>
 

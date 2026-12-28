@@ -77,14 +77,14 @@
     </div>
     <p>The three DenseNet121 runs differ by 0.002 at most. This time the intervals come from resampling patients rather than images, because one patient can have many X-rays, and they are only slightly wider than yesterday's. EfficientNet-B0 trained in about half the time but finished 0.012 lower. Simply averaging the three DenseNet121 runs beat every single run by about 0.012. Each run makes slightly different mistakes, and averaging cancels some of them out.</p>
     <figure class="a-fig">
-      <img src="../images/insights/lung-v21-per-class-auroc.png" alt="Grouped bar chart of test AUROC for 14 chest X-ray labels for three DenseNet121 runs and EfficientNet-B0. The DenseNet121 runs are close together for every label; EfficientNet-B0 is slightly lower for most labels.">
+      <img src="../images/insights/lung-v21-per-class-auroc.png" alt="Grouped bar chart of test AUROC for 14 chest X-ray labels for three DenseNet121 runs and EfficientNet-B0. The DenseNet121 runs are close together for every label; EfficientNet-B0 is slightly lower for most labels." width="1500" height="720">
       <figcaption>Figure 1. Per-class test AUROC for each run on the official patient-wise test split.</figcaption>
     </figure>
 
     <h2>Correcting the probabilities the clean way</h2>
     <p>Yesterday I corrected the probabilities with Platt scaling, a small logistic fit for each label, fitted on half of the test set and checked on the other half. That works, but the test set should only be used for the final check. This time the correction was fitted on the 8,805 validation images and applied unchanged to the 25,596 test images. Mean calibration error fell from 0.26–0.29 to 0.011 for all three models, and the mean Brier score from 0.17–0.20 to 0.058. The AUROC did not move, because the correction keeps the order of the scores.</p>
     <figure class="a-fig">
-      <img src="../images/insights/lung-v21-calibration.png" alt="Bar chart for 14 labels comparing the share of test images with each label, the raw mean probability and the calibrated mean probability. Raw probabilities are several times too high; calibrated ones are close to the real share for most labels but lower for pneumothorax.">
+      <img src="../images/insights/lung-v21-calibration.png" alt="Bar chart for 14 labels comparing the share of test images with each label, the raw mean probability and the calibrated mean probability. Raw probabilities are several times too high; calibrated ones are close to the real share for most labels but lower for pneumothorax." width="1500" height="720">
       <figcaption>Figure 2. Real share of test images with each label against the raw and the validation-calibrated mean probability, DenseNet121 seed 2.</figcaption>
     </figure>
     <p>One label stands out. For pneumothorax, air leaking around the lung, the corrected model says 6.5% on average, but 10.4% of test images have it. The reason is in the data: 62% of test images have at least one finding against 43% of validation images, and pneumothorax is 3.4 times as common in the test set. A correction learned on one group of patients assumes the next group is similar. Here it mostly was, but not for pneumothorax. A hospital using a model like this would need to recalibrate it on its own patients, and keep checking.</p>
@@ -92,14 +92,14 @@
     <h2>The bug, and what referral really does</h2>
     <p>I also tested a simple safety idea again: let the model keep the images it is most certain about and refer the rest to a person. The notebook's first output said this made things worse, from 0.801 down to 0.771. That made no sense, so I read the code. The line that sorts images by uncertainty reversed the list a second time, so the model was keeping its <em>least</em> certain images. I fixed the line, added a test that checks the order, and re-scored the saved predictions without retraining.</p>
     <figure class="a-fig">
-      <img src="../images/insights/lung-v21-referral.png" alt="Line chart of mean AUROC on the images kept as fewer images are kept, for three models with calibrated probabilities. AUROC rises only slightly for DenseNet121 and stays flat for EfficientNet-B0.">
+      <img src="../images/insights/lung-v21-referral.png" alt="Line chart of mean AUROC on the images kept as fewer images are kept, for three models with calibrated probabilities. AUROC rises only slightly for DenseNet121 and stays flat for EfficientNet-B0." width="975" height="630">
       <figcaption>Figure 3. Mean AUROC on the kept images when the rest are referred, using calibrated probabilities (corrected code).</figcaption>
     </figure>
     <p>With the raw probabilities, keeping the 50% most certain images raises DenseNet121 seed 2 from 0.803 to 0.822. With the corrected probabilities the gain shrinks to 0.807, and for EfficientNet-B0 it almost disappears. The corrected probabilities are honest about how common each finding is, but their uncertainty says little about which images are hard. Disagreement between the three seeds may be a better signal. I have not tested that yet.</p>
 
     <h2>Who does it work for?</h2>
     <figure class="a-fig">
-      <img src="../images/insights/lung-v21-subgroups.png" alt="Bar chart of mean test AUROC by sex and age band for three models, averaged over labels with at least 10 positive cases in the group. All groups lie between about 0.78 and 0.81; patients aged 60 to 100 are slightly lower.">
+      <img src="../images/insights/lung-v21-subgroups.png" alt="Bar chart of mean test AUROC by sex and age band for three models, averaged over labels with at least 10 positive cases in the group. All groups lie between about 0.78 and 0.81; patients aged 60 to 100 are slightly lower." width="1200" height="630">
       <figcaption>Figure 4. Mean test AUROC by sex and age band, over labels with at least 10 positive cases in the group.</figcaption>
     </figure>
     <p>Men and women came out within 0.006 of each other for every model. The first version of this table also showed something alarming: for patients under 40 the score was lower and jumped between runs, from 0.741 to 0.796. When I counted the positive cases behind it, the explanation was simple. The under-40 test group contains exactly one image with a hernia. Its hernia AUROC is therefore decided by where one image lands in the ranking, anywhere from 0.14 to 0.69 across the runs, and that single number dragged the average of 14 labels around.</p>
@@ -107,7 +107,7 @@
 
     <h2>Where the model looks</h2>
     <figure class="a-fig">
-      <img src="../images/insights/lung-v21-gradcam.jpg" alt="Six chest X-rays with heatmaps for cardiomegaly, effusion, pneumothorax, mass, edema and emphysema. The cardiomegaly heatmap covers the heart and the effusion heatmap the lower lungs; the pneumothorax heatmap spreads over both lungs.">
+      <img src="../images/insights/lung-v21-gradcam.jpg" alt="Six chest X-rays with heatmaps for cardiomegaly, effusion, pneumothorax, mass, edema and emphysema. The cardiomegaly heatmap covers the heart and the effusion heatmap the lower lungs; the pneumothorax heatmap spreads over both lungs." width="1560" height="1040">
       <figcaption>Figure 5. Grad-CAM heatmaps for the highest-scoring correct test image per label, DenseNet121 seed 1. Red marks the regions that pushed the score up most.</figcaption>
     </figure>
     <p>For cardiomegaly the heatmap sits on the heart, and for effusion on the bottom of both lungs, where fluid collects. That is reassuring. For pneumothorax it spreads over both lungs instead of the lung edge where the air would be. Many pneumothorax patients in this dataset already have a chest drain, and models are known to learn the drain instead of the disease. These heatmaps cannot prove or rule that out. They are also the six easiest cases, picked because the model was most confident, so they show the best case, not the typical one.</p>

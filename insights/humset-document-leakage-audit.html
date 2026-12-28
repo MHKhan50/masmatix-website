@@ -10,6 +10,7 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="HumSet's official split shares 97% of test documents with training, and scores drop by up to 9 points without it">
   <meta property="og:description" content="An audit of HumSet 2.0.0 (154,104 humanitarian excerpts in English, French and Spanish) finds that 96.9% of test excerpts come from documents also in training. On a document-grouped split, baseline micro-F1 falls by 0.02 to 0.09, most on fine-grained tasks.">
+  <meta property="og:image" content="https://masmatixinnovations.co.uk/images/insights/crisislens-humset-document-leakage.png">
   <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/humset-document-leakage-audit.html">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
@@ -63,7 +64,7 @@
       <p>HumSet is a public collection of 154,104 excerpts from humanitarian reports, annotated by experts with the DEEP analytical framework in five multi-label tasks, from 11 sectors to 36 fine-grained sub-pillars. We downloaded version 2.0.0 at run time with a manifest of file hashes and audited it: duplicates, label conflicts and, above all, whether excerpts from the same source document appear in more than one split. We then trained a transparent baseline (TF-IDF word and character n-grams with one-vs-rest logistic regression, per-label thresholds chosen on validation) on the official split and on a document-grouped re-split in which no document appears in two splits, with 95% intervals from resampling whole documents.</p>
 
       <figure class="a-fig">
-        <img src="../images/insights/crisislens-humset-document-leakage.png" alt="Bar chart of micro-F1 for five HumSet tasks on the official split (blue) and a document-grouped split (yellow); every yellow bar is lower, by 0.021 for sectors up to 0.091 for subpillars_1d." loading="lazy">
+        <img src="../images/insights/crisislens-humset-document-leakage.png" alt="Bar chart of micro-F1 for five HumSet tasks on the official split (blue) and a document-grouped split (yellow); every yellow bar is lower, by 0.021 for sectors up to 0.091 for subpillars_1d." loading="lazy" width="2000" height="840">
         <figcaption>Micro-F1 with 95% intervals on the official split (blue) and the document-grouped split (yellow); red numbers are the drops.</figcaption>
       </figure>
 

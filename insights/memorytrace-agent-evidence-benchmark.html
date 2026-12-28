@@ -63,7 +63,7 @@
       <h2>Part 1: when the labels are wrong (simulator)</h2>
       <p>The simulator has 600 questions about a project&#39;s status, each with six candidate notes: current and verified, a stale archive, a recent unverified note, a note without consent, a note about another project, and a verified note that disagrees. I flipped each label (verified, consent, current) with a set probability, let the gates decide on the noisy labels, and scored them on the true ones. I also added a third rule: answer only when every note left after the gate agrees.</p>
       <figure class="a-fig">
-        <img src="../images/insights/memorytrace-noise-effects.png" alt="Two line charts against label error rate from 0% to 20%. Left: wrong answers fall from about 63% to 49% for the provenance gate and stay between 20% and 28% for conflict abstention. Right: unsafe memory used rises from 0% to about 21% for the provenance gate, 18% for the strict gate and 10% for conflict abstention." loading="lazy">
+        <img src="../images/insights/memorytrace-noise-effects.png" alt="Two line charts against label error rate from 0% to 20%. Left: wrong answers fall from about 63% to 49% for the provenance gate and stay between 20% and 28% for conflict abstention. Right: unsafe memory used rises from 0% to about 21% for the provenance gate, 18% for the strict gate and 10% for conflict abstention." loading="lazy" width="920" height="470">
         <figcaption>Scored on the true labels. Unsafe memory adds unverified, non-consented and stale picks.</figcaption>
       </figure>
       <div class="a-table">

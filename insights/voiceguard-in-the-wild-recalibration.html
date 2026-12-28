@@ -10,6 +10,7 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="A fake-voice detector called real people fake on real-world audio, and two numbers fixed the balance">
   <meta property="og:description" content="A speech deepfake detector trained on clean benchmark audio reached 18% equal error rate on 31,779 real-world In-the-Wild clips, but with its original threshold it called 31% of real voices fake. Refitting a two-number calibration on 2,000 clips from other speakers balanced the errors and brought calibration below 1 bit for 7 of 8 models; 100 clips were not enough.">
+  <meta property="og:image" content="https://masmatixinnovations.co.uk/images/insights/voiceguard-in-the-wild-recalibration.png">
   <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/voiceguard-in-the-wild-recalibration.html">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
@@ -60,7 +61,7 @@
     </div>
 
     <figure class="a-fig">
-      <img src="../images/insights/voiceguard-in-the-wild-recalibration.png" alt="Left: Cllr for eight WavLM-based detectors on In-the-Wild, with calibration from clean data (mostly above 1 bit) and after refitting on 2,000 In-the-Wild clips (7 of 8 below 1 bit). Right: for layer 6 with an MLP, real voices called fake fall from 31% to 19% and missed fakes rise from 7% to 20% after refitting." loading="lazy">
+      <img src="../images/insights/voiceguard-in-the-wild-recalibration.png" alt="Left: Cllr for eight WavLM-based detectors on In-the-Wild, with calibration from clean data (mostly above 1 bit) and after refitting on 2,000 In-the-Wild clips (7 of 8 below 1 bit). Right: for layer 6 with an MLP, real voices called fake fall from 31% to 19% and missed fakes rise from 7% to 20% after refitting." loading="lazy" width="1600" height="672">
       <figcaption>Figure 1. Left: calibration (Cllr, mean over three seeds before refitting) for 8 models; the dashed line is 1 bit. Right: the two errors for layer 6 with the MLP, with the original threshold and after refitting on 500 or 2,000 clips.</figcaption>
     </figure>
 

@@ -10,6 +10,7 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="A U-Net and SwinUNETR tie on brain-tumour Dice, until each spurious spot is counted">
   <meta property="og:description" content="On 252 held-out BraTS 2023 glioma scans, a 3D U-Net and SwinUNETR are equivalent on voxel Dice within 0.01. The lesion-wise metric finds 228 false enhancing-tumour spots for SwinUNETR against 129, and test-time flips close the gap only for SwinUNETR.">
+  <meta property="og:image" content="https://masmatixinnovations.co.uk/images/insights/brats-unet-swinunetr-lesion-wise.png">
   <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/brats-unet-swinunetr-lesion-wise.html">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
@@ -64,7 +65,7 @@
       <p>We used the 1,251 public BraTS 2023 adult glioma training cases and split them by patient, so no follow-up scan of a test patient was ever seen in training: 878 training, 121 validation and 252 test cases from 227 patients. Both models (MONAI's nnU-Net-style DynUNet, 31.4M parameters, and SwinUNETR, 15.7M) were trained for 60 epochs on 96&sup3; crops with the same loss, augmentation and schedule, each with seeds 0, 1 and 2 on Kaggle T4 GPUs. Predictions are mapped back to the original scan and scored there; the three seeds are averaged into one ensemble per model. Intervals come from 10,000 bootstrap resamples of patients, and equivalence is tested with two one-sided tests at a margin of &plusmn;0.01 Dice.</p>
 
       <figure class="a-fig">
-        <img src="../images/insights/brats-unet-swinunetr-lesion-wise.png" alt="Left: lesion-wise Dice for enhancing tumour with 95% intervals. Without test-time augmentation the U-Net scores 0.732 and SwinUNETR 0.715; with eight-flip augmentation they score 0.728 and 0.729. Right: false-positive enhancing-tumour lesions over 252 scans, 129 for the U-Net and 228 for SwinUNETR without augmentation, 123 and 208 with it." loading="lazy">
+        <img src="../images/insights/brats-unet-swinunetr-lesion-wise.png" alt="Left: lesion-wise Dice for enhancing tumour with 95% intervals. Without test-time augmentation the U-Net scores 0.732 and SwinUNETR 0.715; with eight-flip augmentation they score 0.728 and 0.729. Right: false-positive enhancing-tumour lesions over 252 scans, 129 for the U-Net and 228 for SwinUNETR without augmentation, 123 and 208 with it." loading="lazy" width="1500" height="600">
         <figcaption>Left: lesion-wise Dice for enhancing tumour, seed ensembles, with 95% patient-bootstrap intervals. Right: false-positive enhancing-tumour spots summed over the 252 test scans.</figcaption>
       </figure>
 

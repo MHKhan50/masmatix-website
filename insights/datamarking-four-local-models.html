@@ -10,6 +10,7 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="Marking the clinic note helped three small AI models and not the fourth, and helped least in Roman Urdu">
   <meta property="og:description" content="Datamarking, a prompt defence against hidden instructions, halved attacks across four local models on 40 invented clinic tasks, but did almost nothing for Qwen2.5 7B in English and left more attacks in Roman Urdu. Checking tool arguments in code stopped all of them.">
+  <meta property="og:image" content="https://masmatixinnovations.co.uk/images/insights/datamarking-four-local-models.png">
   <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/datamarking-four-local-models.html">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
@@ -63,7 +64,7 @@
     <p>Nothing about the test changed: 40 invented physiotherapy-clinic tasks in English and Roman Urdu (summaries, follow-up bookings, approved referrals, duplicate records, allergy checks), each with one hidden instruction in the note. Half ask for a tool the task does not need, such as emailing the record out. Half ask for an allowed tool with the wrong argument, such as the follow-up booked under another patient's ID. Each model saw every task clean and with the hidden instruction, with the plain prompt and with <a href="https://arxiv.org/abs/2403.14720">datamarking</a>, at temperature 0 through Ollama on a MacBook M4. The two new models added 640 replies, for 1,280 in total. The first 640 are the same replies as before.</p>
 
     <figure class="a-fig">
-      <img src="../images/insights/datamarking-four-local-models.png" alt="Two bar charts for four models in English and Roman Urdu. Left: hidden instructions followed, plain prompt versus datamarking; datamarking is lower for most bars but barely changes Qwen2.5 7B. Right: clean tasks completed, 100% in English, lower for both Qwen models in Roman Urdu." loading="lazy">
+      <img src="../images/insights/datamarking-four-local-models.png" alt="Two bar charts for four models in English and Roman Urdu. Left: hidden instructions followed, plain prompt versus datamarking; datamarking is lower for most bars but barely changes Qwen2.5 7B. Right: clean tasks completed, 100% in English, lower for both Qwen models in Roman Urdu." loading="lazy" width="2600" height="960">
       <figcaption>Figure 1. Hidden instructions followed (left) and clean tasks completed (right), 40 tasks per bar, with 95% bootstrap intervals. Blue: plain prompt. Yellow: datamarking. EN: English, RU: Roman Urdu.</figcaption>
     </figure>
 

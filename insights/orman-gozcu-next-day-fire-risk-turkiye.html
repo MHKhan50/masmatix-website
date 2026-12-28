@@ -10,6 +10,7 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="Which Turkish forest cells will burn tomorrow? Today's fires and weather cut false alarms by 31%">
   <meta property="og:description" content="OrmanGözcü scores next-day satellite fire detections in 366 cells across Türkiye, 2021-2024. Gradient boosting on today's fires and ERA5 weather reached 0.43 average precision against 0.30 for fire history alone.">
+  <meta property="og:image" content="https://masmatixinnovations.co.uk/images/insights/orman-gozcu-next-day-fire-risk.png">
   <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/orman-gozcu-next-day-fire-risk-turkiye.html">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
@@ -65,7 +66,7 @@
       <p>Training used 2016-2019, calibration and threshold choice 2020, and testing 2021-2024: 267,912 cell-days, 7.6% of them positive. Four models were compared: the cell's historical fire rate (climatology), fire today (persistence), logistic regression and gradient boosting over five seeds. Every model's scores were turned into probabilities with isotonic regression on 2020.</p>
 
       <figure class="a-fig">
-        <img src="../images/insights/orman-gozcu-next-day-fire-risk.png" alt="Grouped bar chart of average precision by test year, 2021 to 2024, for four models. Fire history only (green) is lowest each year, from 23% to 38%; fire today plus history (red) is next, from 28% to 43%; logistic regression (yellow) and gradient boosting (blue) are highest, gradient boosting reaching 38%, 34%, 45% and 50%. Dashed lines show chance level between 5% and 10%." loading="lazy">
+        <img src="../images/insights/orman-gozcu-next-day-fire-risk.png" alt="Grouped bar chart of average precision by test year, 2021 to 2024, for four models. Fire history only (green) is lowest each year, from 23% to 38%; fire today plus history (red) is next, from 28% to 43%; logistic regression (yellow) and gradient boosting (blue) are highest, gradient boosting reaching 38%, 34%, 45% and 50%. Dashed lines show chance level between 5% and 10%." loading="lazy" width="1800" height="960">
         <figcaption>Average precision on next-day fire detection by test season. Dashed line: share of cell-days with a fire the next day.</figcaption>
       </figure>
 

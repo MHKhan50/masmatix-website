@@ -10,6 +10,7 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="When an air-quality sensor goes silent, its neighbours know more than its last reading">
   <meta property="og:description" content="On 12 Beijing monitoring stations, repeating a failed PM2.5 sensor's last reading was off by 44 µg/m³ after 12 hours and 73 after 48. The median of neighbouring stations stayed within about 16 µg/m³ whatever the outage length; a learned model added most in the first hours.">
+  <meta property="og:image" content="https://masmatixinnovations.co.uk/images/insights/air-quality-outage-error.png">
   <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/air-quality-sensor-outage-filling.html">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
@@ -63,12 +64,12 @@
     <p>The data are the public UCI Beijing Multi-Site Air Quality records: hourly PM2.5 and weather at 12 stations from March 2013 to February 2017. For a station whose sensor has been silent for 1 to 48 hours, I estimated the current value five ways: the last reading, the station's usual value for that month and hour, the median of the other stations, and a gradient-boosted model with and without the neighbours. Everything was fitted on 2013 to 2016 and tested on the last year, about 100,000 station-hours per outage length, with intervals from resampling test days.</p>
 
     <figure class="a-fig">
-      <img src="../images/insights/air-quality-outage-error.png" alt="Line chart of mean absolute error against hours since the last reading. The last reading rises from 10 to 73 micrograms per cubic metre; the neighbours' median stays near 16; the learned model stays between 9 and 16; the learned model without neighbours rises to 40; the usual value stays near 58." loading="lazy">
+      <img src="../images/insights/air-quality-outage-error.png" alt="Line chart of mean absolute error against hours since the last reading. The last reading rises from 10 to 73 micrograms per cubic metre; the neighbours' median stays near 16; the learned model stays between 9 and 16; the learned model without neighbours rises to 40; the usual value stays near 58." loading="lazy" width="1024" height="608">
       <figcaption>Figure 1. Error of each method by how long the sensor has been silent. Shaded bands are 95% intervals.</figcaption>
     </figure>
 
     <figure class="a-fig">
-      <img src="../images/insights/air-quality-real-outages.png" alt="Bar chart of real outage lengths. Single-hour outages are 58 percent of outages but 19 percent of missing hours; outages of a day or more are under 2 percent of outages but 29 percent of missing hours." loading="lazy">
+      <img src="../images/insights/air-quality-real-outages.png" alt="Bar chart of real outage lengths. Single-hour outages are 58 percent of outages but 19 percent of missing hours; outages of a day or more are under 2 percent of outages but 29 percent of missing hours." loading="lazy" width="960" height="512">
       <figcaption>Figure 2. Real outages in the record: most are short, but the long ones hold much of the missing data.</figcaption>
     </figure>
 

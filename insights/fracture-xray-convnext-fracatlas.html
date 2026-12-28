@@ -10,6 +10,7 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="Pretrained ConvNeXt finds 81% of bone fractures at 90% specificity on FracAtlas, and knows when to ask">
   <meta property="og:description" content="On 614 held-out FracAtlas X-rays, an ImageNet-pretrained ConvNeXt-Tiny reached AUROC 0.928, far ahead of a CNN trained from scratch (0.809). It referred only 10% of images as unsure, but missed half of the leg fractures.">
+  <meta property="og:image" content="https://masmatixinnovations.co.uk/images/insights/fracture-xray-convnext-fracatlas.png">
   <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/fracture-xray-convnext-fracatlas.html">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
@@ -64,7 +65,7 @@
       <p>The split is 70/15/15, stratified by fracture label and body region with a fixed seed: 2,855 training, 614 validation and 614 test images (109 fractured). The four classifiers are a small CNN trained from scratch, ConvNeXt-Tiny (ImageNet-22k), and a DINOv2 ViT-S/14 either frozen with a logistic-regression probe or fine-tuned end to end. A YOLO11s detector was trained on the fracture boxes. Every choice (early stopping, decision threshold, temperature for calibration, released weights) was made on the validation set; test intervals come from 1,000 bootstrap resamples. The run took about two hours on one Kaggle T4 GPU.</p>
 
       <figure class="a-fig">
-        <img src="../images/insights/fracture-xray-convnext-fracatlas.png" alt="Left: bar chart of test AUROC by body region for four models; ConvNeXt-Tiny is highest on hand (0.92), leg (0.88) and multiple-region images (0.98), and all models are lower on leg images. Right: sensitivity on the images each model keeps as the least confident are referred, rising for ConvNeXt from 0.78 with all images to 0.90 with half kept; the small CNN stays lowest." loading="lazy">
+        <img src="../images/insights/fracture-xray-convnext-fracatlas.png" alt="Left: bar chart of test AUROC by body region for four models; ConvNeXt-Tiny is highest on hand (0.92), leg (0.88) and multiple-region images (0.98), and all models are lower on leg images. Right: sensitivity on the images each model keeps as the least confident are referred, rising for ConvNeXt from 0.78 with all images to 0.90 with half kept; the small CNN stays lowest." loading="lazy" width="2200" height="800">
         <figcaption>Left: test AUROC by body region, seed ensembles (hip and shoulder have only two test fractures each and are left out). Right: sensitivity on the images a model keeps when it refers its least confident ones.</figcaption>
       </figure>
 
