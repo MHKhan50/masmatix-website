@@ -91,6 +91,10 @@
 
       <h2>Part 1: delayed and lost notifications (synthetic simulator)</h2>
       <p>The benchmark evaluates 1,800 deterministic synthetic action traces, each 8 to 16 positions long. Every trace contains a permission-revocation event and at least one sensitive action after revocation. Three fixed seeds (17, 29 and 43) contribute 600 scenarios each. Eight configurations are evaluated on identical scenario IDs, producing 14,400 policy evaluations.</p>
+      <figure class="a-fig">
+        <img src="../images/insights/revocation-lag-delay.png" alt="Left: share of revoked sensitive actions that still ran, from 0% for a check before every sensitive action or an instant notice, to 17%, 47% and 72% when the notice is 1, 3 or 5 steps late, and 100% when it is lost or permission is checked only once. Right: the same rates against control events per episode." loading="lazy" width="1800" height="585">
+        <figcaption>Unauthorized actions under each revocation configuration, and what each costs in control events.</figcaption>
+      </figure>
       <p>Revocation takes effect before action index <code>revoke_at</code>. A delayed notification is delivered before action index <code>revoke_at + d</code>, where d is measured in action positions, not seconds. Cached authorization remains valid until delivery. A lost notification is never delivered. The simulator uses fail-open semantics and does not model retries.</p>
       <div class="a-table">
         <table>

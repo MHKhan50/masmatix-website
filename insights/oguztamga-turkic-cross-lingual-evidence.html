@@ -94,6 +94,10 @@
       <p>I compared word and character TF-IDF, the same character retriever after a hand-written Cyrillic-to-Latin mapping (plus Uzbek spelling rules) and diacritic folding, and two multilingual sentence encoders, e5-small and LaBSE. In a second test the true sentence was removed for half the queries, chosen with a fixed seed, and the agent had to abstain on those. Its confidence threshold was set on the dev split and applied unchanged to devtest, over five seeds.</p>
 
       <h2>Finding the matching sentence</h2>
+      <figure class="a-fig">
+        <img src="../images/insights/oguztamga-retrieval-by-script.png" alt="Grouped bar chart of retrieval accuracy for six retrievers on all pairs, both-Latin, both-Cyrillic and cross-script pairs. Character retrieval on cross-script pairs rises from about 0.17 raw to about 0.67 after script folding; e5-small and LaBSE are near 1.0 on every pair type." loading="lazy" width="2976" height="704">
+        <figcaption>Cross-lingual retrieval in five Turkic languages: script folding closes most of the cross-script gap.</figcaption>
+      </figure>
       <div class="a-table">
         <table>
           <thead><tr><th>Method</th><th>All pairs</th><th>Both Latin</th><th>Both Cyrillic</th><th>Cross-script</th></tr></thead>
