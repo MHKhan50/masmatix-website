@@ -96,6 +96,10 @@
       </ul>
 
       <h2>Results</h2>
+      <figure class="a-fig">
+        <img src="../images/insights/tool-drift-policies.png" alt="Left: grouped bars for three policies. Task done correctly: no retry 33.3%, retry only 48.2%, contract check 63.0%. Wrong or stale reported as done: 18.5%, 18.5% and 3.7%. Duplicate side effect: 0%, 3.7% and 0%. Right: tool calls per task 1.00, 1.41 and 1.63." loading="lazy" width="1650" height="570">
+        <figcaption>Three policies over all drift types: the contract check cuts wrong reports from 18.5% to 3.7% for 0.22 extra tool calls per task.</figcaption>
+      </figure>
       <div class="a-table">
         <table>
           <thead><tr><th>Policy</th><th>Task done correctly</th><th>Wrong or stale value reported</th><th>Duplicate write</th><th>Tool calls per task</th></tr></thead>

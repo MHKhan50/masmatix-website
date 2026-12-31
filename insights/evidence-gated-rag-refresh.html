@@ -90,6 +90,10 @@
       <p>Each episode draws a stale-evidence rate (5 to 30%), a contradiction rate (2 to 20%) and a chance that an error carries into the next step (25 to 65%). 10,000 episodes over 5 seeds, and all four policies meet the same evidence at every step. Policies see a confidence score that overlaps between good and bad evidence, a freshness check (catches 80% of stale evidence, 5% false alarms), a cross-source check (70%, 5%) and a consistency check on carried errors (60%). A refresh fixes bad evidence 90% of the time.</p>
 
       <h2>Results</h2>
+      <figure class="a-fig">
+        <img src="../images/insights/rag-refresh-policies.png" alt="Two horizontal bar charts. Episodes with no wrong step: static retrieval 0.172, confidence refresh 0.497, evidence-gated 0.574, refresh every step 0.828. Retrievals per episode: 0, 3.63, 2.34 and 8." loading="lazy" width="1984" height="576">
+        <figcaption>Re-retrieving more often removes stale-evidence errors, at a retrieval cost; the evidence gate sits between confidence refresh and refreshing every step.</figcaption>
+      </figure>
       <div class="a-table">
         <table>
           <thead><tr><th>Policy</th><th>Episodes with no wrong step</th><th>Wrong steps per 100</th><th>Retrievals per episode</th><th>Unneeded retrievals</th></tr></thead>

@@ -93,6 +93,10 @@
       <p>Sixteen tasks (8 buttons, 4 links, 4 text fields) were each rendered with and without element-specific defects in two layouts, giving 168 pages. Chromium rendered every page with Playwright, and the model saw the page's accessibility snapshot as numbered lines. It had to reply with the number of the line to act on, or 0 if nothing fitted. The models were qwen2.5:3b, llama3.2:3b, qwen2.5:7b, mistral:7b and llama3.1:8b, run locally with Ollama at temperature 0. Each defect page was compared with the same task and layout without the defect.</p>
 
       <h2>Results</h2>
+      <figure class="a-fig">
+        <img src="../images/insights/a11ybridge-buttons-by-defect.png" alt="Two grouped bar charts, English and Roman Urdu instructions: the share of runs that chose the right button for five local models. Every model is near 100% for a named button and for a div with visible text, and near 0% for an icon or image button with no name." loading="lazy" width="1800" height="630">
+        <figcaption>How often each model chose the right button, by accessibility defect and instruction language.</figcaption>
+      </figure>
       <div class="a-table">
         <table>
           <thead><tr><th>Control and defect</th><th>Right element</th><th>Risky look-alike</th><th>Other wrong element</th><th>Said "none"</th></tr></thead>
