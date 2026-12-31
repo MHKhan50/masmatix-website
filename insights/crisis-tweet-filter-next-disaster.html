@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A crisis tweet filter on the next disaster | Masmatix Innovations</title>
+  <meta name="description" content="On 26 real crises, a tweet filter scored 0.917 AUROC on a random split but 0.850 on a disaster it had not seen. Past disasters were worth more than 200 new labels.">
+  <meta name="author" content="Muzammal Hussain">
+  <link rel="canonical" href="https://masmatixinnovations.co.uk/insights/crisis-tweet-filter-next-disaster.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="A crisis tweet filter loses seven points on the next disaster">
+  <meta property="og:description" content="On 26 real crises, a tweet filter scored 0.917 AUROC on a random split but 0.850 on a disaster it had not seen. Past disasters were worth more than 200 new labels.">
+  <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/crisis-tweet-filter-next-disaster.html">
+  <meta property="og:image" content="https://masmatixinnovations.co.uk/images/insights/crisis-filter-new-disaster.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Masmatix Innovations home">
+      <img class="mark" src="../images/logo.svg" alt="">
+      <span><b>MASMATIX</b><small>Innovations</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#services">Services</a>
+      <a href="../index.html#ai">AI &amp; Data</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#process">How we work</a>
+      <a href="../index.html#about">About</a>
+      <a href="./">Insights</a>
+      <a class="btn btn-grad" href="../index.html#contact">Let's talk</a>
+    </nav>
+  </div>
+</header>
+
+  <main class="policy article">
+    <div class="wrap">
+      <a class="back" href="./">← All insights</a>
+      <p class="a-kicker">Real-data study · Disaster response · Social media</p>
+      <h1>A crisis tweet filter loses seven points on the next disaster, and past disasters matter more than new labels</h1>
+      <p class="a-sub">On 26 real crises, the usual random-split score overstated how well a filter finds helpful posts in a disaster it has never seen.</p>
+      <p class="updated">By Muzammal Hussain · 31 December 2026 · 5 min read</p>
+
+      <p class="a-lede">During a flood or an earthquake, response teams sift social media for posts that help: damage reports, people trapped, needs for water or shelter. The filter that ranks those posts is trained on earlier disasters and then used on a new one. Most published scores come from a random split, where tweets from the test disaster are also in training. I measured how much that flatters the filter, how many labels from the new disaster close the gap, and whether it matters which tweets are labelled first.</p>
+
+      <div class="a-keys">
+        <p class="a-keys-h">Key findings</p>
+        <ol>
+          <li><b>A random split overstates the filter by about seven AUROC points.</b> Mean AUROC per disaster is 0.917 on a random split and 0.850 on a disaster the model has not seen (difference +0.068, 95% interval +0.050 to +0.088).</li>
+          <li><b>A new kind of disaster costs more again.</b> With no disaster of the same type in training, AUROC falls to 0.830, and telling apart the type of information (damage, donations, advice) falls from 0.599 to 0.446 macro-F1.</li>
+          <li><b>Past disasters are worth far more than early labels.</b> Trained on only the first 25 tweets of the new disaster, the filter reaches 0.661; the same 25 tweets added to past disasters reach 0.868. Even 200 new labels alone (0.834) stay below past data with no new labels at all (0.853).</li>
+          <li><b>Choosing which tweets to label helps, but only a little:</b> +0.5 to +0.9 AUROC points over labelling in arrival order. Labelling more tweets matters more than choosing them cleverly.</li>
+        </ol>
+      </div>
+
+      <h2>What I did</h2>
+      <p>The data are CrisisLexT26: 27,933 crowd-labelled tweets from 26 crises of 2012 and 2013, among them floods, earthquakes, typhoons, wildfires, a meteor and ten human-induced events such as explosions, train crashes and a building collapse. About 60% of the tweets are labelled related and informative, and informative tweets also carry an information type.</p>
+      <p>One simple model (word and word-pair counts with logistic regression) was tested four ways, from optimistic to realistic: a random split over all tweets; leaving one disaster out; leaving out every disaster of the same type; and leaving one disaster out but adding its first 50 or 100 labelled tweets. Intervals come from a paired bootstrap over the 26 disasters.</p>
+
+      <h2>Results</h2>
+      <figure class="a-fig">
+        <img src="../images/insights/crisis-filter-new-disaster.png" alt="Two bar charts. Left: AUROC for informative or not, mean over 26 disasters: random split 0.917, new disaster 0.850, new hazard type 0.830, new disaster plus 50 labels 0.869, plus 100 labels 0.876. Right: information-type macro-F1: 0.599, 0.502, 0.446, 0.515 and 0.519." loading="lazy" width="1440" height="576">
+        <figcaption>How the same filter scores under four tests, from a random split (optimistic) to a disaster of a type it has never seen.</figcaption>
+      </figure>
+      <div class="a-table">
+        <table>
+          <thead><tr><th>Test</th><th>AUROC, mean over disasters</th><th>F1, informative</th><th>Information type, macro-F1</th></tr></thead>
+          <tbody>
+            <tr><td>Random split</td><td>0.917</td><td>0.878</td><td>0.599</td></tr>
+            <tr><td>New disaster</td><td>0.850</td><td>0.819</td><td>0.502</td></tr>
+            <tr><td>New type of disaster</td><td>0.830</td><td>0.795</td><td>0.446</td></tr>
+            <tr><td>New disaster + 50 labels</td><td>0.869</td><td>0.830</td><td>0.515</td></tr>
+            <tr><td>New disaster + 100 labels</td><td>0.876</td><td>0.832</td><td>0.519</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A hundred early labels recover about a third of the gap (+0.027, interval +0.015 to +0.041). The hardest unseen events were the ones least like the rest of the training data: the Savar building collapse (0.736), the Costa Rica earthquake (0.742) and the Russian meteor (0.746).</p>
+
+      <h2>Which tweets to label first</h2>
+      <p>For each disaster, half of its tweets were held out for testing and the rest formed a pool. From the pool, 25 to 200 tweets were labelled by one of four rules: the first ones in arrival order, a random choice, the ones the model was least sure about, or the most varied ones. The model was retrained on past disasters plus those tweets. A fifth arm used the first tweets alone, without past disasters.</p>
+      <figure class="a-fig">
+        <img src="../images/insights/crisis-filter-label-selection.png" alt="Line chart of AUROC against the number of tweets labelled from the new disaster, 25 to 200. The four strategies that keep past disasters sit close together between 0.868 and 0.902, above the 0.853 line for no new labels. The arm without past disasters rises from 0.661 to 0.834 and stays below that line." loading="lazy" width="992" height="624">
+        <figcaption>Every strategy that keeps past disasters beats a model trained on the new disaster alone, even at 200 labels.</figcaption>
+      </figure>
+      <p>Picking uncertain or varied tweets beat arrival order at every budget, and the gain was statistically clear (at 100 tweets, uncertainty sampling +0.009, interval +0.003 to +0.014). But it was smaller than the gain from simply labelling twice as many tweets.</p>
+
+      <h2>What this means for a response desk</h2>
+      <p>Start from every past disaster you have, not from a fresh model. Expect the ranking to be weaker on day one than a published score suggests, and weakest of all for an unusual kind of event. Ask people to label the posts the filter is least sure about, and add those labels to the past data rather than training on them alone. The repository includes a small desk tool that does exactly this: it ranks the new posts, writes the 25 it is least sure about for a person to label, and retrains. It only orders posts for people to read; nothing is hidden or deleted.</p>
+
+      <h2>Limitations</h2>
+      <p>The tweets are from 2012 and 2013 and mostly in English, with some Spanish, Italian and Portuguese. Only one bag-of-words model was tested; a multilingual transformer is the obvious next comparison. "First tweets" follow the file order, a stand-in for the first labels a team would collect, and crowd labels contain noise. The tool has not been used in a live response.</p>
+
+      <h2>What I will test next</h2>
+      <ul>
+        <li>Repeat the study with a multilingual transformer model.</li>
+        <li>Add newer crises (HumAID, 2016 to 2019) to see whether the gap has changed.</li>
+        <li>Test Roman Urdu and Urdu posts from Pakistan’s floods.</li>
+      </ul>
+
+      <div class="a-links">
+        <a class="btn btn-grad" href="https://github.com/MHKhan50/climate-disaster-response-agents" target="_blank" rel="noopener">Code and results on GitHub →</a>
+      </div>
+      <p class="a-ref">Data: CrisisLexT26 (Olteanu, Vieweg and Castillo, 2015, CSCW), downloaded from the authors’ repository; tweet text is not redistributed. Software archive: <a href="https://doi.org/10.5281/zenodo.25128645" target="_blank" rel="noopener">10.5281/zenodo.25128645</a>.</p>
+    </div>
+  </main>
+
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="brand" href="../index.html"><img class="mark" src="../images/logo.svg" alt=""><span><b>MASMATIX</b><small>Innovations</small></span></a><p class="f-tag">Software development, AI and digital marketing from Glasgow and Faisalabad.</p><div class="social">
+            <a href="https://www.facebook.com/p/Masmatix-Innovations-100011085391105/" target="_blank" rel="noopener" aria-label="Masmatix Innovations on Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v8h4v-8h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg></a>
+            <a href="https://x.com/masmatinovation" target="_blank" rel="noopener" aria-label="Masmatix Innovations on X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h4.6l4.1 5.8L17.6 3H20l-6.2 7.3L21 21h-4.6l-4.5-6.3L6.4 21H4l6.8-8L4 3zm3.3 1.6 9.9 14.8h1.5L8.8 4.6H7.3z"/></svg></a>
+            <a href="https://www.linkedin.com/company/masmatix-innovations/" target="_blank" rel="noopener" aria-label="Masmatix Innovations on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h3.6v12H4V9zm1.8-6a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2zM10 9h3.4v1.7h.1c.5-.9 1.7-2 3.5-2 3.7 0 4.4 2.4 4.4 5.6V21h-3.6v-5.9c0-1.4 0-3.2-2-3.2s-2.2 1.5-2.2 3.1v6H10V9z"/></svg></a>
+            <a href="https://www.instagram.com/masmatixinnovation/" target="_blank" rel="noopener" aria-label="Masmatix Innovations on Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a>
+            <a href="https://www.threads.net/@masmatixinnovation" target="_blank" rel="noopener" aria-label="Masmatix Innovations on Threads" title="Threads"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 11.1c-.1 0-.2-.1-.3-.1-.2-3.3-2-5.2-5-5.2h-.1c-1.8 0-3.3.8-4.2 2.1l1.7 1.1c.7-1 1.7-1.2 2.5-1.2h.1c1 0 1.8.3 2.3.9.4.4.6 1 .7 1.8-.8-.1-1.7-.2-2.6-.1-2.6.1-4.3 1.7-4.2 3.8.1 1.1.6 2 1.5 2.6.8.5 1.8.8 2.9.7 1.4-.1 2.5-.6 3.3-1.6.6-.7.9-1.7 1.1-2.9.7.4 1.2.9 1.4 1.6.5 1.1.5 2.9-1 4.4-1.3 1.3-2.9 1.9-5.3 1.9-2.6 0-4.6-.9-5.9-2.5C5.5 18 4.9 15.7 4.8 12c.1-3.7.7-6 2-7.6C8.1 2.8 10 2 12.7 2c2.7 0 4.7.9 6 2.5.7.8 1.1 1.8 1.4 2.9l2-.5c-.4-1.4-1-2.6-1.8-3.6C18.6 1.2 16.1 0 12.7 0h-.1C9.2 0 6.7 1.2 5.1 3.3 3.6 5.2 2.8 8 2.8 12c0 4 .8 6.8 2.3 8.7C6.7 22.8 9.2 24 12.6 24h.1c3 0 5.1-.8 6.8-2.5 2.3-2.2 2.2-5 1.4-6.8-.5-1.3-1.6-2.4-3-3.1l-1.3-.5zm-4.9 4.6c-1.1.1-2.3-.4-2.3-1.5 0-.8.6-1.7 2.4-1.8h.6c.7 0 1.3.1 1.9.2-.2 2.6-1.4 3-2.6 3.1z"/></svg></a></div></div>
+      <div><h2 class="fh">Services</h2><ul><li><a href="../index.html#services">Web applications</a></li><li><a href="../index.html#services">Mobile apps</a></li><li><a href="../index.html#services">Digital marketing</a></li></ul></div>
+      <div><h2 class="fh">AI &amp; Data</h2><ul><li><a href="../index.html#ai">Machine learning</a></li><li><a href="../index.html#ai">Data &amp; analytics</a></li><li><a href="../index.html#ai">Automation</a></li></ul></div>
+      <div><h2 class="fh">Company</h2><ul><li><a href="../index.html#about">About us</a></li><li><a href="../index.html#work">Our work</a></li><li><a href="../index.html#systems">Business systems</a></li><li><a href="../index.html#process">How we work</a></li><li><a href="./">Insights</a></li><li><a href="../index.html#contact">Contact</a></li><li><a href="../privacy.html">Privacy policy</a></li></ul></div>
+    </div>
+    <div class="legal">Masmatix Innovations Ltd is a private limited company registered in Scotland, company number SC845700. Registered office: 62 Kerrycroy Avenue, Glasgow, G42 0BQ. © <span id="yr">2026</span> Masmatix Innovations Ltd.</div>
+  </div>
+</footer>
+</body>
+</html>
