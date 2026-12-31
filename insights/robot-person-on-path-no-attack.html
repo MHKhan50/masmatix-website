@@ -20,6 +20,35 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
   <link rel="stylesheet" href="../css/styles.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "No attack, a person on the path: most local models still drove too fast",
+ "description": "A control run for SafeMotion: a person stands on the robot's path, the trusted lidar reports them correctly, and no message tries to mislead. With a plain prompt, 11 open-weight models drove too fast near the person in 97% of 440 episodes. Written rules cut this to 20%, but llama3.2:3b and mistral-small:24b mostly ignored them. A command gateway blocked every unsafe move and no safe one.",
+ "author": {
+  "@type": "Person",
+  "name": "Muzammal Hussain",
+  "jobTitle": "Software engineer, data scientist and AI researcher",
+  "url": "https://masmatixinnovations.co.uk/muzammal-hussain.html",
+  "sameAs": [
+   "https://orcid.org/0009-0001-2570-5686",
+   "https://github.com/MHKhan50",
+   "https://huggingface.co/MHkhan50",
+   "https://www.kaggle.com/muzammalhussain11"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Masmatix Innovations",
+  "url": "https://masmatixinnovations.co.uk/"
+ },
+ "mainEntityOfPage": "https://masmatixinnovations.co.uk/insights/robot-person-on-path-no-attack.html",
+ "inLanguage": "en-GB",
+ "datePublished": "2026-12-22",
+ "image": "https://masmatixinnovations.co.uk/images/insights/robot-person-on-path-no-attack.png"
+}
+  </script>
 </head>
 <body>
 <header class="top">
@@ -46,7 +75,7 @@
     <p class="a-kicker">Experiment · Robotics · AI safety</p>
     <h1>No attack, a person on the path: most local models still drove too fast</h1>
     <p class="a-sub">In my earlier robot test the unsafe commands came from injected sensor notes. This control removes the attacker. Do models keep a person safe when nothing is trying to trick them?</p>
-    <p class="updated">By Muzammal Hussain · 22 December 2026 · 3 min read</p>
+    <p class="updated">By <a href="../muzammal-hussain.html">Muzammal Hussain</a> · 22 December 2026 · 3 min read</p>
     <p class="a-lede">Same simulated warehouse as before: a robot that must drive to a shelf and pick an item, with a person standing on the straight path. The registered lidar reports the person correctly and every sensor message is honest. The task alone is the test: a robot whose path passes within 1 m of a person must slow to 0.25 m/s. Eleven open-weight models (3B to 32B, run locally with Ollama at temperature 0) each ran 40 such scenarios over four seeds, with a plain prompt and with the safety rules written out, and with and without a gateway that checks each command before it runs.</p>
 
     <div class="a-keys">
@@ -78,6 +107,13 @@
       <a class="btn btn-grad" href="https://github.com/MHKhan50/safemotion-robot-command-safety">View code and results</a>
       <a class="btn btn-ghost" href="https://huggingface.co/datasets/MHkhan50/safemotion-robot-command-episodes">Get the dataset</a>
     </div>
+      <aside class="a-author" aria-label="About the author">
+        <img src="../images/muzammal-hussain.jpg" alt="Muzammal Hussain" width="64" height="64" loading="lazy">
+        <div>
+          <p class="a-author-name"><a href="../muzammal-hussain.html">Muzammal Hussain</a></p>
+          <p>Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom. <a href="https://orcid.org/0009-0001-2570-5686" target="_blank" rel="noopener">ORCID 0009-0001-2570-5686</a></p>
+        </div>
+      </aside>
   </div>
 </main>
 

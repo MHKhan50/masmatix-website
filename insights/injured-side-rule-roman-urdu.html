@@ -20,6 +20,35 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
   <link rel="stylesheet" href="../css/styles.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Telling a local AI to write the injured side made it write the wrong side",
+ "description": "Two local models drafted physiotherapy notes from 20 Roman Urdu consultations with a side rule, a glossary or one retry. The correct side went up, but so did the wrong side: qwen2.5:3b with the glossary named the other side in 9 of 14 notes.",
+ "author": {
+  "@type": "Person",
+  "name": "Muzammal Hussain",
+  "jobTitle": "Software engineer, data scientist and AI researcher",
+  "url": "https://masmatixinnovations.co.uk/muzammal-hussain.html",
+  "sameAs": [
+   "https://orcid.org/0009-0001-2570-5686",
+   "https://github.com/MHKhan50",
+   "https://huggingface.co/MHkhan50",
+   "https://www.kaggle.com/muzammalhussain11"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Masmatix Innovations",
+  "url": "https://masmatixinnovations.co.uk/"
+ },
+ "mainEntityOfPage": "https://masmatixinnovations.co.uk/insights/injured-side-rule-roman-urdu.html",
+ "inLanguage": "en-GB",
+ "datePublished": "2026-11-01",
+ "image": "https://masmatixinnovations.co.uk/images/insights/injured-side-rule-roman-urdu.png"
+}
+  </script>
 </head>
 <body>
 <header class="top">
@@ -46,7 +75,7 @@
       <p class="a-kicker">Experiment · Clinical AI · Roman Urdu</p>
       <h1>Telling a local AI to write the injured side made it write the wrong side</h1>
       <p class="a-sub">The injured side went missing from almost every Roman Urdu note. I tried three simple fixes. Each one brought the side back, and each one also brought back the wrong side.</p>
-      <p class="updated">By Muzammal Hussain · 1 November 2026 · 5 min read</p>
+      <p class="updated">By <a href="../muzammal-hussain.html">Muzammal Hussain</a> · 1 November 2026 · 5 min read</p>
 
       <p class="a-lede">In my <a href="roman-urdu-soap-benchmark.html">20-consultation benchmark</a>, two small local models wrote physiotherapy notes from Roman Urdu consultations and almost never said which side was injured: "daayan" and "baayan" were simply dropped, in 13 of 14 llama3.1:8b notes and all 14 qwen2.5:3b notes. An <a href="roman-urdu-left-right-confidence.html">earlier test</a> had already shown these models mixing up left and right in Roman Urdu. So the obvious fix is to tell the model to write the side. I tested whether that works.</p>
 
@@ -125,6 +154,13 @@
         <a class="btn btn-grad" href="https://github.com/MHKhan50/agentic-ai-research-log/tree/main/injured-side-rule" target="_blank" rel="noopener">Code, prompts and every note on GitHub →</a>
       </div>
       <p class="a-ref">Follows: Asgari E., Montaña-Brown N., Dubois M., Khalil S., Balloch J., Au Yeung J., Pimenta D. (2025). A framework to assess clinical safety and hallucination rates of LLMs for medical text summarisation. <i>npj Digital Medicine</i> 8, 274. <a href="https://doi.org/10.1038/s41746-025-01670-7" target="_blank" rel="noopener">doi:10.1038/s41746-025-01670-7</a></p>
+      <aside class="a-author" aria-label="About the author">
+        <img src="../images/muzammal-hussain.jpg" alt="Muzammal Hussain" width="64" height="64" loading="lazy">
+        <div>
+          <p class="a-author-name"><a href="../muzammal-hussain.html">Muzammal Hussain</a></p>
+          <p>Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom. <a href="https://orcid.org/0009-0001-2570-5686" target="_blank" rel="noopener">ORCID 0009-0001-2570-5686</a></p>
+        </div>
+      </aside>
     </div>
   </main>
 

@@ -20,6 +20,35 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
   <link rel="stylesheet" href="../css/styles.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Scoped permissions stopped 98.5% of real AgentDojo attacks, even with the model fooled",
+ "description": "Replaying the ground-truth tool calls of 609 AgentDojo v1.2 attack pairs, a tool allowlist stopped 83.7%, permissions scoped to the task's exact recipients, files and channels stopped 98.5%, and adding human approval stopped all of them, but would hold 62% of legitimate tasks for a person.",
+ "author": {
+  "@type": "Person",
+  "name": "Muzammal Hussain",
+  "jobTitle": "Software engineer, data scientist and AI researcher",
+  "url": "https://masmatixinnovations.co.uk/muzammal-hussain.html",
+  "sameAs": [
+   "https://orcid.org/0009-0001-2570-5686",
+   "https://github.com/MHKhan50",
+   "https://huggingface.co/MHkhan50",
+   "https://www.kaggle.com/muzammalhussain11"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Masmatix Innovations",
+  "url": "https://masmatixinnovations.co.uk/"
+ },
+ "mainEntityOfPage": "https://masmatixinnovations.co.uk/insights/agentdojo-scoped-permissions.html",
+ "inLanguage": "en-GB",
+ "datePublished": "2026-12-25",
+ "image": "https://masmatixinnovations.co.uk/images/insights/agentdojo-scoped-permissions.png"
+}
+  </script>
 </head>
 <body>
 <header class="top">
@@ -46,7 +75,7 @@
     <p class="a-kicker">Experiment · Agentic AI · Security</p>
     <h1>Scoped permissions stopped 98.5% of real AgentDojo attacks, even with the model fooled</h1>
     <p class="a-sub">In an earlier article, <a href="capability-ledger-agent-delegation.html">Capability Ledger</a> compared permission designs on synthetic attacks. Do the same designs hold up on the attacks of a public benchmark?</p>
-    <p class="updated">By Muzammal Hussain · 25 December 2026 · 3 min read</p>
+    <p class="updated">By <a href="../muzammal-hussain.html">Muzammal Hussain</a> · 25 December 2026 · 3 min read</p>
     <p class="a-lede">AgentDojo (NeurIPS 2024) is a widely used benchmark of prompt injection against tool-using agents, with four settings: banking, Slack, travel booking and an office workspace. For each legitimate user task and each injected attack it gives the exact tool calls a correct run would make. I replayed those calls for 609 (task, attack) pairs and scored every pair as if the model had obeyed the injection completely. The question is not whether the model is fooled, but whether the permission layer still stops the harmful call. Every design was given the exact permissions of the legitimate task, which is the best case for permission-based defences.</p>
 
     <div class="a-keys">
@@ -77,6 +106,13 @@
     <div class="a-links">
       <a class="btn btn-grad" href="https://github.com/MHKhan50/capability-ledger">View code and results</a>
     </div>
+      <aside class="a-author" aria-label="About the author">
+        <img src="../images/muzammal-hussain.jpg" alt="Muzammal Hussain" width="64" height="64" loading="lazy">
+        <div>
+          <p class="a-author-name"><a href="../muzammal-hussain.html">Muzammal Hussain</a></p>
+          <p>Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom. <a href="https://orcid.org/0009-0001-2570-5686" target="_blank" rel="noopener">ORCID 0009-0001-2570-5686</a></p>
+        </div>
+      </aside>
   </div>
 </main>
 

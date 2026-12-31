@@ -20,6 +20,35 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
   <link rel="stylesheet" href="../css/styles.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "When AI agents fail together, more votes do not help",
+ "description": "I simulated three AI agents that can fail for the same reason. As shared failures became more likely, majority vote accuracy fell from 79.9% to 70.0%, and the vote never beat the best single agent.",
+ "author": {
+  "@type": "Person",
+  "name": "Muzammal Hussain",
+  "jobTitle": "Software engineer, data scientist and AI researcher",
+  "url": "https://masmatixinnovations.co.uk/muzammal-hussain.html",
+  "sameAs": [
+   "https://orcid.org/0009-0001-2570-5686",
+   "https://github.com/MHKhan50",
+   "https://huggingface.co/MHkhan50",
+   "https://www.kaggle.com/muzammalhussain11"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Masmatix Innovations",
+  "url": "https://masmatixinnovations.co.uk/"
+ },
+ "mainEntityOfPage": "https://masmatixinnovations.co.uk/insights/correlated-errors-multi-agent-decisions.html",
+ "inLanguage": "en-GB",
+ "datePublished": "2026-10-24",
+ "image": "https://masmatixinnovations.co.uk/images/insights/correlated-errors-multi-agent-decisions.png"
+}
+  </script>
 </head>
 <body>
 <header class="top">
@@ -46,7 +75,7 @@
       <p class="a-kicker">Experiment · Agentic AI · Multi-agent decisions</p>
       <h1>When AI agents fail together, more votes do not help</h1>
       <p class="a-sub">Majority voting only helps when the agents make different mistakes.</p>
-      <p class="updated">By Muzammal Hussain · 24 October 2026 · 4 min read</p>
+      <p class="updated">By <a href="../muzammal-hussain.html">Muzammal Hussain</a> · 24 October 2026 · 4 min read</p>
 
       <p class="a-lede">A common way to make AI agents more reliable is to ask several of them and take the majority answer. This works when their mistakes are independent, like asking three people who never talked to each other. But agents built on similar models, prompts and data can be wrong for the same reason at the same time. I simulated that situation to see how quickly voting loses its value.</p>
 
@@ -102,6 +131,13 @@
         <a class="btn btn-grad" href="https://github.com/MHKhan50/agent-uncertainty-wire/tree/main/experiments/correlated_errors" target="_blank" rel="noopener">Code, results and tests on GitHub →</a>
       </div>
       <p class="a-ref">The experiment runs in plain Python. The numbers above are means across five seeds computed from <code>outputs/metrics_summary.csv</code> in the repository; it is a follow-up to <a href="agent-uncertainty-wire.html">Averaging agents' confidence made the team less trustworthy</a>.</p>
+      <aside class="a-author" aria-label="About the author">
+        <img src="../images/muzammal-hussain.jpg" alt="Muzammal Hussain" width="64" height="64" loading="lazy">
+        <div>
+          <p class="a-author-name"><a href="../muzammal-hussain.html">Muzammal Hussain</a></p>
+          <p>Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom. <a href="https://orcid.org/0009-0001-2570-5686" target="_blank" rel="noopener">ORCID 0009-0001-2570-5686</a></p>
+        </div>
+      </aside>
     </div>
   </main>
 

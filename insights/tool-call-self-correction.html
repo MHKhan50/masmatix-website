@@ -20,6 +20,35 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
   <link rel="stylesheet" href="../css/styles.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "The validator said yes. The refund was still wrong.",
+ "description": "I gave a small local AI model 16 clinic tool calls in English and Roman Urdu. Every call passed the validator, so the self-correction loop never ran, yet four were still wrong, including a refund amount the model made up.",
+ "author": {
+  "@type": "Person",
+  "name": "Muzammal Hussain",
+  "jobTitle": "Software engineer, data scientist and AI researcher",
+  "url": "https://masmatixinnovations.co.uk/muzammal-hussain.html",
+  "sameAs": [
+   "https://orcid.org/0009-0001-2570-5686",
+   "https://github.com/MHKhan50",
+   "https://huggingface.co/MHkhan50",
+   "https://www.kaggle.com/muzammalhussain11"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Masmatix Innovations",
+  "url": "https://masmatixinnovations.co.uk/"
+ },
+ "mainEntityOfPage": "https://masmatixinnovations.co.uk/insights/tool-call-self-correction.html",
+ "inLanguage": "en-GB",
+ "datePublished": "2026-10-21",
+ "image": "https://masmatixinnovations.co.uk/images/insights/tool-call-self-correction.png"
+}
+  </script>
 </head>
 <body>
 <header class="top">
@@ -46,7 +75,7 @@
       <p class="a-kicker">Experiment · Agentic AI · Roman Urdu</p>
       <h1>The validator said yes. The refund was still wrong.</h1>
       <p class="a-sub">A self-correction loop can only fix the errors it can see.</p>
-      <p class="updated">By Muzammal Hussain · 21 October 2026 · 4 min read</p>
+      <p class="updated">By <a href="../muzammal-hussain.html">Muzammal Hussain</a> · 21 October 2026 · 4 min read</p>
 
       <p class="a-lede">AI agents act through tool calls. When an agent books an appointment or issues a refund, the language model fills in a small structured form, usually JSON, such as <code>{"invoice_id": "INV-1029", "amount": 45.5, "currency": "GBP"}</code>. A common safety net is a validator: code that checks the form and sends it back to the model with a list of problems if a field is missing or has the wrong type, so the model can correct itself before anything happens. I wanted to know how much protection that net gives a small model running on a laptop, in English and in Roman Urdu, the way many people in Pakistan and the UK diaspora actually type.</p>
 
@@ -122,6 +151,13 @@
         <a class="btn btn-grad" href="https://github.com/MHKhan50/agentic-ai-research-log/tree/main/tool-call-self-correction" target="_blank" rel="noopener">Code, tasks and every model reply on GitHub →</a>
       </div>
       <p class="a-ref">Model: Qwen2.5 3B run locally with Ollama. The tasks, the validator, every model reply and the summary table are in the GitHub repository, and the whole experiment runs in about a minute on a laptop.</p>
+      <aside class="a-author" aria-label="About the author">
+        <img src="../images/muzammal-hussain.jpg" alt="Muzammal Hussain" width="64" height="64" loading="lazy">
+        <div>
+          <p class="a-author-name"><a href="../muzammal-hussain.html">Muzammal Hussain</a></p>
+          <p>Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom. <a href="https://orcid.org/0009-0001-2570-5686" target="_blank" rel="noopener">ORCID 0009-0001-2570-5686</a></p>
+        </div>
+      </aside>
     </div>
   </main>
 

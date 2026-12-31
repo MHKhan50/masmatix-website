@@ -20,6 +20,35 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
   <link rel="stylesheet" href="../css/styles.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "My fake-voice detector called my own WhatsApp voice note AI-generated. What it gets right on phone audio, and ",
+ "description": "A WavLM-based speech deepfake detector kept its equal error rate near 2% over a simulated phone line and low-bitrate Opus, but its calibration broke with noise, zero padding had silently changed its features, and a real WhatsApp voice note scored 97.4% AI.",
+ "author": {
+  "@type": "Person",
+  "name": "Muzammal Hussain",
+  "jobTitle": "Software engineer, data scientist and AI researcher",
+  "url": "https://masmatixinnovations.co.uk/muzammal-hussain.html",
+  "sameAs": [
+   "https://orcid.org/0009-0001-2570-5686",
+   "https://github.com/MHKhan50",
+   "https://huggingface.co/MHkhan50",
+   "https://www.kaggle.com/muzammalhussain11"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Masmatix Innovations",
+  "url": "https://masmatixinnovations.co.uk/"
+ },
+ "mainEntityOfPage": "https://masmatixinnovations.co.uk/insights/voiceguard-fake-voice-phone-lines.html",
+ "inLanguage": "en-GB",
+ "datePublished": "2026-11-09",
+ "image": "https://masmatixinnovations.co.uk/images/insights/voiceguard-eer-by-layer.png"
+}
+  </script>
 </head>
 <body>
 <header class="top">
@@ -46,7 +75,7 @@
     <p class="a-kicker">Experiment · Speech deepfake detection</p>
     <h1>My fake-voice detector called my own WhatsApp voice note AI-generated. What it gets right on phone audio, and what it does not</h1>
     <p class="a-sub">I built a detector for AI-generated voices, tested it on simulated phone lines, and put it in the browser. The benchmark numbers looked good. My own voice notes told a different story.</p>
-    <p class="updated">By Muzammal Hussain · 9 November 2026, updated 11 November 2026 · 9 min read</p>
+    <p class="updated">By <a href="../muzammal-hussain.html">Muzammal Hussain</a> · 9 November 2026, updated 11 November 2026 · 9 min read</p>
     <p class="a-lede">Voice cloning now takes a few seconds of someone's speech, and the calls that use it arrive over phone lines and messaging apps, not in studio quality. VoiceGuard is my research project on detecting fake voices in exactly those conditions. This first stage uses one well-known dataset, a self-supervised speech model and a small classifier, and asks two questions: does the detector survive a phone line, and when it says "95% sure", can you believe it? Along the way I found a bug in my own feature extraction, and a real-world failure that the benchmark did not predict.</p>
 
     <div class="a-keys">
@@ -136,6 +165,13 @@
       <a class="btn btn-grad" href="https://huggingface.co/spaces/MHkhan50/voiceguard-fake-voice-check" target="_blank" rel="noopener">Try the demo →</a>
     </div>
     <p class="a-ref">Data: ASVspoof 2019 database (Wang et al., Computer Speech &amp; Language, 2020), University of Edinburgh, Open Data Commons Attribution License. Features: WavLM (Chen et al., IEEE Journal of Selected Topics in Signal Processing, 2022). Cllr: Brümmer and du Preez, Computer Speech &amp; Language, 2006. Opus: RFC 6716 (Valin et al., 2012). This is a small engineering experiment, not a peer-reviewed paper.</p>
+      <aside class="a-author" aria-label="About the author">
+        <img src="../images/muzammal-hussain.jpg" alt="Muzammal Hussain" width="64" height="64" loading="lazy">
+        <div>
+          <p class="a-author-name"><a href="../muzammal-hussain.html">Muzammal Hussain</a></p>
+          <p>Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom. <a href="https://orcid.org/0009-0001-2570-5686" target="_blank" rel="noopener">ORCID 0009-0001-2570-5686</a></p>
+        </div>
+      </aside>
   </div>
 </main>
 <footer>

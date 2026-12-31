@@ -20,6 +20,35 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
   <link rel="stylesheet" href="../css/styles.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "A fake-voice detector called real people fake on real-world audio, and two numbers fixed the balance",
+ "description": "A speech deepfake detector trained on clean benchmark audio reached 18% equal error rate on 31,779 real-world In-the-Wild clips, but with its original threshold it called 31% of real voices fake. Refitting a two-number calibration on 2,000 clips from other speakers balanced the errors and brought calibration below 1 bit for 7 of 8 models; 100 clips were not enough.",
+ "author": {
+  "@type": "Person",
+  "name": "Muzammal Hussain",
+  "jobTitle": "Software engineer, data scientist and AI researcher",
+  "url": "https://masmatixinnovations.co.uk/muzammal-hussain.html",
+  "sameAs": [
+   "https://orcid.org/0009-0001-2570-5686",
+   "https://github.com/MHKhan50",
+   "https://huggingface.co/MHkhan50",
+   "https://www.kaggle.com/muzammalhussain11"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Masmatix Innovations",
+  "url": "https://masmatixinnovations.co.uk/"
+ },
+ "mainEntityOfPage": "https://masmatixinnovations.co.uk/insights/voiceguard-in-the-wild-recalibration.html",
+ "inLanguage": "en-GB",
+ "datePublished": "2026-12-24",
+ "image": "https://masmatixinnovations.co.uk/images/insights/voiceguard-in-the-wild-recalibration.png"
+}
+  </script>
 </head>
 <body>
 <header class="top">
@@ -46,7 +75,7 @@
     <p class="a-kicker">Experiment · Speech · Deepfake detection</p>
     <h1>A fake-voice detector called real people fake on real-world audio, and two numbers fixed the balance</h1>
     <p class="a-sub">My VoiceGuard detector held up over phone lines and compressed audio. The harder test is speech recorded in the real world, from people it never heard. What breaks first: telling real from fake, or the confidence it reports?</p>
-    <p class="updated">By Muzammal Hussain · 24 December 2026 · 3 min read</p>
+    <p class="updated">By <a href="../muzammal-hussain.html">Muzammal Hussain</a> · 24 December 2026 · 3 min read</p>
     <p class="a-lede">VoiceGuard uses features from a frozen WavLM Base+ speech model and a small classifier on top, trained on the ASVspoof 2019 benchmark. I tested eight versions (four WavLM layers, two classifiers, three seeds each) on In-the-Wild: 31,779 clips of 54 public figures, real speeches next to deepfakes of the same people, none seen in training. Besides the equal error rate, which only asks whether real and fake scores separate, I measured calibration (Cllr, in bits: below 1 means the scores carry useful, honest evidence) and the two errors at the threshold chosen on the clean development data.</p>
 
     <div class="a-keys">
@@ -79,6 +108,13 @@
       <a class="btn btn-grad" href="https://github.com/MHKhan50/voiceguard-crosslingual-audio-deepfake-detection">View code and results</a>
       <a class="btn btn-ghost" href="https://doi.org/10.5281/zenodo.25293476">Read the paper</a>
     </div>
+      <aside class="a-author" aria-label="About the author">
+        <img src="../images/muzammal-hussain.jpg" alt="Muzammal Hussain" width="64" height="64" loading="lazy">
+        <div>
+          <p class="a-author-name"><a href="../muzammal-hussain.html">Muzammal Hussain</a></p>
+          <p>Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom. <a href="https://orcid.org/0009-0001-2570-5686" target="_blank" rel="noopener">ORCID 0009-0001-2570-5686</a></p>
+        </div>
+      </aside>
   </div>
 </main>
 

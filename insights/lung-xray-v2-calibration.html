@@ -20,6 +20,35 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
   <link rel="stylesheet" href="../css/styles.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "I rebuilt my chest X-ray model: 0.80 AUROC on a patient-wise split, and probabilities up to 11 times too high",
+ "description": "DenseNet121 and ResNet50 were retrained on NIH ChestX-ray14 as a 14-label task with the official patient-wise split. DenseNet121 reached a test mean AUROC of 0.801, but its raw probabilities were 2.5 to 10.9 times the true prevalence until per-class recalibration.",
+ "author": {
+  "@type": "Person",
+  "name": "Muzammal Hussain",
+  "jobTitle": "Software engineer, data scientist and AI researcher",
+  "url": "https://masmatixinnovations.co.uk/muzammal-hussain.html",
+  "sameAs": [
+   "https://orcid.org/0009-0001-2570-5686",
+   "https://github.com/MHKhan50",
+   "https://huggingface.co/MHkhan50",
+   "https://www.kaggle.com/muzammalhussain11"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Masmatix Innovations",
+  "url": "https://masmatixinnovations.co.uk/"
+ },
+ "mainEntityOfPage": "https://masmatixinnovations.co.uk/insights/lung-xray-v2-calibration.html",
+ "inLanguage": "en-GB",
+ "datePublished": "2026-10-29",
+ "image": "https://masmatixinnovations.co.uk/images/insights/lung-v2-calibration-gap.png"
+}
+  </script>
 </head>
 <body>
 <header class="top">
@@ -46,7 +75,7 @@
     <p class="a-kicker">Experiment · Medical imaging</p>
     <h1>I rebuilt my chest X-ray model: 0.80 AUROC on a patient-wise split, and probabilities up to 11 times too high</h1>
     <p class="a-sub">My first model reported 58% accuracy. The rebuilt version uses the right task, a patient-wise split, and checks whether its probabilities can be trusted.</p>
-    <p class="updated">By Muzammal Hussain · 29 October 2026 · 4 min read</p>
+    <p class="updated">By <a href="../muzammal-hussain.html">Muzammal Hussain</a> · 29 October 2026 · 4 min read</p>
     <p><strong>Update, 30 October:</strong> a follow-up run with three seeds, a validation-fitted correction and subgroup results is in <a href="lung-xray-v21-seeds-calibration.html">the second rebuild</a>.</p>
     <p class="a-lede">My first version classified chest X-rays from the NIH ChestX-ray14 dataset and reported about 58% accuracy. Looking back, that number could not be trusted: the task was set up wrongly, the metric hid rare diseases, and the same patient could appear in training and validation. I rebuilt it in one Kaggle notebook and then checked something the first version never looked at: whether the model's percentages mean what they say.</p>
 
@@ -111,6 +140,13 @@
       <a class="btn btn-grad" href="https://www.kaggle.com/code/muzammalhussain11/chestx-ray14-v2-multi-label-patient-wise-auroc" target="_blank" rel="noopener">Run it on Kaggle →</a>
     </div>
     <p class="a-ref">Data: NIH ChestX-ray14 (Wang et al., 2017), from the Kaggle dataset nih-chest-xrays/data. Related reading: <a href="https://arxiv.org/abs/2509.15107">Rafferty and Rajan, 2025, on the limits of public chest X-ray datasets</a>. This is a small engineering experiment, not a peer-reviewed paper.</p>
+      <aside class="a-author" aria-label="About the author">
+        <img src="../images/muzammal-hussain.jpg" alt="Muzammal Hussain" width="64" height="64" loading="lazy">
+        <div>
+          <p class="a-author-name"><a href="../muzammal-hussain.html">Muzammal Hussain</a></p>
+          <p>Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom. <a href="https://orcid.org/0009-0001-2570-5686" target="_blank" rel="noopener">ORCID 0009-0001-2570-5686</a></p>
+        </div>
+      </aside>
   </div>
 </main>
 <footer>

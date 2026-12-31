@@ -20,6 +20,35 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
   <link rel="stylesheet" href="../css/styles.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Whisper halved its errors on Urdu clinic speech, but not on the medical words",
+ "description": "I recorded three short Urdu physiotherapy conversations and ran Whisper on a MacBook. A bigger model more than halved the word error rate, but recovered only about half of the clinical key terms.",
+ "author": {
+  "@type": "Person",
+  "name": "Muzammal Hussain",
+  "jobTitle": "Software engineer, data scientist and AI researcher",
+  "url": "https://masmatixinnovations.co.uk/muzammal-hussain.html",
+  "sameAs": [
+   "https://orcid.org/0009-0001-2570-5686",
+   "https://github.com/MHKhan50",
+   "https://huggingface.co/MHkhan50",
+   "https://www.kaggle.com/muzammalhussain11"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Masmatix Innovations",
+  "url": "https://masmatixinnovations.co.uk/"
+ },
+ "mainEntityOfPage": "https://masmatixinnovations.co.uk/insights/whisper-urdu-clinic.html",
+ "inLanguage": "en-GB",
+ "datePublished": "2026-10-19",
+ "image": "https://masmatixinnovations.co.uk/images/insights/whisper-urdu-wer.png"
+}
+  </script>
 </head>
 <body>
 <header class="top">
@@ -46,7 +75,7 @@
       <p class="a-kicker">Experiment · Clinical speech-to-text · Urdu</p>
       <h1>Whisper halved its errors on Urdu clinic speech, but not on the medical words</h1>
       <p class="a-sub">A bigger model wrote better Urdu. It did not write better clinical terms.</p>
-      <p class="updated">By Muzammal Hussain · 19 October 2026 · 5 min read</p>
+      <p class="updated">By <a href="../muzammal-hussain.html">Muzammal Hussain</a> · 19 October 2026 · 5 min read</p>
 
       <p class="a-lede">Clinical documentation tools start with a transcript: record the consultation, turn speech into text, then let a language model draft the note. If the transcript is wrong, everything after it is wrong too. In Pakistan, and in UK clinics with Urdu-speaking patients, consultations happen in Urdu mixed with English words like X-ray, MRI, sugar and blood pressure. I wanted to know how well OpenAI's open Whisper model handles that, running locally on a laptop with no cloud service.</p>
 
@@ -112,6 +141,13 @@
         <a class="btn btn-grad" href="https://github.com/MHKhan50/agentic-ai-research-log/tree/main/whisper-urdu-wer" target="_blank" rel="noopener">Code, transcripts and results on GitHub →</a>
       </div>
       <p class="a-ref">Model: Whisper (Radford et al., 2022, <a href="https://arxiv.org/abs/2212.04356" target="_blank" rel="noopener">arXiv:2212.04356</a>) run with faster-whisper. All transcripts, per-clip scores and every word error are in the GitHub repository.</p>
+      <aside class="a-author" aria-label="About the author">
+        <img src="../images/muzammal-hussain.jpg" alt="Muzammal Hussain" width="64" height="64" loading="lazy">
+        <div>
+          <p class="a-author-name"><a href="../muzammal-hussain.html">Muzammal Hussain</a></p>
+          <p>Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom. <a href="https://orcid.org/0009-0001-2570-5686" target="_blank" rel="noopener">ORCID 0009-0001-2570-5686</a></p>
+        </div>
+      </aside>
     </div>
   </main>
 

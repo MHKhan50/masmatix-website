@@ -20,6 +20,35 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
   <link rel="stylesheet" href="../css/styles.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Pretrained ConvNeXt finds 81% of bone fractures at 90% specificity on FracAtlas, and knows when to ask",
+ "description": "On 614 held-out FracAtlas X-rays, an ImageNet-pretrained ConvNeXt-Tiny reached AUROC 0.928, far ahead of a CNN trained from scratch (0.809). It referred only 10% of images as unsure, but missed half of the leg fractures.",
+ "author": {
+  "@type": "Person",
+  "name": "Muzammal Hussain",
+  "jobTitle": "Software engineer, data scientist and AI researcher",
+  "url": "https://masmatixinnovations.co.uk/muzammal-hussain.html",
+  "sameAs": [
+   "https://orcid.org/0009-0001-2570-5686",
+   "https://github.com/MHKhan50",
+   "https://huggingface.co/MHkhan50",
+   "https://www.kaggle.com/muzammalhussain11"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Masmatix Innovations",
+  "url": "https://masmatixinnovations.co.uk/"
+ },
+ "mainEntityOfPage": "https://masmatixinnovations.co.uk/insights/fracture-xray-convnext-fracatlas.html",
+ "inLanguage": "en-GB",
+ "datePublished": "2026-11-21",
+ "image": "https://masmatixinnovations.co.uk/images/insights/fracture-xray-convnext-fracatlas.png"
+}
+  </script>
 </head>
 <body>
 <header class="top">
@@ -46,7 +75,7 @@
       <p class="a-kicker">Experiment · Neural networks · Healthcare AI · Medical imaging</p>
       <h1>Pretrained ConvNeXt finds 81% of bone fractures at 90% specificity on FracAtlas, and knows when to ask</h1>
       <p class="a-sub">FracAtlas: how much does a pretrained backbone help on 4,083 X-rays, where do the models fail, and how often should they hand an image to a clinician?</p>
-      <p class="updated">By Muzammal Hussain · 21 November 2026 · Research update</p>
+      <p class="updated">By <a href="../muzammal-hussain.html">Muzammal Hussain</a> · 21 November 2026 · Research update</p>
 
       <p class="a-lede">A missed fracture on an X-ray means delayed treatment. FracAtlas is an open set of 4,083 hand, leg, hip and shoulder radiographs from three hospitals in Bangladesh, labelled by two radiologists and an orthopaedic surgeon, with boxes around every fracture. It was released without a classification baseline or a fixed test split, and most results on it are single runs reporting accuracy. We fixed a split, trained four classifiers three times each and a box detector, and asked what a reader would need to know before trusting one of them to triage images.</p>
 
@@ -93,6 +122,13 @@
         <a class="btn btn-grad" href="https://github.com/MHKhan50/fracatlas-fracture-benchmark" target="_blank" rel="noopener">Code, results and paper on GitHub →</a>
       </div>
       <p class="a-ref">Data: Abedeen, Rahman, Prottyasha, Ahmed, Chowdhury and Shatabda (2023), FracAtlas: a dataset for fracture classification, localization and segmentation of musculoskeletal radiographs, <i>Scientific Data</i> 10, 521 (CC BY 4.0).</p>
+      <aside class="a-author" aria-label="About the author">
+        <img src="../images/muzammal-hussain.jpg" alt="Muzammal Hussain" width="64" height="64" loading="lazy">
+        <div>
+          <p class="a-author-name"><a href="../muzammal-hussain.html">Muzammal Hussain</a></p>
+          <p>Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom. <a href="https://orcid.org/0009-0001-2570-5686" target="_blank" rel="noopener">ORCID 0009-0001-2570-5686</a></p>
+        </div>
+      </aside>
     </div>
   </main>
 

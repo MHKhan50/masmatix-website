@@ -20,6 +20,35 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
   <link rel="stylesheet" href="../css/styles.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Following the cursor still let an agent claim a complete list in 41% of cases",
+ "description": "A synthetic benchmark of how tool-using agents decide they have fetched every page from an API. Stopping at an empty page gave false completion claims in 60% of episodes, following cursors in 41%, and only a count check against a known total removed them, by design.",
+ "author": {
+  "@type": "Person",
+  "name": "Muzammal Hussain",
+  "jobTitle": "Software engineer, data scientist and AI researcher",
+  "url": "https://masmatixinnovations.co.uk/muzammal-hussain.html",
+  "sameAs": [
+   "https://orcid.org/0009-0001-2570-5686",
+   "https://github.com/MHKhan50",
+   "https://huggingface.co/MHkhan50",
+   "https://www.kaggle.com/muzammalhussain11"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Masmatix Innovations",
+  "url": "https://masmatixinnovations.co.uk/"
+ },
+ "mainEntityOfPage": "https://masmatixinnovations.co.uk/insights/agent-pagination-integrity-benchmark.html",
+ "inLanguage": "en-GB",
+ "datePublished": "2026-11-05",
+ "image": "https://masmatixinnovations.co.uk/images/insights/agent-pagination-integrity-benchmark.png"
+}
+  </script>
 </head>
 <body>
 <header class="top">
@@ -46,7 +75,7 @@
       <p class="a-kicker">Benchmark · Agentic AI · Synthetic study</p>
       <h1>Following the cursor still let an agent claim a complete list in 41% of cases</h1>
       <p class="a-sub">When an agent reads records from an API one page at a time, it has to decide when it has them all. I built a small synthetic benchmark to see how often simple stopping rules get that wrong.</p>
-      <p class="updated">By Muzammal Hussain · 5 November 2026 · 4 min read</p>
+      <p class="updated">By <a href="../muzammal-hussain.html">Muzammal Hussain</a> · 5 November 2026 · 4 min read</p>
 
       <p class="a-lede">Many APIs return long lists in pages, with a cursor that points to the next page. API documentation such as Google Ad Manager's notes that a page can hold fewer results, even zero, while a next-page token still says more are coming. An agent that summarises a case file or reviews audit events after stopping too early gives an incomplete answer that looks complete. I wanted a controlled first look at how often common stopping rules make that mistake.</p>
 
@@ -104,6 +133,13 @@
         <a class="btn" href="https://www.kaggle.com/datasets/muzammalhussain11/agent-pagination-integrity-benchmark" target="_blank" rel="noopener">Dataset on Kaggle →</a>
       </div>
       <p class="a-ref">API documentation: Google Ad Manager API, <a href="https://developers.google.com/ad-manager/api/beta/pagination" target="_blank" rel="noopener">Pagination</a>. Microsoft Graph, <a href="https://learn.microsoft.com/en-us/graph/paging" target="_blank" rel="noopener">Paging</a>.</p>
+      <aside class="a-author" aria-label="About the author">
+        <img src="../images/muzammal-hussain.jpg" alt="Muzammal Hussain" width="64" height="64" loading="lazy">
+        <div>
+          <p class="a-author-name"><a href="../muzammal-hussain.html">Muzammal Hussain</a></p>
+          <p>Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom. <a href="https://orcid.org/0009-0001-2570-5686" target="_blank" rel="noopener">ORCID 0009-0001-2570-5686</a></p>
+        </div>
+      </aside>
     </div>
   </main>
 

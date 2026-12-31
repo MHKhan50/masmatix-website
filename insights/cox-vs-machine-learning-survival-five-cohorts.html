@@ -20,6 +20,35 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
   <link rel="stylesheet" href="../css/styles.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Does machine learning beat Cox regression for survival? On five cohorts: sometimes, and never by much",
+ "description": "Cox regression against gradient boosting, random survival forests and DeepSurv on five public censored cohorts (500 to 26,425 people), all tuned, over 20 splits. Cox won on the two smallest cohorts; the ML models won on the two largest by under half a point of C. A censoring-blind classifier ranked well but gave survival curves worse than Kaplan-Meier.",
+ "author": {
+  "@type": "Person",
+  "name": "Muzammal Hussain",
+  "jobTitle": "Software engineer, data scientist and AI researcher",
+  "url": "https://masmatixinnovations.co.uk/muzammal-hussain.html",
+  "sameAs": [
+   "https://orcid.org/0009-0001-2570-5686",
+   "https://github.com/MHKhan50",
+   "https://huggingface.co/MHkhan50",
+   "https://www.kaggle.com/muzammalhussain11"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Masmatix Innovations",
+  "url": "https://masmatixinnovations.co.uk/"
+ },
+ "mainEntityOfPage": "https://masmatixinnovations.co.uk/insights/cox-vs-machine-learning-survival-five-cohorts.html",
+ "inLanguage": "en-GB",
+ "datePublished": "2026-12-08",
+ "image": "https://masmatixinnovations.co.uk/images/og-image.png"
+}
+  </script>
 </head>
 <body>
 <header class="top">
@@ -46,7 +75,7 @@
     <p class="a-kicker">Experiment · Data science · Survival analysis</p>
     <h1>Does machine learning beat Cox regression for survival? On five cohorts: sometimes, and never by much</h1>
     <p class="a-sub">Claims that machine learning beats the Cox model usually rest on one cohort and one split. What happens on five cohorts, tuned fairly, over twenty splits?</p>
-    <p class="updated">By Muzammal Hussain · 8 December 2026 · 6 min read</p>
+    <p class="updated">By <a href="../muzammal-hussain.html">Muzammal Hussain</a> · 8 December 2026 · 6 min read</p>
     <p class="a-lede">The Cox model is the standard for predicting time to an event such as death or relapse, and papers regularly report that tree ensembles or neural networks beat it. I compared them on five public cohorts under one protocol: the same 20 random splits, every model tuned inside each training split, and two metrics, one for ranking and one for the accuracy of the survival curves.</p>
 
     <div class="a-keys">
@@ -88,6 +117,13 @@
       <a class="btn btn-grad" href="https://github.com/MHKhan50/cox-vs-ml-survival-evaluation">View code and results</a>
     </div>
     <p class="a-ref">Data: scikit-survival's public cohorts and NHANES with the NCHS Linked Mortality File (not redistributed). Related work: Christodoulou et al. (2019) on machine learning against logistic regression; Katzman et al. (2018) on DeepSurv; Ishwaran et al. (2008) on random survival forests.</p>
+      <aside class="a-author" aria-label="About the author">
+        <img src="../images/muzammal-hussain.jpg" alt="Muzammal Hussain" width="64" height="64" loading="lazy">
+        <div>
+          <p class="a-author-name"><a href="../muzammal-hussain.html">Muzammal Hussain</a></p>
+          <p>Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom. <a href="https://orcid.org/0009-0001-2570-5686" target="_blank" rel="noopener">ORCID 0009-0001-2570-5686</a></p>
+        </div>
+      </aside>
   </div>
 </main>
 

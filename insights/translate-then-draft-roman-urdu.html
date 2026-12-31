@@ -20,6 +20,35 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
   <link rel="stylesheet" href="../css/styles.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Translating Roman Urdu first did not make a local AI's clinic notes safer",
+ "description": "Two local models drafted physiotherapy notes from Roman Urdu consultations, directly and after translating to English. With llama3.1:8b, translating first raised missed critical facts from 3 to 5 and swapped left and right; qwen2.5:3b did not translate at all.",
+ "author": {
+  "@type": "Person",
+  "name": "Muzammal Hussain",
+  "jobTitle": "Software engineer, data scientist and AI researcher",
+  "url": "https://masmatixinnovations.co.uk/muzammal-hussain.html",
+  "sameAs": [
+   "https://orcid.org/0009-0001-2570-5686",
+   "https://github.com/MHKhan50",
+   "https://huggingface.co/MHkhan50",
+   "https://www.kaggle.com/muzammalhussain11"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Masmatix Innovations",
+  "url": "https://masmatixinnovations.co.uk/"
+ },
+ "mainEntityOfPage": "https://masmatixinnovations.co.uk/insights/translate-then-draft-roman-urdu.html",
+ "inLanguage": "en-GB",
+ "datePublished": "2026-10-28",
+ "image": "https://masmatixinnovations.co.uk/images/insights/translate-then-draft-roman-urdu.png"
+}
+  </script>
 </head>
 <body>
 <header class="top">
@@ -46,7 +75,7 @@
       <p class="a-kicker">Experiment · Clinical AI · Roman Urdu</p>
       <h1>Translating Roman Urdu first did not make a local AI&#39;s clinic notes safer</h1>
       <p class="a-sub">I tested the fix I suggested last week. The translation step brought its own errors, and the smaller model skipped it altogether.</p>
-      <p class="updated">By Muzammal Hussain · 28 October 2026 · 4 min read</p>
+      <p class="updated">By <a href="../muzammal-hussain.html">Muzammal Hussain</a> · 28 October 2026 · 4 min read</p>
 
       <p class="a-lede">Last week a 3B local model wrote physiotherapy notes from Roman Urdu consultations and got the body part wrong in three of four notes (<a href="clinical-note-hallucination.html">read it here</a>). The obvious fix is to translate the consultation into English first and then write the note, since the same model did well in English. I tested that fix on the same four consultations with two local models, qwen2.5:3b and llama3.1:8b.</p>
 
@@ -122,6 +151,13 @@
         <a class="btn btn-grad" href="https://github.com/MHKhan50/agentic-ai-research-log/tree/main/translate-then-draft" target="_blank" rel="noopener">Code, notes and translations on GitHub →</a>
       </div>
       <p class="a-ref">Follows: Asgari E., Montaña-Brown N., Dubois M., Khalil S., Balloch J., Au Yeung J., Pimenta D. (2025). A framework to assess clinical safety and hallucination rates of LLMs for medical text summarisation. <i>npj Digital Medicine</i> 8, 274. <a href="https://doi.org/10.1038/s41746-025-01670-7" target="_blank" rel="noopener">doi:10.1038/s41746-025-01670-7</a>. Models: Qwen2.5 3B and Llama 3.1 8B run locally with Ollama. Every note and translation is in the GitHub repository.</p>
+      <aside class="a-author" aria-label="About the author">
+        <img src="../images/muzammal-hussain.jpg" alt="Muzammal Hussain" width="64" height="64" loading="lazy">
+        <div>
+          <p class="a-author-name"><a href="../muzammal-hussain.html">Muzammal Hussain</a></p>
+          <p>Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom. <a href="https://orcid.org/0009-0001-2570-5686" target="_blank" rel="noopener">ORCID 0009-0001-2570-5686</a></p>
+        </div>
+      </aside>
     </div>
   </main>
 

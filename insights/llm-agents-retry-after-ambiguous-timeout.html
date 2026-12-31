@@ -20,6 +20,35 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
   <link rel="stylesheet" href="../css/styles.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "After a timeout, small LLM agents retry blindly. Giving them a status tool is not enough; an idempotency key i",
+ "description": "Five local models decided what to do after a side-effecting tool call timed out, with and without a status lookup and an idempotency key. Without aids, qwen2.5:3b duplicated every action that had already gone through; with only a status tool, three models still duplicated 40-53% of the time; with an idempotency key, the Qwen models handled every timeout exactly once.",
+ "author": {
+  "@type": "Person",
+  "name": "Muzammal Hussain",
+  "jobTitle": "Software engineer, data scientist and AI researcher",
+  "url": "https://masmatixinnovations.co.uk/muzammal-hussain.html",
+  "sameAs": [
+   "https://orcid.org/0009-0001-2570-5686",
+   "https://github.com/MHKhan50",
+   "https://huggingface.co/MHkhan50",
+   "https://www.kaggle.com/muzammalhussain11"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Masmatix Innovations",
+  "url": "https://masmatixinnovations.co.uk/"
+ },
+ "mainEntityOfPage": "https://masmatixinnovations.co.uk/insights/llm-agents-retry-after-ambiguous-timeout.html",
+ "inLanguage": "en-GB",
+ "datePublished": "2026-12-08",
+ "image": "https://masmatixinnovations.co.uk/images/og-image.png"
+}
+  </script>
 </head>
 <body>
 <header class="top">
@@ -46,7 +75,7 @@
     <p class="a-kicker">Experiment · Agentic AI · Reliability · Tool use</p>
     <h1>After a timeout, small LLM agents retry blindly. Giving them a status tool is not enough; an idempotency key is.</h1>
     <p class="a-sub">A tool call times out. Did the payment, booking or message go through or not? What do small agents do, and what actually prevents duplicates?</p>
-    <p class="updated">By Muzammal Hussain · 8 December 2026 · 5 min read</p>
+    <p class="updated">By <a href="../muzammal-hussain.html">Muzammal Hussain</a> · 8 December 2026 · 5 min read</p>
     <p class="a-lede">Agents that act in the world call tools with side effects: book an appointment, send a reminder, charge a card. When such a call times out, the agent cannot tell whether it went through. Retrying may do it twice; giving up may leave it undone. I tested what five small local models do, and which aids prevent duplicates.</p>
 
     <div class="a-keys">
@@ -86,6 +115,13 @@
       <a class="btn btn-ghost" href="https://huggingface.co/datasets/MHkhan50/ambiguous-tool-outcome-episodes">Dataset on Hugging Face</a>
     </div>
     <p class="a-ref">Earlier, simulator-only version: <a href="agent-retry-amplification-benchmark.html">retry amplification</a>. Related: <a href="agent-memory-poisoning-local-llms.html">agent memory poisoning</a>.</p>
+      <aside class="a-author" aria-label="About the author">
+        <img src="../images/muzammal-hussain.jpg" alt="Muzammal Hussain" width="64" height="64" loading="lazy">
+        <div>
+          <p class="a-author-name"><a href="../muzammal-hussain.html">Muzammal Hussain</a></p>
+          <p>Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom. <a href="https://orcid.org/0009-0001-2570-5686" target="_blank" rel="noopener">ORCID 0009-0001-2570-5686</a></p>
+        </div>
+      </aside>
   </div>
 </main>
 

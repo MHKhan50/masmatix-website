@@ -20,6 +20,35 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
   <link rel="stylesheet" href="../css/styles.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Local LLMs say “I don’t know” when search finds nothing, but not when sources disagree.",
+ "description": "Five local models answered 200 HotpotQA questions with sufficient, missing, irrelevant or contradictory search results. With no results they abstained (0-4% answered); with conflicting sources 62-91% still answered and almost never flagged the conflict. Llama models reported confidence of 90+ almost always, so a confidence gate did nothing.",
+ "author": {
+  "@type": "Person",
+  "name": "Muzammal Hussain",
+  "jobTitle": "Software engineer, data scientist and AI researcher",
+  "url": "https://masmatixinnovations.co.uk/muzammal-hussain.html",
+  "sameAs": [
+   "https://orcid.org/0009-0001-2570-5686",
+   "https://github.com/MHKhan50",
+   "https://huggingface.co/MHkhan50",
+   "https://www.kaggle.com/muzammalhussain11"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Masmatix Innovations",
+  "url": "https://masmatixinnovations.co.uk/"
+ },
+ "mainEntityOfPage": "https://masmatixinnovations.co.uk/insights/llm-abstention-conflicting-sources.html",
+ "inLanguage": "en-GB",
+ "datePublished": "2026-12-07",
+ "image": "https://masmatixinnovations.co.uk/images/og-image.png"
+}
+  </script>
 </head>
 <body>
 <header class="top">
@@ -46,7 +75,7 @@
     <p class="a-kicker">Experiment · Agentic AI · Retrieval · Abstention</p>
     <h1>Local LLMs say “I don’t know” when search finds nothing, but not when sources disagree.</h1>
     <p class="a-sub">An agent should stop when the evidence is not good enough. Which kinds of weak evidence do small models actually notice?</p>
-    <p class="updated">By Muzammal Hussain · 7 December 2026 · 5 min read</p>
+    <p class="updated">By <a href="../muzammal-hussain.html">Muzammal Hussain</a> · 7 December 2026 · 5 min read</p>
     <p class="a-lede">Retrieval-augmented agents are told to say "I don't know" when the search results do not support an answer. Weak evidence comes in different forms, though: nothing found, the wrong paragraphs, or sources that contradict each other. I tested which of these small local models actually notice.</p>
 
     <div class="a-keys">
@@ -87,6 +116,13 @@
       <a class="btn btn-ghost" href="https://huggingface.co/datasets/MHkhan50/llm-abstention-weak-evidence-replies">Dataset on Hugging Face</a>
     </div>
     <p class="a-ref">Data: HotpotQA (Yang et al., 2018; CC BY-SA 4.0). Earlier, simulator-only version: <a href="react-abstention-benchmark.html">ReAct abstention</a>. Related: <a href="rag-citation-order-small-models.html">citation order in small RAG models</a>.</p>
+      <aside class="a-author" aria-label="About the author">
+        <img src="../images/muzammal-hussain.jpg" alt="Muzammal Hussain" width="64" height="64" loading="lazy">
+        <div>
+          <p class="a-author-name"><a href="../muzammal-hussain.html">Muzammal Hussain</a></p>
+          <p>Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom. <a href="https://orcid.org/0009-0001-2570-5686" target="_blank" rel="noopener">ORCID 0009-0001-2570-5686</a></p>
+        </div>
+      </aside>
   </div>
 </main>
 

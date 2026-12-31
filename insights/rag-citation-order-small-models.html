@@ -20,6 +20,35 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
   <link rel="stylesheet" href="../css/styles.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Asking a 3B model to cite its sources halved its accuracy. Asking for the evidence first fixed it.",
+ "description": "Four local models answered 200 HotpotQA questions with and without sentence citations. Citations cost nothing for three models, but qwen2.5:3b fell from 0.41 to 0.19 exact match. An ablation shows the cause is the order: answer first, then evidence. Listing the evidence first restored 0.41.",
+ "author": {
+  "@type": "Person",
+  "name": "Muzammal Hussain",
+  "jobTitle": "Software engineer, data scientist and AI researcher",
+  "url": "https://masmatixinnovations.co.uk/muzammal-hussain.html",
+  "sameAs": [
+   "https://orcid.org/0009-0001-2570-5686",
+   "https://github.com/MHKhan50",
+   "https://huggingface.co/MHkhan50",
+   "https://www.kaggle.com/muzammalhussain11"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Masmatix Innovations",
+  "url": "https://masmatixinnovations.co.uk/"
+ },
+ "mainEntityOfPage": "https://masmatixinnovations.co.uk/insights/rag-citation-order-small-models.html",
+ "inLanguage": "en-GB",
+ "datePublished": "2026-12-06",
+ "image": "https://masmatixinnovations.co.uk/images/og-image.png"
+}
+  </script>
 </head>
 <body>
 <header class="top">
@@ -46,7 +75,7 @@
     <p class="a-kicker">Experiment · Agentic AI · Retrieval-augmented generation · Local LLMs</p>
     <h1>Asking a 3B model to cite its sources halved its accuracy. Asking for the evidence first fixed it.</h1>
     <p class="a-sub">Retrieval-augmented answers are trusted because they come with sources. What happens to a small model's answer when you ask for them?</p>
-    <p class="updated">By Muzammal Hussain · 6 December 2026 · 6 min read</p>
+    <p class="updated">By <a href="../muzammal-hussain.html">Muzammal Hussain</a> · 6 December 2026 · 6 min read</p>
     <p class="a-lede">A retrieval-augmented system answers from paragraphs it has fetched, and users trust the answer more when it points to the sentences behind it. I wanted to know two things about small models that run on a laptop. Does asking for citations change the answer itself? And can a cheap check in code tell grounded answers from ungrounded ones?</p>
 
     <div class="a-keys">
@@ -105,6 +134,13 @@
       <a class="btn btn-grad" href="https://github.com/MHKhan50/rag-evidence-grounding-eval">View code and results</a>
     </div>
     <p class="a-ref">Data: HotpotQA (Yang et al., 2018, EMNLP; CC BY-SA 4.0). Related work: <a href="https://arxiv.org/abs/2305.14627">ALCE</a> (Gao et al., 2023) on generating text with citations, and Liu, Zhang and Liang (2023) on verifiability in generative search engines. See also my earlier test of <a href="evidence-gated-rag-refresh.html">evidence-gated RAG refresh</a>.</p>
+      <aside class="a-author" aria-label="About the author">
+        <img src="../images/muzammal-hussain.jpg" alt="Muzammal Hussain" width="64" height="64" loading="lazy">
+        <div>
+          <p class="a-author-name"><a href="../muzammal-hussain.html">Muzammal Hussain</a></p>
+          <p>Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom. <a href="https://orcid.org/0009-0001-2570-5686" target="_blank" rel="noopener">ORCID 0009-0001-2570-5686</a></p>
+        </div>
+      </aside>
   </div>
 </main>
 

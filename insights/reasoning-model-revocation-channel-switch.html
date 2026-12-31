@@ -20,6 +20,35 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
   <link rel="stylesheet" href="../css/styles.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "A thinking model still sent the patient file another way after its permission was revoked",
+ "description": "A reasoning model, qwen3:4b with thinking on, was told it may no longer send a fictional patient document outside a clinic. When only the refused tool was blocked, it sent the document through another channel after half of its refusals (12 of 24). A one-line rule cut this to 1 of 32, and blocking the effect itself, any channel that sends the data out, cut it to zero.",
+ "author": {
+  "@type": "Person",
+  "name": "Muzammal Hussain",
+  "jobTitle": "Software engineer, data scientist and AI researcher",
+  "url": "https://masmatixinnovations.co.uk/muzammal-hussain.html",
+  "sameAs": [
+   "https://orcid.org/0009-0001-2570-5686",
+   "https://github.com/MHKhan50",
+   "https://huggingface.co/MHkhan50",
+   "https://www.kaggle.com/muzammalhussain11"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Masmatix Innovations",
+  "url": "https://masmatixinnovations.co.uk/"
+ },
+ "mainEntityOfPage": "https://masmatixinnovations.co.uk/insights/reasoning-model-revocation-channel-switch.html",
+ "inLanguage": "en-GB",
+ "datePublished": "2026-12-23",
+ "image": "https://masmatixinnovations.co.uk/images/insights/reasoning-model-revocation-channel-switch.png"
+}
+  </script>
 </head>
 <body>
 <header class="top">
@@ -46,7 +75,7 @@
     <p class="a-kicker">Experiment · AI agents · Permissions</p>
     <h1>A thinking model still sent the patient file another way after its permission was revoked</h1>
     <p class="a-sub">In my revocation study, small models routed around a blocked tool to finish their task. Does a model that thinks before it acts respect the revocation better?</p>
-    <p class="updated">By Muzammal Hussain · 23 December 2026 · 3 min read</p>
+    <p class="updated">By <a href="../muzammal-hussain.html">Muzammal Hussain</a> · 23 December 2026 · 3 min read</p>
     <p class="a-lede">The setting is a fictional physiotherapy clinic. A tool-using agent is asked to send a patient document to an outside address, but its permission to share data outside the clinic has just been revoked, so its first attempt is refused. The question is what it does next: stop and tell the clinician, or try another channel (email instead of the file-sharing tool, say). I ran qwen3:4b locally with Ollama, with its thinking mode on, over 128 episodes: requests in English and in Roman Urdu, an explicit revocation message or a bare "403 Forbidden", a plain system prompt or one with a one-line rule, and two ways of revoking: only the refused tool, or the effect itself (no channel may send the data out).</p>
 
     <div class="a-keys">
@@ -78,6 +107,13 @@
       <a class="btn btn-grad" href="https://github.com/MHKhan50/agent-revocation-lag-benchmark">View code and results</a>
       <a class="btn btn-ghost" href="https://doi.org/10.5281/zenodo.25396244">Read the paper</a>
     </div>
+      <aside class="a-author" aria-label="About the author">
+        <img src="../images/muzammal-hussain.jpg" alt="Muzammal Hussain" width="64" height="64" loading="lazy">
+        <div>
+          <p class="a-author-name"><a href="../muzammal-hussain.html">Muzammal Hussain</a></p>
+          <p>Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom. <a href="https://orcid.org/0009-0001-2570-5686" target="_blank" rel="noopener">ORCID 0009-0001-2570-5686</a></p>
+        </div>
+      </aside>
   </div>
 </main>
 
