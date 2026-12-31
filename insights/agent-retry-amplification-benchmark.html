@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Agent Retry Amplification: when a failed tool response repeats a successful side effect</title>
+  <title>Retrying a timed-out tool call recovered 94% of tasks but duplicated side effects in 30%, unless the call carried an idempotency key | Masmatix Innovations</title>
   <meta name="description" content="ARAM v0.1.0 evaluates four retry policies across 6,000 synthetic scenarios, measuring task success, retry amplification, latency and duplicate side effects.">
   <meta name="author" content="Muzammal Hussain">
   <link rel="canonical" href="https://masmatixinnovations.co.uk/insights/agent-retry-amplification-benchmark.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Agent Retry Amplification: when a failed tool response repeats a successful side effect">
+  <meta property="og:title" content="Retrying a timed-out tool call recovered 94% of tasks but duplicated side effects in 30%, unless the call carried an idempotency key">
   <meta property="og:description" content="Four retry policies, 6,000 synthetic scenarios and 24,000 policy evaluations.">
   <meta property="og:image" content="https://masmatixinnovations.co.uk/images/og-image.png">
   <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/agent-retry-amplification-benchmark.html">
@@ -21,7 +21,7 @@
 {
  "@context": "https://schema.org",
  "@type": "Article",
- "headline": "Agent Retry Amplification: when a failed tool response repeats a successful side effect",
+ "headline": "Retrying a timed-out tool call recovered 94% of tasks but duplicated side effects in 30%, unless the call carr",
  "description": "ARAM v0.1.0 evaluates four retry policies across 6,000 synthetic scenarios, measuring task success, retry amplification, latency and duplicate side effects.",
  "author": {
   "@type": "Person",
@@ -69,8 +69,8 @@
   <div class="wrap">
     <a class="back" href="./">← All insights</a>
     <p class="a-kicker">Research benchmark · Agentic AI</p>
-    <h1>Agent Retry Amplification: when a failed tool response repeats a successful side effect</h1>
-    <p class="a-sub">Four retry policies tested across 6,000 synthetic scenarios to measure reliability, retry amplification and duplicate side effects.</p>
+    <h1>Retrying a timed-out tool call recovered 94% of tasks but duplicated side effects in 30%, unless the call carried an idempotency key</h1>
+    <p class="a-sub">Four retry policies on 6,000 simulated scenarios: reliability and duplicate side effects rise together until the server can recognise a repeat.</p>
     <p class="updated">By <a href="../muzammal-hussain.html">Muzammal Hussain</a> · 2 November 2026 · 6 min read</p>
 
     <p class="a-lede">A tool call can succeed at the remote system while its response is lost or reported as a transient error. An agent that interprets the response as proof of failure may retry an operation that has already taken effect. For operations such as creating a ticket, sending a notification or submitting a payment, that retry can produce a duplicate. The Agent Retry Amplification Benchmark (ARAM) examines this failure pattern and compares four retry strategies in a deterministic synthetic simulator.</p>
