@@ -20,6 +20,35 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
   <link rel="stylesheet" href="../css/styles.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Training a brain-tumour model to survive a missing MRI scan: modality dropout on BraTS",
+ "description": "A 3D U-Net trained on all four MRI sequences collapses when the contrast scan is missing (enhancing-tumour Dice 0.02). Retrained with modality dropout, it keeps full-input accuracy and recovers to 0.55 without contrast and 0.87 whole-tumour Dice without FLAIR, on 252 BraTS test cases.",
+ "author": {
+  "@type": "Person",
+  "name": "Muzammal Hussain",
+  "jobTitle": "Software engineer, data scientist and AI researcher",
+  "url": "https://masmatixinnovations.co.uk/muzammal-hussain.html",
+  "sameAs": [
+   "https://orcid.org/0009-0001-2570-5686",
+   "https://github.com/MHKhan50",
+   "https://huggingface.co/MHkhan50",
+   "https://www.kaggle.com/muzammalhussain11"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Masmatix Innovations",
+  "url": "https://masmatixinnovations.co.uk/"
+ },
+ "mainEntityOfPage": "https://masmatixinnovations.co.uk/insights/brats-modality-dropout-missing-sequences.html",
+ "inLanguage": "en-GB",
+ "datePublished": "2026-12-09",
+ "image": "https://masmatixinnovations.co.uk/images/og-image.png"
+}
+  </script>
 </head>
 <body>
 <header class="top">
@@ -46,7 +75,7 @@
     <p class="a-kicker">Experiment · Medical imaging · Robustness</p>
     <h1>Training a brain-tumour model to survive a missing MRI scan: modality dropout on BraTS</h1>
     <p class="a-sub">Last week a missing contrast scan made the enhancing tumour disappear. Can training fix that without costing accuracy when every scan is present?</p>
-    <p class="updated">By Muzammal Hussain · 9 December 2026 · 4 min read</p>
+    <p class="updated">By <a href="../muzammal-hussain.html">Muzammal Hussain</a> · 9 December 2026 · 4 min read</p>
     <p class="a-lede">In the <a href="brats-missing-mri-sequence.html">previous experiment</a> a glioma segmentation model trained on all four MRI sequences failed badly when one was missing: without the contrast-enhanced T1 scan, its enhancing-tumour Dice fell from 0.86 to 0.02. Missing or unusable sequences are common in routine scanning, so I retrained the same network to expect them.</p>
 
     <div class="a-keys">
@@ -88,6 +117,13 @@
       <a class="btn btn-grad" href="https://github.com/MHKhan50/brats-glioma-segmentation">View code and results</a>
     </div>
     <p class="a-ref">Earlier in this series: <a href="brats-missing-mri-sequence.html">what happens when an MRI sequence is missing</a> and <a href="brats-unet-swinunetr-lesion-wise.html">U-Net against SwinUNETR, lesion by lesion</a>.</p>
+      <aside class="a-author" aria-label="About the author">
+        <img src="../images/muzammal-hussain.jpg" alt="Muzammal Hussain" width="64" height="64" loading="lazy">
+        <div>
+          <p class="a-author-name"><a href="../muzammal-hussain.html">Muzammal Hussain</a></p>
+          <p>Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom. <a href="https://orcid.org/0009-0001-2570-5686" target="_blank" rel="noopener">ORCID 0009-0001-2570-5686</a></p>
+        </div>
+      </aside>
   </div>
 </main>
 

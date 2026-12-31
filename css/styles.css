@@ -2063,3 +2063,17 @@ footer .wrap {
 .wa-float:focus-visible { outline: 3px solid var(--electric); outline-offset: 2px; }
 @media (max-width: 600px) { .wa-float span { display: none; } .wa-float { padding: 12px; } }
 @media print { .wa-float { display: none; } }
+
+.a-author {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin: 32px 0 8px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.a-author img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; }
+.a-author p { margin: 0; font-size: 14px; }
+.a-author .a-author-name { font-weight: 600; font-size: 16px; margin-bottom: 2px; }

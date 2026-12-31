@@ -20,6 +20,35 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
   <link rel="stylesheet" href="../css/styles.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "A small local AI checked clinic notes for missing facts. It caught lost urgency, and passed two missing red fl",
+ "description": "I asked qwen2.5:3b and llama3.1:8b to find the facts missing from 80 physiotherapy notes, as GPT-4 does in the MED-OMIT method. Agreement with keyword checks was only moderate, and one judge marked two missing red-flag answers as present.",
+ "author": {
+  "@type": "Person",
+  "name": "Muzammal Hussain",
+  "jobTitle": "Software engineer, data scientist and AI researcher",
+  "url": "https://masmatixinnovations.co.uk/muzammal-hussain.html",
+  "sameAs": [
+   "https://orcid.org/0009-0001-2570-5686",
+   "https://github.com/MHKhan50",
+   "https://huggingface.co/MHkhan50",
+   "https://www.kaggle.com/muzammalhussain11"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Masmatix Innovations",
+  "url": "https://masmatixinnovations.co.uk/"
+ },
+ "mainEntityOfPage": "https://masmatixinnovations.co.uk/insights/llm-omission-judge.html",
+ "inLanguage": "en-GB",
+ "datePublished": "2026-11-01",
+ "image": "https://masmatixinnovations.co.uk/images/insights/llm-omission-judge.png"
+}
+  </script>
 </head>
 <body>
 <header class="top">
@@ -46,7 +75,7 @@
       <p class="a-kicker">Experiment · Clinical AI · Evaluation</p>
       <h1>A small local AI checked clinic notes for missing facts. It caught lost urgency, and passed two missing red flags</h1>
       <p class="a-sub">A published method uses GPT-4 to find what a medical summary left out. A clinic that keeps data on its own computers cannot do that, so I tried two small local models on my own notes.</p>
-      <p class="updated">By Muzammal Hussain · 1 November 2026 · 4 min read</p>
+      <p class="updated">By <a href="../muzammal-hussain.html">Muzammal Hussain</a> · 1 November 2026 · 4 min read</p>
 
       <p class="a-lede">MED-OMIT, from Schumacher and colleagues, splits a doctor-patient conversation into facts and asks GPT-4, one fact at a time, whether each one made it into the summary. It then weights every missing fact by how much it matters for a diagnosis. My <a href="roman-urdu-soap-benchmark.html">20-consultation benchmark</a> already had 80 physiotherapy notes and a keyword checker. Here I asked whether qwen2.5:3b or llama3.1:8b, running locally, can do the GPT-4 part.</p>
 
@@ -114,6 +143,13 @@
         <a class="btn btn-grad" href="https://github.com/MHKhan50/agentic-ai-research-log/tree/main/llm-omission-judge" target="_blank" rel="noopener">Code, prompts and every judgement on GitHub →</a>
       </div>
       <p class="a-ref">Follows: Schumacher E., Rosenthal D., Nair V., Price L., Tso G., Kannan A. (2023). MED-OMIT: Extrinsically-Focused Evaluation of Omissions in Medical Summarization. <a href="https://arxiv.org/abs/2311.08303" target="_blank" rel="noopener">arXiv:2311.08303</a>. Later version in Proceedings of the 4th Machine Learning for Health Symposium, PMLR 259, 2025. Models: Qwen2.5 3B and Llama 3.1 8B run locally with Ollama.</p>
+      <aside class="a-author" aria-label="About the author">
+        <img src="../images/muzammal-hussain.jpg" alt="Muzammal Hussain" width="64" height="64" loading="lazy">
+        <div>
+          <p class="a-author-name"><a href="../muzammal-hussain.html">Muzammal Hussain</a></p>
+          <p>Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom. <a href="https://orcid.org/0009-0001-2570-5686" target="_blank" rel="noopener">ORCID 0009-0001-2570-5686</a></p>
+        </div>
+      </aside>
     </div>
   </main>
 

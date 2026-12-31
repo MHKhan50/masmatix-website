@@ -20,6 +20,35 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
   <link rel="stylesheet" href="../css/styles.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "A 195,000-parameter network reads five heart conditions from an ECG as well as models twice its size",
+ "description": "Trained five times on 21,388 PTB-XL ECGs, a small 1D ResNet reached macro AUROC 0.925, ahead of a plain CNN by 0.009 with a patient-level interval above zero. Setting aside its least confident records raised macro F1 from 0.757 to 0.807.",
+ "author": {
+  "@type": "Person",
+  "name": "Muzammal Hussain",
+  "jobTitle": "Software engineer, data scientist and AI researcher",
+  "url": "https://masmatixinnovations.co.uk/muzammal-hussain.html",
+  "sameAs": [
+   "https://orcid.org/0009-0001-2570-5686",
+   "https://github.com/MHKhan50",
+   "https://huggingface.co/MHkhan50",
+   "https://www.kaggle.com/muzammalhussain11"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Masmatix Innovations",
+  "url": "https://masmatixinnovations.co.uk/"
+ },
+ "mainEntityOfPage": "https://masmatixinnovations.co.uk/insights/small-ecg-networks-ptbxl-five-seeds.html",
+ "inLanguage": "en-GB",
+ "datePublished": "2026-11-20",
+ "image": "https://masmatixinnovations.co.uk/images/insights/small-ecg-networks-ptbxl-five-seeds.png"
+}
+  </script>
 </head>
 <body>
 <header class="top">
@@ -46,7 +75,7 @@
       <p class="a-kicker">Experiment · Neural networks · Healthcare AI · ECG</p>
       <h1>A 195,000-parameter network reads five heart conditions from an ECG as well as models twice its size</h1>
       <p class="a-sub">PTB-XL: does a residual network really beat a plain one once you count the random seed, and can the model say when it is unsure?</p>
-      <p class="updated">By Muzammal Hussain · 20 November 2026 · Research update</p>
+      <p class="updated">By <a href="../muzammal-hussain.html">Muzammal Hussain</a> · 20 November 2026 · Research update</p>
 
       <p class="a-lede">A 12-lead ECG is ten seconds of the heart's electrical activity, recorded from twelve angles. PTB-XL is the largest open set of clinical ECGs with cardiologists' labels, and it groups them into five classes: normal, myocardial infarction (MI), ST/T change, conduction disturbance (CD) and hypertrophy (HYP). One ECG can carry several. Many new results on this task come from a single training run, without an interval, so a gain of half a point may be nothing more than luck.</p>
 
@@ -93,6 +122,13 @@
         <a class="btn btn-ghost" href="https://huggingface.co/MHkhan50/ptbxl-ecg-resnet" target="_blank" rel="noopener">Trained model on Hugging Face →</a>
       </div>
       <p class="a-ref">Data: Wagner, Strodthoff, Bousseljot, Kreiseler, Lunze, Samek and Schaeffter (2020), PTB-XL, a large publicly available electrocardiography dataset, <i>Scientific Data</i> 7, 154. Baseline: Strodthoff, Wagner, Schaeffter and Samek (2021), Deep learning for ECG analysis: benchmarks and insights from PTB-XL, <i>IEEE Journal of Biomedical and Health Informatics</i> 25(5).</p>
+      <aside class="a-author" aria-label="About the author">
+        <img src="../images/muzammal-hussain.jpg" alt="Muzammal Hussain" width="64" height="64" loading="lazy">
+        <div>
+          <p class="a-author-name"><a href="../muzammal-hussain.html">Muzammal Hussain</a></p>
+          <p>Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom. <a href="https://orcid.org/0009-0001-2570-5686" target="_blank" rel="noopener">ORCID 0009-0001-2570-5686</a></p>
+        </div>
+      </aside>
     </div>
   </main>
 

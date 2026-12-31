@@ -20,6 +20,35 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
   <link rel="stylesheet" href="../css/styles.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "When AI agents' logs went missing together, every audit rule either missed gaps or raised false alarms",
+ "description": "A synthetic benchmark of three AI agents whose logs go missing, one field at a time or two agents at once. Judging only complete logs missed about half the skipped duties; counting missing logs as failures flagged more than half of the clean episodes when outages were frequent.",
+ "author": {
+  "@type": "Person",
+  "name": "Muzammal Hussain",
+  "jobTitle": "Software engineer, data scientist and AI researcher",
+  "url": "https://masmatixinnovations.co.uk/muzammal-hussain.html",
+  "sameAs": [
+   "https://orcid.org/0009-0001-2570-5686",
+   "https://github.com/MHKhan50",
+   "https://huggingface.co/MHkhan50",
+   "https://www.kaggle.com/muzammalhussain11"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Masmatix Innovations",
+  "url": "https://masmatixinnovations.co.uk/"
+ },
+ "mainEntityOfPage": "https://masmatixinnovations.co.uk/insights/correlated-audit-ledger.html",
+ "inLanguage": "en-GB",
+ "datePublished": "2026-10-25",
+ "image": "https://masmatixinnovations.co.uk/images/insights/correlated-audit-ledger.png"
+}
+  </script>
 </head>
 <body>
 <header class="top">
@@ -46,7 +75,7 @@
       <p class="a-kicker">Experiment · Agentic AI · Synthetic benchmark</p>
       <h1>When AI agents' logs went missing together, every audit rule either missed gaps or raised false alarms</h1>
       <p class="a-sub">When two agents lose their logs at the same moment, an auditor cannot tell a skipped duty from a blackout. The honest answer is "send it for review", not a verdict.</p>
-      <p class="updated">By Muzammal Hussain · 25 October 2026 · 6 min read</p>
+      <p class="updated">By <a href="../muzammal-hussain.html">Muzammal Hussain</a> · 25 October 2026 · 6 min read</p>
 
       <p class="a-lede">In my earlier simulations, agents that failed for the same reason made team voting useless. This experiment looks at the audit side of the same problem. When several AI agents share a task, an auditor reads their logs to check whether one of them skipped a required step. But a missing log entry is not proof that the step was skipped. I built a small simulator to measure what happens when logs go missing one field at a time, and when two agents lose their logs together because they share one log store.</p>
 
@@ -119,6 +148,13 @@
         <a class="btn btn-grad" href="https://github.com/MHKhan50/correlated-audit-ledger" target="_blank" rel="noopener">Code, synthetic data and results on GitHub →</a>
       </div>
       <p class="a-ref">Version 0.2.0. The simulator, 10 tests, the 18,000-episode synthetic test dataset with its data card, per-seed metrics for all 36 setting and rule combinations, and the chart script are in the repository. No real users, systems or language models were involved.</p>
+      <aside class="a-author" aria-label="About the author">
+        <img src="../images/muzammal-hussain.jpg" alt="Muzammal Hussain" width="64" height="64" loading="lazy">
+        <div>
+          <p class="a-author-name"><a href="../muzammal-hussain.html">Muzammal Hussain</a></p>
+          <p>Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom. <a href="https://orcid.org/0009-0001-2570-5686" target="_blank" rel="noopener">ORCID 0009-0001-2570-5686</a></p>
+        </div>
+      </aside>
     </div>
   </main>
 

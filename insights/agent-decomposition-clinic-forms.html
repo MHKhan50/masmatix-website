@@ -20,6 +20,35 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
   <link rel="stylesheet" href="../css/styles.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Splitting a billing form into smaller AI calls cut accuracy from 100% to about 60%, because 'fee' lost its mea",
+ "description": "ADGB: two local LLMs filled clinic forms in 1, 2, 4 or 8 sub-calls, 1,920 calls in all. Independent fields survived splitting; chained billing fields did not, mostly because the fee was read as the discounted fee.",
+ "author": {
+  "@type": "Person",
+  "name": "Muzammal Hussain",
+  "jobTitle": "Software engineer, data scientist and AI researcher",
+  "url": "https://masmatixinnovations.co.uk/muzammal-hussain.html",
+  "sameAs": [
+   "https://orcid.org/0009-0001-2570-5686",
+   "https://github.com/MHKhan50",
+   "https://huggingface.co/MHkhan50",
+   "https://www.kaggle.com/muzammalhussain11"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Masmatix Innovations",
+  "url": "https://masmatixinnovations.co.uk/"
+ },
+ "mainEntityOfPage": "https://masmatixinnovations.co.uk/insights/agent-decomposition-clinic-forms.html",
+ "inLanguage": "en-GB",
+ "datePublished": "2026-11-12",
+ "image": "https://masmatixinnovations.co.uk/images/insights/agent-decomposition-clinic-forms.png"
+}
+  </script>
 </head>
 <body>
 <header class="top">
@@ -46,7 +75,7 @@
       <p class="a-kicker">Experiment · Agentic AI · Task decomposition</p>
       <h1>Splitting a billing form into smaller AI calls cut accuracy from 100% to about 60%, because 'fee' lost its meaning</h1>
       <p class="a-sub">ADGB: how finely should an agent split a task before handing out the pieces?</p>
-      <p class="updated">By Muzammal Hussain · 12 November 2026 · Research update</p>
+      <p class="updated">By <a href="../muzammal-hussain.html">Muzammal Hussain</a> · 12 November 2026 · Research update</p>
 
       <p class="a-lede">A common agent design breaks a job into small sub-tasks and gives each one to a separate model call. I tested whether that helps small local models fill an 8-field clinic form. Each form was filled in 1, 2, 4 or 8 calls, by llama3.1:8b and qwen2.5:3b, from notes in English and in Roman Urdu: 512 forms and 1,920 calls on a MacBook. All the patients and notes are invented.</p>
 
@@ -102,6 +131,13 @@
         <a class="btn btn-grad" href="https://github.com/MHKhan50/agent-decomposition-granularity-benchmark" target="_blank" rel="noopener">Code and every model call on GitHub →</a>
       </div>
       <p class="a-ref">Models: Llama 3.1 8B and Qwen2.5 3B, run locally with Ollama. All patients and clinic notes are invented.</p>
+      <aside class="a-author" aria-label="About the author">
+        <img src="../images/muzammal-hussain.jpg" alt="Muzammal Hussain" width="64" height="64" loading="lazy">
+        <div>
+          <p class="a-author-name"><a href="../muzammal-hussain.html">Muzammal Hussain</a></p>
+          <p>Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom. <a href="https://orcid.org/0009-0001-2570-5686" target="_blank" rel="noopener">ORCID 0009-0001-2570-5686</a></p>
+        </div>
+      </aside>
     </div>
   </main>
 

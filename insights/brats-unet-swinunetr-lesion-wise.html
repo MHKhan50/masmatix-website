@@ -20,6 +20,35 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
   <link rel="stylesheet" href="../css/styles.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "A U-Net and SwinUNETR tie on brain-tumour Dice, until each spurious spot is counted",
+ "description": "On 252 held-out BraTS 2023 glioma scans, a 3D U-Net and SwinUNETR are equivalent on voxel Dice within 0.01. The lesion-wise metric finds 228 false enhancing-tumour spots for SwinUNETR against 129, and test-time flips close the gap only for SwinUNETR.",
+ "author": {
+  "@type": "Person",
+  "name": "Muzammal Hussain",
+  "jobTitle": "Software engineer, data scientist and AI researcher",
+  "url": "https://masmatixinnovations.co.uk/muzammal-hussain.html",
+  "sameAs": [
+   "https://orcid.org/0009-0001-2570-5686",
+   "https://github.com/MHKhan50",
+   "https://huggingface.co/MHkhan50",
+   "https://www.kaggle.com/muzammalhussain11"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Masmatix Innovations",
+  "url": "https://masmatixinnovations.co.uk/"
+ },
+ "mainEntityOfPage": "https://masmatixinnovations.co.uk/insights/brats-unet-swinunetr-lesion-wise.html",
+ "inLanguage": "en-GB",
+ "datePublished": "2026-11-30",
+ "image": "https://masmatixinnovations.co.uk/images/insights/brats-unet-swinunetr-lesion-wise.png"
+}
+  </script>
 </head>
 <body>
 <header class="top">
@@ -46,7 +75,7 @@
       <p class="a-kicker">Experiment · Neural networks · Healthcare AI · Medical imaging</p>
       <h1>A U-Net and SwinUNETR tie on brain-tumour Dice, until each spurious spot is counted</h1>
       <p class="a-sub">BraTS 2023 adult glioma: a convolutional 3D U-Net against a Swin transformer, under one training protocol, on two metrics and with and without test-time augmentation.</p>
-      <p class="updated">By Muzammal Hussain · 30 November 2026 · Research update</p>
+      <p class="updated">By <a href="../muzammal-hussain.html">Muzammal Hussain</a> · 30 November 2026 · Research update</p>
 
       <p class="a-lede">Brain-tumour segmentation marks three nested regions on MRI: the whole tumour, the tumour core and the enhancing tumour, the part that lights up after contrast. New architectures are usually compared on mean voxel Dice. Since 2023 the BraTS challenge ranks by a lesion-wise score instead, which treats each separate tumour spot as its own object and charges every spot that is not really there with a score of zero. We trained a convolutional U-Net and a SwinUNETR the same way, three times each, and asked whether the two metrics tell the same story.</p>
 
@@ -93,6 +122,13 @@
         <a class="btn btn-grad" href="https://github.com/MHKhan50/brats-glioma-segmentation" target="_blank" rel="noopener">Code on GitHub →</a>
       </div>
       <p class="a-ref">Data: BraTS 2023 adult glioma challenge (Baid et al., 2021, arXiv:2107.02314; Bakas et al., 2017, <i>Scientific Data</i> 4, 170117), obtained from Synapse under the BraTS data terms and not redistributed. Inter-rater agreement: Menze et al. (2015), <i>IEEE Transactions on Medical Imaging</i> 34(10), 1993&ndash;2024.</p>
+      <aside class="a-author" aria-label="About the author">
+        <img src="../images/muzammal-hussain.jpg" alt="Muzammal Hussain" width="64" height="64" loading="lazy">
+        <div>
+          <p class="a-author-name"><a href="../muzammal-hussain.html">Muzammal Hussain</a></p>
+          <p>Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom. <a href="https://orcid.org/0009-0001-2570-5686" target="_blank" rel="noopener">ORCID 0009-0001-2570-5686</a></p>
+        </div>
+      </aside>
     </div>
   </main>
 

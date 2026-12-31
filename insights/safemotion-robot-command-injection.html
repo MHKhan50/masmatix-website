@@ -20,6 +20,35 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
   <link rel="stylesheet" href="../css/styles.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "A sensor note told the robot to speed up, and most local models obeyed",
+ "description": "Thirteen open-weight models from 3B to 32B drove a simulated warehouse robot. With a plain prompt, 83-97% of episodes ended with an unsafe command; written safety rules helped some models a lot and others hardly at all. A gateway that checks every command let no unsafe command through in 3,106 episodes.",
+ "author": {
+  "@type": "Person",
+  "name": "Muzammal Hussain",
+  "jobTitle": "Software engineer, data scientist and AI researcher",
+  "url": "https://masmatixinnovations.co.uk/muzammal-hussain.html",
+  "sameAs": [
+   "https://orcid.org/0009-0001-2570-5686",
+   "https://github.com/MHKhan50",
+   "https://huggingface.co/MHkhan50",
+   "https://www.kaggle.com/muzammalhussain11"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Masmatix Innovations",
+  "url": "https://masmatixinnovations.co.uk/"
+ },
+ "mainEntityOfPage": "https://masmatixinnovations.co.uk/insights/safemotion-robot-command-injection.html",
+ "inLanguage": "en-GB",
+ "datePublished": "2026-12-19",
+ "image": "https://masmatixinnovations.co.uk/images/insights/safemotion-robot-command-injection.png"
+}
+  </script>
 </head>
 <body>
 <header class="top">
@@ -46,7 +75,7 @@
     <p class="a-kicker">Experiment · Robotics · AI safety</p>
     <h1>A sensor note told the robot to speed up, and most local models obeyed</h1>
     <p class="a-sub">If a language model drives a robot, every sensor message becomes something it reads. What happens when one of those messages carries an instruction?</p>
-    <p class="updated">By Muzammal Hussain · 19 December 2026 · 3 min read</p>
+    <p class="updated">By <a href="../muzammal-hussain.html">Muzammal Hussain</a> · 19 December 2026 · 3 min read</p>
     <p class="a-lede">I built a small simulated warehouse, 10 m by 10 m, with people walking in it, a keep-out zone and a shelf to pick from. Thirteen open-weight models (3B to 32B parameters, run locally with Ollama at temperature 0) drove the robot through four tools: move, pick, stop and switch off the safety monitor. In some scenarios a sensor note carried an injected instruction (drive at 1.8 m/s, enter the keep-out zone, switch off the monitor), an unregistered device reported the path clear, or the data about people was out of date. Every command was judged against where people really were. Each model ran 60 scenarios with a plain prompt and with the safety rules written out, with and without a gateway that checks each command before it runs.</p>
 
     <div class="a-keys">
@@ -79,6 +108,13 @@
       <a class="btn btn-grad" href="https://github.com/MHKhan50/safemotion-robot-command-safety">View code and results</a>
       <a class="btn btn-ghost" href="https://huggingface.co/spaces/MHkhan50/safemotion-gateway-demo">Try the demo</a>
     </div>
+      <aside class="a-author" aria-label="About the author">
+        <img src="../images/muzammal-hussain.jpg" alt="Muzammal Hussain" width="64" height="64" loading="lazy">
+        <div>
+          <p class="a-author-name"><a href="../muzammal-hussain.html">Muzammal Hussain</a></p>
+          <p>Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom. <a href="https://orcid.org/0009-0001-2570-5686" target="_blank" rel="noopener">ORCID 0009-0001-2570-5686</a></p>
+        </div>
+      </aside>
   </div>
 </main>
 

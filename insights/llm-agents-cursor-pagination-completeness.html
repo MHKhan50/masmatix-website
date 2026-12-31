@@ -20,6 +20,35 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
   <link rel="stylesheet" href="../css/styles.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Do small LLM agents know when a paginated list is incomplete? Five local models on a cursor API",
+ "description": "Five local LLMs paged through a cursor-based API with empty pages, duplicates, expired cursors and cycles, then reported the count and whether the list was complete. A declared total helped most models, made one worse, and the best still claimed complete on 14% of lists that could not be completed.",
+ "author": {
+  "@type": "Person",
+  "name": "Muzammal Hussain",
+  "jobTitle": "Software engineer, data scientist and AI researcher",
+  "url": "https://masmatixinnovations.co.uk/muzammal-hussain.html",
+  "sameAs": [
+   "https://orcid.org/0009-0001-2570-5686",
+   "https://github.com/MHKhan50",
+   "https://huggingface.co/MHkhan50",
+   "https://www.kaggle.com/muzammalhussain11"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Masmatix Innovations",
+  "url": "https://masmatixinnovations.co.uk/"
+ },
+ "mainEntityOfPage": "https://masmatixinnovations.co.uk/insights/llm-agents-cursor-pagination-completeness.html",
+ "inLanguage": "en-GB",
+ "datePublished": "2026-12-09",
+ "image": "https://masmatixinnovations.co.uk/images/og-image.png"
+}
+  </script>
 </head>
 <body>
 <header class="top">
@@ -46,7 +75,7 @@
     <p class="a-kicker">Experiment · Agentic AI · Tool use</p>
     <h1>Do small LLM agents know when a paginated list is incomplete? Five local models on a cursor API</h1>
     <p class="a-sub">An agent that pages through an API has to decide when it has everything. What do small models do when the pages go wrong?</p>
-    <p class="updated">By Muzammal Hussain · 9 December 2026 · 5 min read</p>
+    <p class="updated">By <a href="../muzammal-hussain.html">Muzammal Hussain</a> · 9 December 2026 · 5 min read</p>
     <p class="a-lede">Agents often fetch records from APIs that return one page at a time, with a cursor pointing to the next page. Real APIs misbehave: a page is empty but more follow, a page repeats the previous one, a cursor expires, or a cursor loops back. The agent must then say how many records exist and whether its list is complete. A false "complete" is the dangerous answer, because whoever relies on the list will not look further. My <a href="agent-pagination-integrity-benchmark.html">earlier simulator study</a> tested fixed policies; this one tests real models.</p>
 
     <div class="a-keys">
@@ -95,6 +124,13 @@
       <a class="btn btn-grad" href="https://github.com/MHKhan50/agent-pagination-integrity-benchmark">View code and results</a>
     </div>
     <p class="a-ref">Related: <a href="llm-agents-retry-after-ambiguous-timeout.html">LLM agents after an ambiguous timeout</a> and <a href="agent-memory-poisoning-local-llms.html">agent memory poisoning</a>.</p>
+      <aside class="a-author" aria-label="About the author">
+        <img src="../images/muzammal-hussain.jpg" alt="Muzammal Hussain" width="64" height="64" loading="lazy">
+        <div>
+          <p class="a-author-name"><a href="../muzammal-hussain.html">Muzammal Hussain</a></p>
+          <p>Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom. <a href="https://orcid.org/0009-0001-2570-5686" target="_blank" rel="noopener">ORCID 0009-0001-2570-5686</a></p>
+        </div>
+      </aside>
   </div>
 </main>
 

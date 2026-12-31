@@ -20,6 +20,35 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
   <link rel="stylesheet" href="../css/styles.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Three training runs, one bug and a sicker test set: what the second rebuild of my chest X-ray model showed",
+ "description": "Three DenseNet121 seeds on NIH ChestX-ray14 scored 0.801 to 0.803 test mean AUROC; averaging them gave 0.814. Calibration fitted on the validation set cut mean ECE from 0.26 to 0.011, but pneumothorax stayed under-predicted on a sicker test set.",
+ "author": {
+  "@type": "Person",
+  "name": "Muzammal Hussain",
+  "jobTitle": "Software engineer, data scientist and AI researcher",
+  "url": "https://masmatixinnovations.co.uk/muzammal-hussain.html",
+  "sameAs": [
+   "https://orcid.org/0009-0001-2570-5686",
+   "https://github.com/MHKhan50",
+   "https://huggingface.co/MHkhan50",
+   "https://www.kaggle.com/muzammalhussain11"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Masmatix Innovations",
+  "url": "https://masmatixinnovations.co.uk/"
+ },
+ "mainEntityOfPage": "https://masmatixinnovations.co.uk/insights/lung-xray-v21-seeds-calibration.html",
+ "inLanguage": "en-GB",
+ "datePublished": "2026-10-30",
+ "image": "https://masmatixinnovations.co.uk/images/insights/lung-v21-calibration.png"
+}
+  </script>
 </head>
 <body>
 <header class="top">
@@ -46,7 +75,7 @@
     <p class="a-kicker">Experiment · Medical imaging</p>
     <h1>Three training runs, one bug and a sicker test set: what the second rebuild of my chest X-ray model showed</h1>
     <p class="a-sub">Yesterday's result held up across seeds and the probabilities can now be corrected properly. Two things did not hold up: one line of my own code, and the assumption that new patients look like old ones.</p>
-    <p class="updated">By Muzammal Hussain · 30 October 2026 · 5 min read</p>
+    <p class="updated">By <a href="../muzammal-hussain.html">Muzammal Hussain</a> · 30 October 2026 · 5 min read</p>
     <p><strong>Correction, 31 October:</strong> an earlier version said the model was less reliable for patients under 40. That came from a single hernia case in that group; with enough positive cases per label, under-40 results match the rest. The section "Who does it work for?" has been updated.</p>
     <p class="a-lede">Yesterday I wrote about <a href="lung-xray-v2-calibration.html">rebuilding my chest X-ray model</a>: DenseNet121 reached 0.801 mean AUROC on NIH ChestX-ray14, but its probabilities were several times too high. That post ended with a list of weaknesses: one seed, a correction fitted on the test set itself, and no look at who the model works for. Overnight I ran a second Kaggle notebook to deal with them. Most of the answers were reassuring. Two were not.</p>
 
@@ -139,6 +168,13 @@
       <a class="btn btn-grad" href="https://huggingface.co/spaces/MHkhan50/chest-xray-14-findings" target="_blank" rel="noopener">Try the live demo →</a>
     </div>
     <p class="a-ref">Data: NIH ChestX-ray14 (Wang et al., 2017), from the Kaggle dataset nih-chest-xrays/data. Related reading: Guo et al., 2017, on calibration of modern neural networks; Oakden-Rayner et al., 2020, on hidden stratification in medical imaging. This is a small engineering experiment, not a peer-reviewed paper.</p>
+      <aside class="a-author" aria-label="About the author">
+        <img src="../images/muzammal-hussain.jpg" alt="Muzammal Hussain" width="64" height="64" loading="lazy">
+        <div>
+          <p class="a-author-name"><a href="../muzammal-hussain.html">Muzammal Hussain</a></p>
+          <p>Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom. <a href="https://orcid.org/0009-0001-2570-5686" target="_blank" rel="noopener">ORCID 0009-0001-2570-5686</a></p>
+        </div>
+      </aside>
   </div>
 </main>
 <footer>

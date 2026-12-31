@@ -20,6 +20,35 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
   <link rel="stylesheet" href="../css/styles.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "A 30-line TextRank beat every model I fine-tuned on BBC News Summary. The reference summaries explain why",
+ "description": "On BBC News Summary, a length-matched TextRank scored 82.9 ROUGE-Lsum against 72.7 for the best fine-tuned transformer, PEGASUS-large. 95% of reference sentences are copied word for word from the article, so the benchmark rewards picking sentences, not summarising.",
+ "author": {
+  "@type": "Person",
+  "name": "Muzammal Hussain",
+  "jobTitle": "Software engineer, data scientist and AI researcher",
+  "url": "https://masmatixinnovations.co.uk/muzammal-hussain.html",
+  "sameAs": [
+   "https://orcid.org/0009-0001-2570-5686",
+   "https://github.com/MHKhan50",
+   "https://huggingface.co/MHkhan50",
+   "https://www.kaggle.com/muzammalhussain11"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Masmatix Innovations",
+  "url": "https://masmatixinnovations.co.uk/"
+ },
+ "mainEntityOfPage": "https://masmatixinnovations.co.uk/insights/newssum-textrank-bbc-news-summary.html",
+ "inLanguage": "en-GB",
+ "datePublished": "2026-11-01",
+ "image": "https://masmatixinnovations.co.uk/images/insights/newssum-rouge-by-system.png"
+}
+  </script>
 </head>
 <body>
 <header class="top">
@@ -46,7 +75,7 @@
     <p class="a-kicker">Experiment · Natural language processing</p>
     <h1>A 30-line TextRank beat every model I fine-tuned on BBC News Summary. The reference summaries explain why</h1>
     <p class="a-sub">I rebuilt my news summarisation project with fourteen systems, three seeds and a clean test set. The best result came from a method that needs no training at all.</p>
-    <p class="updated">By Muzammal Hussain · 1 November 2026, updated 8 November 2026 · 8 min read</p>
+    <p class="updated">By <a href="../muzammal-hussain.html">Muzammal Hussain</a> · 1 November 2026, updated 8 November 2026 · 8 min read</p>
     <p class="a-lede">BBC News Summary is a popular dataset for teaching and testing text summarisation: 2,225 BBC articles, each paired with a summary. My first version of this project fine-tuned five transformer models on it. This week I rebuilt it from scratch, added simple baselines, a small language model and proper uncertainty, and ran everything on Kaggle GPUs. The fine-tuned models did well. A ranking algorithm from 2004 did better, and the reason says more about the dataset than about the models.</p>
 
     <div class="a-keys">
@@ -138,6 +167,13 @@
       <a class="btn btn-grad" href="https://huggingface.co/spaces/MHkhan50/newssum-demo" target="_blank" rel="noopener">Try the demo →</a>
     </div>
     <p class="a-ref">Data: BBC News Summary on Kaggle (pariza/bbc-news-summary), built on the BBC news dataset of Greene and Cunningham, ICML 2006. TextRank: Mihalcea and Tarau, EMNLP 2004. ROUGE: Lin, 2004. BERTScore: Zhang et al., ICLR 2020. Models: BART (Lewis et al., 2020), T5 (Raffel et al., 2020), Flan-T5 (Chung et al., 2024), PEGASUS (Zhang et al., 2020), Qwen2.5 (Qwen team, 2024), LoRA (Hu et al., 2022). Code archived on Zenodo: <a href="https://doi.org/10.5281/zenodo.24046039">doi:10.5281/zenodo.24046039</a>. This is a small engineering experiment, not a peer-reviewed paper.</p>
+      <aside class="a-author" aria-label="About the author">
+        <img src="../images/muzammal-hussain.jpg" alt="Muzammal Hussain" width="64" height="64" loading="lazy">
+        <div>
+          <p class="a-author-name"><a href="../muzammal-hussain.html">Muzammal Hussain</a></p>
+          <p>Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom. <a href="https://orcid.org/0009-0001-2570-5686" target="_blank" rel="noopener">ORCID 0009-0001-2570-5686</a></p>
+        </div>
+      </aside>
   </div>
 </main>
 <footer>

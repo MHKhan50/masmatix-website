@@ -20,6 +20,35 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
   <link rel="stylesheet" href="../css/styles.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "A small byte-level model fixes Roman Urdu spellings better than phonetic rules, if it has a word list",
+ "description": "On unseen Roman Urdu words, a fine-tuned ByT5-small with a list of accepted spellings mapped variants to their common form 83% of the time, against 71% for a phonetic key. A model twice the size matched it but did not beat it.",
+ "author": {
+  "@type": "Person",
+  "name": "Muzammal Hussain",
+  "jobTitle": "Software engineer, data scientist and AI researcher",
+  "url": "https://masmatixinnovations.co.uk/muzammal-hussain.html",
+  "sameAs": [
+   "https://orcid.org/0009-0001-2570-5686",
+   "https://github.com/MHKhan50",
+   "https://huggingface.co/MHkhan50",
+   "https://www.kaggle.com/muzammalhussain11"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Masmatix Innovations",
+  "url": "https://masmatixinnovations.co.uk/"
+ },
+ "mainEntityOfPage": "https://masmatixinnovations.co.uk/insights/roman-urdu-byt5-spelling-normaliser.html",
+ "inLanguage": "en-GB",
+ "datePublished": "2026-12-12",
+ "image": "https://masmatixinnovations.co.uk/images/insights/roman-urdu-byt5-normaliser.png"
+}
+  </script>
 </head>
 <body>
 <header class="top">
@@ -46,7 +75,7 @@
     <p class="a-kicker">Experiment · Roman Urdu · Language models</p>
     <h1>A small byte-level model fixes Roman Urdu spellings better than phonetic rules, if it has a word list</h1>
     <p class="a-sub">Khushi, khushee, khooshi: Roman Urdu has no fixed spelling. Can a small learned model map variants to one common form?</p>
-    <p class="updated">By Muzammal Hussain · 12 December 2026 · 4 min read</p>
+    <p class="updated">By <a href="../muzammal-hussain.html">Muzammal Hussain</a> · 12 December 2026 · 4 min read</p>
     <p class="a-lede">Millions of people write Urdu in Latin letters, and every word has many spellings. Search, analytics and any model trained on such text work better if variants are mapped to a common form. Earlier I compared rule-based keys on the RUWV-NSR word-variation dataset; here I fine-tuned ByT5-small, a model that reads raw bytes and so needs no Roman Urdu vocabulary, and scored it on words it had never seen.</p>
 
     <div class="a-keys">
@@ -80,6 +109,13 @@
     <div class="a-links">
       <a class="btn btn-grad" href="https://github.com/MHKhan50/roman-urdu-variant-normalisation">View code and results</a>
     </div>
+      <aside class="a-author" aria-label="About the author">
+        <img src="../images/muzammal-hussain.jpg" alt="Muzammal Hussain" width="64" height="64" loading="lazy">
+        <div>
+          <p class="a-author-name"><a href="../muzammal-hussain.html">Muzammal Hussain</a></p>
+          <p>Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom. <a href="https://orcid.org/0009-0001-2570-5686" target="_blank" rel="noopener">ORCID 0009-0001-2570-5686</a></p>
+        </div>
+      </aside>
   </div>
 </main>
 
