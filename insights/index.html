@@ -464,21 +464,21 @@
         </a>
         <a class="proj" href="agent-retry-amplification-benchmark.html">
           <span class="tag">Agentic AI · 2 November 2026</span>
-          <h3>Agent Retry Amplification: when a failed tool response repeats a successful side effect</h3>
+          <h3>Retrying a timed-out tool call recovered 94% of tasks but duplicated side effects in 30%, unless the call carried an idempotency key</h3>
           <p>ARAM compares four retry policies across 6,000 synthetic scenarios and 24,000 policy evaluations, measuring task success, retry amplification and duplicate side effects.</p>
           <ul><li>Agentic AI</li><li>Tool reliability</li><li>Synthetic benchmark</li></ul>
         </a>
 
         <a class="proj" href="agent-cancellation-propagation-benchmark.html">
           <span class="tag">Agentic AI · 1 November 2026</span>
-          <h3>Agent Cancellation Propagation: what happens after an AI agent is told to stop?</h3>
+          <h3>Told to stop, a cooperative agent still left side effects in 19% of simulated workflows</h3>
           <p>A synthetic benchmark evaluates four cancellation policies across 6,000 workflows and 24,000 policy episodes. Cooperative stopping prevented new dispatches, but in-flight work could still cause side effects.</p>
           <ul><li>Agentic AI</li><li>Cancellation</li><li>Synthetic benchmark</li></ul>
         </a>
 
                 <a class="proj" href="agent-memory-integrity-benchmark.html">
           <span class="tag">Agentic AI · 2 November 2026</span>
-          <h3>How secure is an AI agent's persistent memory?</h3>
+          <h3>Filtering what an agent writes to memory cut simulated poisoning from 13.6% to 2.4% and kept tasks on track</h3>
           <p>AMIB v0.2.0 compares five memory-governance policies across 150,000 synthetic evaluations, exposing trade-offs between poisoning resistance, memory retention and task completion.</p>
           <ul><li>Agentic AI</li><li>Agent memory</li><li>Security benchmark</li></ul>
         </a>
@@ -526,7 +526,7 @@
         </a>
         <a class="proj" href="provenanceflow-agent-tool-provenance.html">
           <span class="tag">Agentic AI · 30 October 2026</span>
-          <h3>ProvenanceFlow: can tracking data origins secure AI agent tool chains?</h3>
+          <h3>Tracking only direct taint let 71% of transformed attacks through; strict taint stopped them and most useful work</h3>
           <p>A synthetic benchmark of 1,500 scenarios compares five policies. Field-level provenance preserved task completion while blocking simulated attacks, but only when metadata labels were correct.</p>
           <ul><li>Agentic AI</li><li>Tool security</li><li>Data provenance</li></ul>
         </a>
@@ -544,7 +544,7 @@
         </a>
         <a class="proj" href="agent-revocation-lag-benchmark.html">
 <span class="tag">Agentic AI · 3 November 2026</span>
-<h3>RevocationLag: delayed and lost permission-revocation notifications</h3>
+<h3>A revocation notice one step late let 17% of revoked actions through; a lost one let all of them</h3>
 <p>Across 1,800 synthetic workflows, notification delays of 1, 3 and 5 action positions raised unauthorized-action rates to 16.53%, 47.26% and 71.58%; lost notifications reached 100%. A separate section reports earlier local-model behaviour tests.</p>
 <ul><li>Agentic AI</li><li>Authorization</li><li>Local LLMs</li></ul>
 </a>
@@ -558,7 +558,7 @@
 
           <a class="proj" href="agentretry-tool-recovery-benchmark.html">
           <span class="tag">Agentic AI · 29 October 2026</span>
-          <h3>AgentRetry: when a tool times out, should an AI agent retry or verify first?</h3>
+          <h3>After an ambiguous timeout, checking a ledger before retrying completed 91% of tasks with no duplicates in simulation</h3>
           <p>A reproducible synthetic benchmark compares four recovery policies and measures task completion, safe completion, duplicate-side-effect risk and escalation.</p>
           <ul><li>Agentic AI</li><li>Tool recovery</li><li>Reliability</li></ul>
         </a>
@@ -612,7 +612,7 @@
         </a>
 <a class="proj" href="toolguard-agent-benchmark.html">
           <span class="tag">Agentic AI · 21 October 2026</span>
-          <h3>ToolGuard: testing tool guards and retries in an AI agent</h3>
+          <h3>An action check plus bounded retries kept a simulated agent at 97.5% success when one tool call in ten failed</h3>
           <p>A 120-task synthetic benchmark tests action validation and bounded retries; a separate eight-task Qwen 2.5 3B pilot is reported as preliminary evidence.</p>
           <ul><li>Agentic AI</li><li>Tool use</li><li>Reproducible research</li></ul>
         </a>
