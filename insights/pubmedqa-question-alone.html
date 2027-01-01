@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>On PubMedQA, the question alone predicts the answer | Masmatix Innovations</title>
+  <meta name="description" content="On 1,000 expert-labelled PubMedQA questions, a simple model predicted the answer as well from the question alone (macro-F1 0.40) as from the evidence (0.39).">
+  <meta name="author" content="Muzammal Hussain">
+  <link rel="canonical" href="https://masmatixinnovations.co.uk/insights/pubmedqa-question-alone.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="On PubMedQA, the question alone predicts the answer as well as the evidence does">
+  <meta property="og:description" content="On 1,000 expert-labelled PubMedQA questions, a simple model predicted the answer as well from the question alone (macro-F1 0.40) as from the evidence (0.39).">
+  <meta property="og:url" content="https://masmatixinnovations.co.uk/insights/pubmedqa-question-alone.html">
+  <meta property="og:image" content="https://masmatixinnovations.co.uk/images/insights/pubmedqa-question-only.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="../css/styles.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Pakistan’s 2022 floods: how many people lost road access to health care?",
+ "description": "Satellite flood maps and OpenStreetMap for part of Sindh on 31 August 2022: between 0.9 and 5.2 million people lost road access to every mapped health facility, depending on how flooded roads are counted.",
+ "author": {
+  "@type": "Person",
+  "name": "Muzammal Hussain",
+  "jobTitle": "Software engineer, data scientist and AI researcher",
+  "url": "https://masmatixinnovations.co.uk/muzammal-hussain.html",
+  "sameAs": [
+   "https://orcid.org/0009-0001-2570-5686",
+   "https://github.com/MHKhan50",
+   "https://huggingface.co/MHkhan50",
+   "https://www.kaggle.com/muzammalhussain11"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Masmatix Innovations",
+  "url": "https://masmatixinnovations.co.uk/"
+ },
+ "mainEntityOfPage": "https://masmatixinnovations.co.uk/insights/pubmedqa-question-alone.html",
+ "inLanguage": "en-GB",
+ "datePublished": "2026-12-30",
+ "image": "https://masmatixinnovations.co.uk/images/insights/pubmedqa-question-only.png"
+}
+  </script>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "On PubMedQA, the question alone predicts the answer as well as the evidence does",
+ "description": "On 1,000 expert-labelled PubMedQA questions, a simple model predicted the answer as well from the question alone (macro-F1 0.40) as from the evidence (0.39).",
+ "author": {
+  "@type": "Person",
+  "name": "Muzammal Hussain",
+  "jobTitle": "Software engineer, data scientist and AI researcher",
+  "url": "https://masmatixinnovations.co.uk/muzammal-hussain.html",
+  "sameAs": [
+   "https://orcid.org/0009-0001-2570-5686",
+   "https://github.com/MHKhan50",
+   "https://huggingface.co/MHkhan50",
+   "https://www.kaggle.com/muzammalhussain11"
+  ]
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Masmatix Innovations",
+  "url": "https://masmatixinnovations.co.uk/"
+ },
+ "mainEntityOfPage": "https://masmatixinnovations.co.uk/insights/pubmedqa-question-alone.html",
+ "inLanguage": "en-GB",
+ "datePublished": "2027-01-01",
+ "image": "https://masmatixinnovations.co.uk/images/insights/pubmedqa-question-only.png"
+}
+  </script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Masmatix Innovations home">
+      <img class="mark" src="../images/logo.svg" alt="">
+      <span><b>MASMATIX</b><small>Innovations</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#services">Services</a>
+      <a href="../index.html#ai">AI &amp; Data</a>
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#process">How we work</a>
+      <a href="../index.html#about">About</a>
+      <a href="./">Insights</a>
+      <a class="btn btn-grad" href="../index.html#contact">Let's talk</a>
+    </nav>
+  </div>
+</header>
+
+  <main class="policy article">
+    <div class="wrap">
+      <a class="back" href="./">← All insights</a>
+      <p class="a-kicker">Real-data study · Medical NLP · Evaluation</p>
+      <h1>On PubMedQA, the question alone predicts the answer as well as the evidence does</h1>
+      <p class="a-sub">A claim checker should need the study it is checking. On 1,000 expert-labelled questions, a simple model did just as well from the question’s wording.</p>
+      <p class="updated">By <a href="../muzammal-hussain.html">Muzammal Hussain</a> · 1 January 2027 · 5 min read</p>
+
+      <p class="a-lede">Medical claim-checking systems are often scored on PubMedQA: a research question from a PubMed title, the abstract’s context paragraphs as evidence, and an expert answer of yes, no or maybe. A high score is read as evidence that the system can weigh a study. I tested a simpler possibility first: how much of the answer can be read from the question alone, without looking at the study at all?</p>
+
+      <div class="a-keys">
+        <p class="a-keys-h">Key findings</p>
+        <ol>
+          <li><b>The question alone gives as much as the evidence.</b> Macro-F1 is 0.40 from the question only and 0.39 from the abstract context only, with overlapping intervals.</li>
+          <li><b>Adding the evidence to the question does not help:</b> question plus evidence scores 0.39, the same as either input alone.</li>
+          <li><b>The two inputs get different questions right.</b> 36% of questions are answered correctly from both, 16% only from the question and 21% only from the evidence, so the question carries its own cue.</li>
+          <li><b>Only the abstract’s conclusion clearly helps</b> (macro-F1 0.52, accuracy 0.67), and “maybe” stays hard from every input (F1 at most 0.15).</li>
+        </ol>
+      </div>
+
+      <h2>What I did</h2>
+      <p>The data are PubMedQA-L (Jin et al., 2019, MIT licence): 1,000 questions, each with the abstract’s context paragraphs, its conclusion and an expert label. The labels are uneven: yes 55%, no 34%, maybe 11%. The same simple classifier, word and word-pair (TF-IDF) features with logistic regression, was trained with 10-fold cross-validation on five different inputs, from the question alone to the conclusion alone. Intervals are 95% bootstrap intervals over questions.</p>
+
+      <h2>Results</h2>
+      <figure class="a-fig">
+        <img src="../images/insights/pubmedqa-question-only.png" alt="Bar chart of accuracy and macro-F1 for five inputs on PubMedQA-L. Majority label: accuracy 0.55, macro-F1 0.24. Question only: 0.52 and 0.40. Evidence only: 0.57 and 0.39. Question plus evidence: 0.57 and 0.39. Conclusion only: 0.67 and 0.52." loading="lazy" width="1440" height="672">
+        <figcaption>What the same classifier gets from each input, 1,000 expert-labelled PubMedQA questions, with 95% intervals.</figcaption>
+      </figure>
+      <div class="a-table">
+        <table>
+          <thead><tr><th>Input</th><th>Accuracy</th><th>Macro-F1</th><th>F1 on “maybe”</th></tr></thead>
+          <tbody>
+            <tr><td>Majority label</td><td>0.552 (0.52–0.58)</td><td>0.237 (0.23–0.25)</td><td>0.00</td></tr>
+            <tr><td>Question only</td><td>0.519 (0.49–0.55)</td><td>0.396 (0.37–0.43)</td><td>0.11</td></tr>
+            <tr><td>Evidence only (abstract context)</td><td>0.567 (0.54–0.60)</td><td>0.386 (0.36–0.41)</td><td>0.03</td></tr>
+            <tr><td>Question + evidence</td><td>0.569 (0.54–0.60)</td><td>0.392 (0.36–0.42)</td><td>0.05</td></tr>
+            <tr><td>Conclusion only</td><td>0.673 (0.64–0.70)</td><td>0.519 (0.49–0.55)</td><td>0.15</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Accuracy alone would mislead here: always answering “yes” already reaches 55%. Macro-F1, which weighs the three answers equally, shows the real picture. The question and the evidence each lift it from 0.24 to about 0.39, and together they lift it no further. A word-level model reads the label from how a question is phrased about as well as from the study it asks about.</p>
+
+      <h2>What this means for claim-checking systems</h2>
+      <p>A PubMedQA score should be read against a question-only baseline. A system that matches that baseline has not shown that it uses the evidence; it may be answering from the question’s wording. The same check is cheap to run on any claim benchmark: train once on the claim alone, once on the evidence alone, and see whether the combination adds anything. The repository also holds a small claim checker for official US drug labels (DailyMed): it retrieves the label, ranks its passages against the claim, keeps the source link for every passage and answers “insufficient evidence” rather than guess. It is a research prototype, not a medical device.</p>
+
+      <h2>Limitations</h2>
+      <p>One simple classifier, not a large language model, so the study shows that the shortcut exists for word-level models, not how much a modern model relies on it. It uses the 1,000 expert-labelled questions only, not the larger automatically labelled sets.</p>
+
+      <h2>What I will test next</h2>
+      <ul>
+        <li>Repeat the five-input test with small local language models.</li>
+        <li>Run the same question-only check on other medical claim benchmarks.</li>
+        <li>Build a set of drug-label claims with hand-checked answers for the DailyMed checker.</li>
+      </ul>
+
+      <div class="a-links">
+        <a class="btn btn-grad" href="https://github.com/MHKhan50/medical-claim-evidence-checking" target="_blank" rel="noopener">Code and results on GitHub →</a>
+      </div>
+      <p class="a-ref">Data: PubMedQA-L (Jin et al., 2019, EMNLP), MIT licence. Software archive: <a href="https://doi.org/10.5281/zenodo.25132830" target="_blank" rel="noopener">10.5281/zenodo.25132830</a>.</p>
+      <aside class="a-author" aria-label="About the author">
+        <img src="../images/muzammal-hussain.jpg" alt="Muzammal Hussain" width="64" height="64" loading="lazy">
+        <div>
+          <p class="a-author-name"><a href="../muzammal-hussain.html">Muzammal Hussain</a></p>
+          <p>Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom. <a href="https://orcid.org/0009-0001-2570-5686" target="_blank" rel="noopener">ORCID 0009-0001-2570-5686</a></p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div><a class="brand" href="../index.html"><img class="mark" src="../images/logo.svg" alt=""><span><b>MASMATIX</b><small>Innovations</small></span></a><p class="f-tag">Software development, AI and digital marketing from Glasgow and Faisalabad.</p><div class="social">
+            <a href="https://www.facebook.com/p/Masmatix-Innovations-100011085391105/" target="_blank" rel="noopener" aria-label="Masmatix Innovations on Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v8h4v-8h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg></a>
+            <a href="https://x.com/masmatinovation" target="_blank" rel="noopener" aria-label="Masmatix Innovations on X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h4.6l4.1 5.8L17.6 3H20l-6.2 7.3L21 21h-4.6l-4.5-6.3L6.4 21H4l6.8-8L4 3zm3.3 1.6 9.9 14.8h1.5L8.8 4.6H7.3z"/></svg></a>
+            <a href="https://www.linkedin.com/company/masmatix-innovations/" target="_blank" rel="noopener" aria-label="Masmatix Innovations on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h3.6v12H4V9zm1.8-6a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2zM10 9h3.4v1.7h.1c.5-.9 1.7-2 3.5-2 3.7 0 4.4 2.4 4.4 5.6V21h-3.6v-5.9c0-1.4 0-3.2-2-3.2s-2.2 1.5-2.2 3.1v6H10V9z"/></svg></a>
+            <a href="https://www.instagram.com/masmatixinnovation/" target="_blank" rel="noopener" aria-label="Masmatix Innovations on Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a>
+            <a href="https://www.threads.net/@masmatixinnovation" target="_blank" rel="noopener" aria-label="Masmatix Innovations on Threads" title="Threads"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 11.1c-.1 0-.2-.1-.3-.1-.2-3.3-2-5.2-5-5.2h-.1c-1.8 0-3.3.8-4.2 2.1l1.7 1.1c.7-1 1.7-1.2 2.5-1.2h.1c1 0 1.8.3 2.3.9.4.4.6 1 .7 1.8-.8-.1-1.7-.2-2.6-.1-2.6.1-4.3 1.7-4.2 3.8.1 1.1.6 2 1.5 2.6.8.5 1.8.8 2.9.7 1.4-.1 2.5-.6 3.3-1.6.6-.7.9-1.7 1.1-2.9.7.4 1.2.9 1.4 1.6.5 1.1.5 2.9-1 4.4-1.3 1.3-2.9 1.9-5.3 1.9-2.6 0-4.6-.9-5.9-2.5C5.5 18 4.9 15.7 4.8 12c.1-3.7.7-6 2-7.6C8.1 2.8 10 2 12.7 2c2.7 0 4.7.9 6 2.5.7.8 1.1 1.8 1.4 2.9l2-.5c-.4-1.4-1-2.6-1.8-3.6C18.6 1.2 16.1 0 12.7 0h-.1C9.2 0 6.7 1.2 5.1 3.3 3.6 5.2 2.8 8 2.8 12c0 4 .8 6.8 2.3 8.7C6.7 22.8 9.2 24 12.6 24h.1c3 0 5.1-.8 6.8-2.5 2.3-2.2 2.2-5 1.4-6.8-.5-1.3-1.6-2.4-3-3.1l-1.3-.5zm-4.9 4.6c-1.1.1-2.3-.4-2.3-1.5 0-.8.6-1.7 2.4-1.8h.6c.7 0 1.3.1 1.9.2-.2 2.6-1.4 3-2.6 3.1z"/></svg></a></div></div>
+      <div><h2 class="fh">Services</h2><ul><li><a href="../index.html#services">Web applications</a></li><li><a href="../index.html#services">Mobile apps</a></li><li><a href="../index.html#services">Digital marketing</a></li></ul></div>
+      <div><h2 class="fh">AI &amp; Data</h2><ul><li><a href="../index.html#ai">Machine learning</a></li><li><a href="../index.html#ai">Data &amp; analytics</a></li><li><a href="../index.html#ai">Automation</a></li></ul></div>
+      <div><h2 class="fh">Company</h2><ul><li><a href="../index.html#about">About us</a></li><li><a href="../index.html#work">Our work</a></li><li><a href="../index.html#systems">Business systems</a></li><li><a href="../index.html#process">How we work</a></li><li><a href="./">Insights</a></li><li><a href="../index.html#contact">Contact</a></li><li><a href="../privacy.html">Privacy policy</a></li></ul></div>
+    </div>
+    <div class="legal">Masmatix Innovations Ltd is a private limited company registered in Scotland, company number SC845700. Registered office: 62 Kerrycroy Avenue, Glasgow, G42 0BQ. © <span id="yr">2026</span> Masmatix Innovations Ltd.</div>
+  </div>
+</footer>
+</body>
+</html>
